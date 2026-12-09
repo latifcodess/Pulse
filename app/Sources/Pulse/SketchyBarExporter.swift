@@ -1,0 +1,91 @@
+import Foundation
+import OSLog
+
+/// Intégration SketchyBar : après chaque actualisation, écrit
+/// ~/Library/Application Support/Pulse/usage.json (voir SketchyBarUsage), puis
+/// lance « sketchybar --trigger pulse_update » pour un affichage immédiat.
+///
+/// Ne fait rien si l'option est désactivée. Pulse n'est pas sandboxé : il peut
+/// écrire dans ce dossier et lancer sketchybar.
+@MainActor
+final class SketchyBarExporter {
+    /// Où Homebrew installe sketchybar (Apple Silicon, puis Intel).
+    private nonisolated static let binaryCandidates = ["/opt/homebrew/bin/sketchybar", "/usr/local/bin/sketchybar"]
+
+    static var fileURL: URL {
+        FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Application Support/Pulse/usage.json")
+    }
+
+    /// Le binaire de sketchybar, s'il est installé.
+    nonisolated static var binary: URL? {
+        binaryCandidates.first { FileManager.default.isExecutableFile(atPath: $0) }.map(URL.init(fileURLWithPath:))
+    }
+
+    nonisolated static var isInstalled: Bool { binary != nil }
+
+    private static let logger = Logger(subsystem: "ch.latifcodess.pulse", category: "sketchybar")
+    private var pending: Task<Void, Never>?
+    /// Une erreur d'écriture n'est journalisée qu'une fois, pas à chaque actualisation.
+    private var loggedWriteError = false
+
+    /// Les IA s'actualisent souvent presque en même temps : on attend un
+    /// court instant pour n'écrire (et ne prévenir SketchyBar) qu'une fois.
+    func scheduleExport(of models: [UsageModel], enabled: Bool) {
+        pending?.cancel()
+        guard enabled else { return }
+        pending = Task {
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !Task.isCancelled else { return }
+            export(Self.usage(from: models))
+        }
+    }
+
+    /// Les IA suivies dont le % est connu (les champs `percent` et `name` sont
+    /// obligatoires pour SketchyBar).
+    static func usage(from models: [UsageModel], now: Date = .now) -> SketchyBarUsage {
+        let providers = models.compactMap { model -> SketchyBarUsage.Provider? in
+            guard model.isEnabled, let nearest = model.windows.max(by: { $0.percent < $1.percent }) else { return nil }
+            return SketchyBarUsage.Provider(
+                id: model.service.storageKey,
+                name: model.service.title,
+                percent: nearest.percent,
+                resetsAt: nearest.resetsAt.map { Date(timeIntervalSince1970: TimeInterval($0)) },
+                projectedAt: model.earliestProjection)
+        }
+        return SketchyBarUsage(updated: now, providers: providers)
+    }
+
+    private func export(_ usage: SketchyBarUsage) {
+        do {
+            let url = Self.fileURL
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            // .atomic : écrit dans un fichier temporaire, puis le renomme. SketchyBar
+            // ne lit donc jamais un fichier à moitié écrit.
+            try usage.jsonData().write(to: url, options: .atomic)
+            loggedWriteError = false
+        } catch {
+            if !loggedWriteError {
+                Self.logger.error("usage.json non écrit : \(error.localizedDescription, privacy: .public)")
+                loggedWriteError = true
+            }
+            return
+        }
+        trigger()
+    }
+
+    /// « sketchybar --trigger pulse_update », sans attendre la fin. Sans
+    /// sketchybar installé, ne fait rien (et ne journalise rien).
+    private func trigger() {
+        guard let binary = Self.binary else { return }
+        Task.detached(priority: .utility) {
+            let process = Process()
+            process.executableURL = binary
+            process.arguments = ["--trigger", "pulse_update"]
+            process.standardOutput = FileHandle.nullDevice
+            process.standardError = FileHandle.nullDevice
+            try? process.run()
+            process.waitUntilExit()
+        }
+    }
+}

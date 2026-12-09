@@ -24,6 +24,7 @@ final class AppModel {
     /// Style de la barre des menus, regroupement, masquage.
     let menuBar = MenuBarPreferences()
     private let widgetExporter = WidgetExporter()
+    private let sketchyBar = SketchyBarExporter()
 
     /// Dans l'ordre de la barre des menus et des onglets des réglages.
     var services: [UsageModel] { [claude, chatgpt, gemini, copilot] }
@@ -89,10 +90,15 @@ final class AppModel {
                     self?.history.record(service, windows: usage.windows)
                 }
                 self?.exportForWidget()
+                self?.exportForSketchyBar()
             }
             model.onFollowChange = { [weak self] in
                 self?.exportForWidget()
+                self?.exportForSketchyBar()
             }
+        }
+        menuBar.onSketchyBarChange = { [weak self] in
+            self?.exportForSketchyBar()
         }
         menuBar.onColorChange = { [weak self] in
             self?.exportForWidget()
@@ -106,6 +112,11 @@ final class AppModel {
     /// Le fichier lu par le widget (voir WidgetExporter).
     private func exportForWidget() {
         widgetExporter.scheduleExport(of: services, history: history)
+    }
+
+    /// Le fichier lu par SketchyBar, si l'intégration est activée (voir SketchyBarExporter).
+    private func exportForSketchyBar() {
+        sketchyBar.scheduleExport(of: services, enabled: menuBar.sketchyBarEnabled)
     }
 
     func connectClaudeAi(sessionKey: String) {

@@ -219,6 +219,16 @@ private struct GeneralSettingsPage: View {
                         .disabled(!LockScreenWindow.isAvailable)
                 }
                 .opacity(LockScreenWindow.isAvailable ? 1 : 0.6)
+                .overlay(alignment: .bottom) { Rectangle().fill(PulseTheme.cardBorder).frame(height: 1) }
+                SettingsRow(
+                    title: "Intégration SketchyBar",
+                    subtitle: SketchyBarExporter.isInstalled
+                        ? "Écrit ~/Library/Application Support/Pulse/usage.json et prévient SketchyBar à chaque actualisation."
+                        : "SketchyBar n'est pas installé : Pulse écrira seulement ~/Library/Application Support/Pulse/usage.json.",
+                    showsDivider: false
+                ) {
+                    PulseSwitch(isOn: $menuBar.sketchyBarEnabled, label: "Intégration SketchyBar")
+                }
             }
 
             UpdatesSection(updater: app.updater)

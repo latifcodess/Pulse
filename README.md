@@ -129,6 +129,7 @@ Ouvre les réglages avec le bouton ⚙️ de la fenêtre d'une IA. Les changemen
 | **Masquer une IA tant qu'elle est sous** | Jamais, 25 %, 50 % ou 75 % : la barre reste discrète jusqu'à ce que ça compte. |
 | **Ouvrir Pulse au démarrage** | Lance Pulse à l'ouverture de la session. |
 | **Afficher sur l'écran verrouillé** *(expérimental)* | Le logo, le % et l'heure prévue de chaque IA, sous l'horloge de l'écran verrouillé. Désactivé par défaut ; visible par toute personne devant le Mac. |
+| **Intégration SketchyBar** | Écrit `~/Library/Application Support/Pulse/usage.json` après chaque actualisation, puis lance `sketchybar --trigger pulse_update`. Activée par défaut si SketchyBar est installé. |
 | **Mises à jour** | Version installée, recherche automatique, *Rechercher maintenant*. |
 
 **Page de chaque IA**
@@ -150,6 +151,24 @@ Ouvre les réglages avec le bouton ⚙️ de la fenêtre d'une IA. Les changemen
 | **Limite bientôt atteinte** | Au rythme actuel, la limite sera atteinte dans moins de 30 min. |
 | **De nouveau disponible** | Une nouvelle fenêtre commence après une limite presque atteinte. |
 | **Session expirée** | La connexion à une IA a expiré. Un clic ouvre ses réglages. |
+
+---
+
+## 🧱 SketchyBar
+
+Avec l'option **Intégration SketchyBar**, Pulse écrit après chaque actualisation `~/Library/Application Support/Pulse/usage.json` (de façon atomique : SketchyBar ne lit jamais un fichier à moitié écrit), puis déclenche l'événement `pulse_update`. Seules les IA suivies dont le % est connu y figurent :
+
+```json
+{
+  "updated": "2026-12-08T14:00:00Z",
+  "providers": [
+    { "id": "claude", "name": "Claude", "percent": 72, "resets_at": "2026-12-08T18:00:00Z", "projected_at": "2026-12-08T16:30:00Z" },
+    { "id": "chatgpt", "name": "ChatGPT", "percent": 15, "resets_at": null, "projected_at": null }
+  ]
+}
+```
+
+`percent` est le % utilisé de la limite la plus proche (entier de 0 à 100), `resets_at` son reset, `projected_at` l'heure à laquelle une limite sera atteinte au rythme actuel ; dates en ISO 8601 (UTC), `null` si inconnues. Côté SketchyBar : `sketchybar --add event pulse_update`, puis `--subscribe <item> pulse_update`.
 
 ---
 
@@ -192,6 +211,7 @@ open build/Pulse.app
 
 ```sh
 cd core && cargo test     # tests du cœur Rust
+xcodebuild test -project Pulse.xcodeproj -scheme PulseTests -destination 'platform=macOS'   # tests de l'app
 ```
 
 > Le projet Xcode est généré à partir de [`project.yml`](project.yml). Modifie ce fichier plutôt que les réglages dans Xcode, puis lance `xcodegen generate`. Pour signer avec ton propre compte Apple (il en faut un pour l'App Group du widget), connecte-le dans Xcode › Réglages › Comptes, puis remplace `DEVELOPMENT_TEAM` dans `project.yml` par ton Team ID.

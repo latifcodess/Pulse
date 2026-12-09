@@ -58,6 +58,16 @@ final class MenuBarPreferences {
         didSet { defaults.set(showsOnLockScreen, forKey: Keys.lockScreen) }
     }
 
+    /// Écrire usage.json et prévenir SketchyBar (voir SketchyBarExporter).
+    /// Par défaut : activé si sketchybar est installé.
+    var sketchyBarEnabled: Bool {
+        didSet {
+            defaults.set(sketchyBarEnabled, forKey: Keys.sketchyBar)
+            onSketchyBarChange?()
+        }
+    }
+    @ObservationIgnored var onSketchyBarChange: (() -> Void)?
+
     /// La couleur sous le seuil orange (0xRRGGBB), partagée avec toutes les vues.
     var normalColorHex: UInt32 {
         didSet {
@@ -72,6 +82,7 @@ final class MenuBarPreferences {
     private enum Keys {
         static let normalColor = "appearance.normalColor"
         static let lockScreen = "lockScreen.enabled"
+        static let sketchyBar = "sketchyBar.enabled"
         static let style = "menuBar.style"
         static let groups = "menuBar.groupsServices"
         static let hideBelow = "menuBar.hideBelow"
@@ -85,6 +96,7 @@ final class MenuBarPreferences {
         let hide = defaults.object(forKey: Keys.hideBelow) as? Int ?? 0
         hideBelow = Self.hideOptions.contains(hide) ? hide : 0
         showsOnLockScreen = defaults.object(forKey: Keys.lockScreen) as? Bool ?? false
+        sketchyBarEnabled = defaults.object(forKey: Keys.sketchyBar) as? Bool ?? SketchyBarExporter.isInstalled
         let color = defaults.object(forKey: Keys.normalColor) as? Int ?? Int(NormalColor.defaultHex)
         normalColorHex = (0...0xFFFFFF).contains(color) ? UInt32(color) : NormalColor.defaultHex
         NormalColor.shared.hex = normalColorHex
