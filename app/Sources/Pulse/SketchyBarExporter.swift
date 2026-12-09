@@ -1,9 +1,12 @@
-import Foundation
+import AppKit
 import OSLog
+import PulseCore
+import SwiftUI
 
 /// Intégration SketchyBar : après chaque actualisation, écrit
 /// ~/Library/Application Support/Pulse/usage.json (voir SketchyBarUsage), puis
 /// lance « sketchybar --trigger pulse_update » pour un affichage immédiat.
+/// Au lancement, écrit aussi les logos de ~/Library/Application Support/Pulse/icons/.
 ///
 /// Ne fait rien si l'option est désactivée. Pulse n'est pas sandboxé : il peut
 /// écrire dans ce dossier et lancer sketchybar.
@@ -28,6 +31,28 @@ final class SketchyBarExporter {
     private var pending: Task<Void, Never>?
     /// Une erreur d'écriture n'est journalisée qu'une fois, pas à chaque actualisation.
     private var loggedWriteError = false
+
+    /// Écrit les logos lus par SketchyBar (voir SketchyBarIcons), s'il en
+    /// manque ou si l'app a changé de version. Ne fait rien si l'option est désactivée.
+    func installIcons(enabled: Bool) {
+        guard enabled else { return }
+        let services: [AiService] = [.claude, .chatGpt, .gemini, .copilot]
+        let logos = services.map { service in
+            SketchyBarIcons.Logo(
+                id: service.storageKey,
+                image: ServiceLogo.image(service.logoKind, size: CGFloat(SketchyBarIcons.pixelSize)),
+                color: NSColor(service.logoKind.ink))
+        }
+        let info = Bundle.main.infoDictionary
+        let version = "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
+        do {
+            if try SketchyBarIcons.install(logos, version: version) {
+                Self.logger.info("Logos SketchyBar écrits (\(version, privacy: .public))")
+            }
+        } catch {
+            Self.logger.error("Logos SketchyBar non écrits : \(error.localizedDescription, privacy: .public)")
+        }
+    }
 
     /// Les IA s'actualisent souvent presque en même temps : on attend un
     /// court instant pour n'écrire (et ne prévenir SketchyBar) qu'une fois.

@@ -21,7 +21,8 @@ final class SketchyBarUsageTests: XCTestCase {
             ])
 
         let root = try json(usage)
-        XCTAssertEqual(Set(root.keys), ["updated", "providers"])
+        XCTAssertEqual(Set(root.keys), ["schema_version", "updated", "providers"])
+        XCTAssertEqual(root["schema_version"] as? Int, 1)
         XCTAssertEqual(root["updated"] as? String, "2026-12-08T14:00:00Z")
 
         let providers = try XCTUnwrap(root["providers"] as? [[String: Any]])

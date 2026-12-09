@@ -5,6 +5,7 @@ import Foundation
 ///
 /// ```json
 /// {
+///   "schema_version": 1,
 ///   "updated": "2026-12-08T14:00:00Z",
 ///   "providers": [
 ///     { "id": "claude", "name": "Claude", "percent": 72,
@@ -15,8 +16,24 @@ import Foundation
 ///
 /// Ce fichier ne dépend que de Foundation : il est compilé tel quel dans les tests.
 struct SketchyBarUsage: Encodable, Equatable {
+    /// Version du format. Augmentée seulement si un champ change de sens ou
+    /// disparaît ; un champ ajouté ne la change pas.
+    static let schemaVersion = 1
+
     var updated: Date
     var providers: [Provider]
+
+    private enum CodingKeys: String, CodingKey {
+        case schemaVersion = "schema_version"
+        case updated, providers
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(Self.schemaVersion, forKey: .schemaVersion)
+        try container.encode(updated, forKey: .updated)
+        try container.encode(providers, forKey: .providers)
+    }
 
     struct Provider: Encodable, Equatable {
         /// « claude », « chatgpt », « gemini », « copilot ».

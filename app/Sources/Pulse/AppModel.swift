@@ -98,8 +98,11 @@ final class AppModel {
             }
         }
         menuBar.onSketchyBarChange = { [weak self] in
-            self?.exportForSketchyBar()
+            guard let self else { return }
+            sketchyBar.installIcons(enabled: menuBar.sketchyBarEnabled)
+            exportForSketchyBar()
         }
+        sketchyBar.installIcons(enabled: menuBar.sketchyBarEnabled)
         menuBar.onColorChange = { [weak self] in
             self?.exportForWidget()
         }

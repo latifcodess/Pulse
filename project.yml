@@ -108,6 +108,8 @@ targets:
     sources:
       - path: app/Tests/PulseTests
       - path: app/Sources/Pulse/SketchyBarUsage.swift
+      - path: app/Sources/Pulse/SketchyBarIcons.swift
+      - path: app/Sources/Shared/ServiceLogo.swift
       - path: app/Sources/Pulse/PulseURLCommand.swift
     settings:
       base:
