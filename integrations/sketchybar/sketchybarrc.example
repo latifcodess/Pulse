@@ -1,0 +1,28 @@
+# ─── Pulse ─── à coller dans ~/.config/sketchybar/sketchybarrc
+# Copiez d'abord pulse.sh et pulse_click.sh dans un dossier de votre choix
+# (ici ~/.config/sketchybar/plugins), puis activez dans Pulse :
+# Réglages → Intégration SketchyBar.
+
+PULSE_ITEM=pulse                               # nom de l'item, à changer ici seulement
+PULSE_DIR="$HOME/.config/sketchybar/plugins"   # où sont pulse.sh et pulse_click.sh
+
+# Réglages : à écrire devant pulse.sh dans script=, par exemple
+#   script="PULSE_ICON_STYLE=white PULSE_COLOR_HIGH=0xffff0000 $PULSE_DIR/pulse.sh"
+# (un export dans ce fichier ne suffit pas : SketchyBar ne le voit pas)
+#   PULSE_COLOR_LOW=0xffa6e3a1  PULSE_COLOR_MID=0xfff9e2af   couleurs du % (0xAARRGGBB)
+#   PULSE_COLOR_HIGH=0xfff38ba8 PULSE_COLOR_EMPTY=0xff7f849c
+#   PULSE_ICON_STYLE=color|white   logo dans sa couleur (défaut) ou en blanc
+#   PULSE_ICON_SCALE=0.4           taille du logo (0.4 : ~13 px)
+
+sketchybar --add event pulse_update \
+  --add item "$PULSE_ITEM" right \
+  --set "$PULSE_ITEM" \
+        icon="" icon.width=13 \
+        label="—" \
+        update_freq=60 \
+        script="$PULSE_DIR/pulse.sh" \
+        click_script="$PULSE_DIR/pulse_click.sh" \
+  --subscribe "$PULSE_ITEM" pulse_update system_woke
+# icon.width : la place du logo (à agrandir avec PULSE_ICON_SCALE).
+# Événement pulse_update : envoyé par Pulse à chaque actualisation ;
+# update_freq=60 : relecture de secours.

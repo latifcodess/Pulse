@@ -129,7 +129,7 @@ Ouvre les réglages avec le bouton ⚙️ de la fenêtre d'une IA. Les changemen
 | **Masquer une IA tant qu'elle est sous** | Jamais, 25 %, 50 % ou 75 % : la barre reste discrète jusqu'à ce que ça compte. |
 | **Ouvrir Pulse au démarrage** | Lance Pulse à l'ouverture de la session. |
 | **Afficher sur l'écran verrouillé** *(expérimental)* | Le logo, le % et l'heure prévue de chaque IA, sous l'horloge de l'écran verrouillé. Désactivé par défaut ; visible par toute personne devant le Mac. |
-| **Intégration SketchyBar** | Écrit `~/Library/Application Support/Pulse/usage.json` après chaque actualisation, puis lance `sketchybar --trigger pulse_update`. Activée par défaut si SketchyBar est installé. |
+| **Intégration SketchyBar** | Écrit `~/Library/Application Support/Pulse/usage.json` après chaque actualisation, puis lance `sketchybar --trigger pulse_update` ; écrit aussi les logos des IA dans `icons/`. Activée par défaut si SketchyBar est installé. Voir [SketchyBar](#-sketchybar). |
 | **Mises à jour** | Version installée, recherche automatique, *Rechercher maintenant*. |
 
 **Page de chaque IA**
@@ -156,10 +156,28 @@ Ouvre les réglages avec le bouton ⚙️ de la fenêtre d'une IA. Les changemen
 
 ## 🧱 SketchyBar
 
-Avec l'option **Intégration SketchyBar**, Pulse écrit après chaque actualisation `~/Library/Application Support/Pulse/usage.json` (de façon atomique : SketchyBar ne lit jamais un fichier à moitié écrit), puis déclenche l'événement `pulse_update`. Seules les IA suivies dont le % est connu y figurent :
+Le module prêt à l'emploi est dans [`integrations/sketchybar/`](integrations/sketchybar/) : `pulse.sh` (affichage), `pulse_click.sh` (clic) et `sketchybarrc.example`, un extrait commenté à coller dans votre `sketchybarrc`. Il demande [`jq`](https://jqlang.org) (`brew install jq`) et l'option **Intégration SketchyBar** activée dans Pulse. Il affiche le logo et le % de l'IA la plus proche de sa limite ; un clic ouvre la fenêtre de Pulse sous l'icône.
+
+Réglages du module, à écrire devant `pulse.sh` dans `script=` (par exemple `script="PULSE_ICON_STYLE=white $PULSE_DIR/pulse.sh"`) :
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `PULSE_COLOR_LOW` / `PULSE_COLOR_MID` / `PULSE_COLOR_HIGH` | vert / jaune / rouge | Couleur du % sous 50 %, de 50 à 79 %, à partir de 80 % (`0xAARRGGBB`). |
+| `PULSE_COLOR_EMPTY` | gris | Couleur de « — », sans données. |
+| `PULSE_ICON_STYLE` | `color` | `color` : logo dans sa couleur ; `white` : logo blanc. |
+| `PULSE_ICON_SCALE` | `0.4` | Taille du logo de 32 px (0.4 ≈ 13 px). |
+
+Le nom de l'item se change en une seule ligne (`PULSE_ITEM=pulse`) : les scripts le reçoivent de SketchyBar.
+
+### Le contrat entre Pulse et SketchyBar
+
+Pour écrire votre propre module, voici tout ce que Pulse fournit. Rien de tout cela n'est écrit si l'option **Intégration SketchyBar** est désactivée.
+
+**`~/Library/Application Support/Pulse/usage.json`**, réécrit après chaque actualisation, de façon atomique (SketchyBar ne lit jamais un fichier à moitié écrit). Seules les IA suivies dont le % est connu y figurent :
 
 ```json
 {
+  "schema_version": 1,
   "updated": "2026-12-08T14:00:00Z",
   "providers": [
     { "id": "claude", "name": "Claude", "percent": 72, "resets_at": "2026-12-08T18:00:00Z", "projected_at": "2026-12-08T16:30:00Z" },
@@ -168,9 +186,30 @@ Avec l'option **Intégration SketchyBar**, Pulse écrit après chaque actualisat
 }
 ```
 
-`percent` est le % utilisé de la limite la plus proche (entier de 0 à 100), `resets_at` son reset, `projected_at` l'heure à laquelle une limite sera atteinte au rythme actuel ; dates en ISO 8601 (UTC), `null` si inconnues. Côté SketchyBar : `sketchybar --add event pulse_update`, puis `--subscribe <item> pulse_update`.
+| Champ | Type | Sens |
+|---|---|---|
+| `schema_version` | entier | Version du format, aujourd'hui `1`. Elle n'augmente que si un champ change de sens ou disparaît ; un champ ajouté ne la change pas. |
+| `updated` | date | Heure de l'écriture. |
+| `providers` | tableau | Les IA, éventuellement vide. |
+| `id` | texte | `claude`, `chatgpt`, `gemini` ou `copilot` ; c'est aussi le nom des logos. |
+| `name` | texte | Le nom affiché (« Claude », « ChatGPT »…). |
+| `percent` | entier | % utilisé de la limite la plus proche, de 0 à 100. |
+| `resets_at` | date ou `null` | Reset de cette limite. |
+| `projected_at` | date ou `null` | Heure à laquelle une limite sera atteinte au rythme actuel. |
 
-Pour ouvrir la fenêtre de Pulse depuis une icône SketchyBar : `open "pulse://show?x=<X>&y=<Y>"`, où X est le centre horizontal de l'icône et Y le bas de la barre, en coordonnées écran avec l'origine en haut à gauche. La fenêtre s'ouvre centrée sous ce point, sans sortir de l'écran ; un deuxième appel la ferme, comme un clic ailleurs ou Échap. Sans `x` et `y`, elle s'ouvre sous l'icône de la barre des menus.
+Les dates sont en ISO 8601, en UTC. Une valeur inconnue est écrite `null`, jamais omise.
+
+**Événement `pulse_update`** : après chaque écriture, Pulse lance `sketchybar --trigger pulse_update`. Côté SketchyBar : `sketchybar --add event pulse_update`, puis `--subscribe <item> pulse_update`.
+
+**Logos, dans `~/Library/Application Support/Pulse/icons/`** : écrits au lancement de Pulse (et à l'activation de l'option), seulement s'il en manque un ou si Pulse a changé de version. PNG de 32 × 32 px, fond transparent, 3 px de marge :
+
+| Fichier | Contenu |
+|---|---|
+| `<id>.png` | Le logo de l'IA dans la couleur que Pulse lui donne (`claude.png`, `chatgpt.png`, `gemini.png`, `copilot.png`). |
+| `<id>-white.png` | Le même logo en blanc. |
+| `pulse.png` | Le logo de Pulse. |
+
+**Lien `pulse://show`** : `open "pulse://show?x=<X>&y=<Y>"` ouvre la fenêtre de Pulse centrée sous le point (X, Y), sans sortir de l'écran ; X est le centre horizontal de votre icône et Y le bas de la barre, en coordonnées écran, origine en haut à gauche. Un deuxième appel la ferme, comme un clic ailleurs ou Échap. Sans `x` et `y`, elle s'ouvre sous l'icône de la barre des menus.
 
 ---
 
