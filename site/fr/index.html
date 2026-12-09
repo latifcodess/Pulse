@@ -32,6 +32,7 @@
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="#fonctionnalites">Fonctionnalités</a>
         <a href="#comment">Comment ça marche</a>
+        <a href="#installation">Installation</a>
         <a href="#faq">FAQ</a>
         <a href="https://github.com/latifcodess/Pulse">GitHub</a>
       </nav>
@@ -173,6 +174,24 @@
       </div>
     </section>
 
+    <!-- SketchyBar -->
+    <section id="sketchybar" class="container section">
+      <div class="sketchybar card">
+        <div>
+          <span class="eyebrow">Nouveau dans la 0.4</span>
+          <h2>Aussi dans SketchyBar.</h2>
+          <p>Tu utilises <a href="https://github.com/FelixKratz/SketchyBar">SketchyBar</a> à la place de la barre des menus de macOS ? Un module prêt à l’emploi affiche le logo et le % de l’IA la plus proche de sa limite, en vert, jaune ou rouge. Un clic ouvre la fenêtre de Pulse juste en dessous.</p>
+          <p class="muted">Active <b>Réglages › Général › Intégration SketchyBar</b> dans Pulse, copie les deux scripts et colle l’extrait dans ton <code>sketchybarrc</code>. Demande <code>jq</code>.</p>
+          <div class="actions">
+            <a class="btn btn-outline" href="https://github.com/latifcodess/Pulse/blob/main/integrations/sketchybar/README.fr.md">Voir le module SketchyBar</a>
+          </div>
+        </div>
+        <div class="sb-bar" aria-label="Aperçu dans SketchyBar : Claude à 72 %">
+          <span class="sb-item"><span class="logo-sq claude"><svg><use href="#logo-claude"/></svg></span><b class="sb-mid">72%</b></span>
+        </div>
+      </div>
+    </section>
+
     <!-- Comment ça marche -->
     <section id="comment" class="container section">
       <span class="eyebrow">Comment ça marche</span>
@@ -194,6 +213,37 @@
           <p>Un coup d’œil suffit. Et si une limite approche, Pulse te prévient avant.</p>
         </li>
       </ol>
+    </section>
+
+    <!-- Installation -->
+    <section id="installation" class="container section">
+      <span class="eyebrow">Installation</span>
+      <h2>Installer Pulse.</h2>
+      <p class="lead install-lead">Pulse est une app indépendante, pas encore notarisée par Apple : macOS te demande donc de la confirmer une fois, au premier lancement. Ça prend une minute, et la question ne revient plus.</p>
+      <ol class="steps steps-4">
+        <li>
+          <span class="step-number">01</span>
+          <h3>Glisse dans Applications</h3>
+          <p><a data-download href="https://github.com/latifcodess/Pulse/releases/latest">Télécharge le DMG</a>, ouvre-le et glisse <b>Pulse</b> dans <b>Applications</b>.</p>
+        </li>
+        <li>
+          <span class="step-number">02</span>
+          <h3>Lance Pulse</h3>
+          <p>macOS affiche un avertissement : il n’a pas pu vérifier l’app. C’est normal : clique sur <b>Terminé</b>.</p>
+        </li>
+        <li>
+          <span class="step-number">03</span>
+          <h3>Ouvrir quand même</h3>
+          <p>Va dans <b>Réglages Système › Confidentialité et sécurité</b>. Tout en bas, à côté de <i>« Pulse » a été bloqué…</i>, clique sur <b>Ouvrir quand même</b>, puis confirme.</p>
+        </li>
+        <li>
+          <span class="step-number">04</span>
+          <h3>Pour les habitués</h3>
+          <p>À la place des étapes 2 et 3, retire le marqueur de quarantaine dans le Terminal :</p>
+          <code class="command">xattr -dr com.apple.quarantine /Applications/Pulse.app</code>
+        </li>
+      </ol>
+      <p class="fine">Les mises à jour installées depuis Pulse ne redemandent rien.</p>
     </section>
 
     <!-- Confidentialité -->
@@ -221,6 +271,10 @@
       <details>
         <summary>Pourquoi une IA affiche « Données indisponibles » ?</summary>
         <p>Le service a probablement changé le format de ses réponses. La dernière valeur connue reste affichée en attendant une mise à jour de Pulse.</p>
+      </details>
+      <details>
+        <summary>Pourquoi macOS m’avertit à l’ouverture de Pulse ?</summary>
+        <p>Pulse est une app indépendante, pas encore notarisée par Apple. Tu la confirmes une seule fois, comme expliqué dans <a href="#installation">Installation</a>.</p>
       </details>
       <details>
         <summary>Sur quels Mac fonctionne Pulse ?</summary>

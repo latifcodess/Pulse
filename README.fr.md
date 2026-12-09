@@ -28,6 +28,7 @@
 - **Sur l'écran verrouillé** *(expérimental)* : le logo, le % et l'heure prévue de chaque IA, sous l'horloge.
 - **Notifications** : limite au-dessus d'un seuil, bientôt atteinte, de nouveau disponible, session expirée. Chaque alerte ne se déclenche qu'une fois.
 - **Widgets** pour le bureau et le centre de notifications : petit (une IA, avec son anneau), moyen (les 4 IA) et grand (une IA avec son graphique). Un clic ouvre la fenêtre de l'IA.
+- **SketchyBar** *(nouveau dans la 0.4)* : un module prêt à l'emploi affiche l'IA la plus proche de sa limite dans [SketchyBar](#-sketchybar), et ouvre la fenêtre de Pulse au clic.
 - **Deux façons de se connecter** à chaque IA : son outil en ligne de commande déjà installé, ou ton compte directement dans Pulse.
 - **Hors ligne**, les dernières valeurs connues restent affichées.
 - **Mises à jour automatiques** : Pulse te prévient quand une nouvelle version sort et s'installe en un clic.
@@ -37,32 +38,28 @@
 
 ## 📦 Installation
 
-### 1. Télécharger
+Pulse est une app indépendante, pas encore notarisée par Apple : macOS te demande donc de la confirmer une fois, au premier lancement. Ça prend une minute, et la question ne revient plus.
 
-Télécharge le fichier `Pulse-x.y.z.dmg` depuis la [**dernière release**](https://github.com/latifcodess/Pulse/releases/latest), ouvre-le, puis glisse **Pulse** sur le raccourci **Applications**.
+### 1. Installer
+
+[**Télécharge le DMG**](https://github.com/latifcodess/Pulse/releases/latest) (`Pulse-x.y.z.dmg`, dans la dernière release), ouvre-le, puis glisse **Pulse** sur le raccourci **Applications**.
 
 ### 2. Autoriser l'app au premier lancement
 
-L'app est signée avec un certificat de développeur, mais **elle n'est pas notarisée par Apple** (ce qui demande un compte développeur payant). Au premier lancement, macOS va donc la bloquer avec un message du type :
+1. **Lance Pulse** depuis Applications. macOS affiche un avertissement du type :
 
-> **« Pulse » n'a pas été ouvert**
-> Apple n'a pas pu confirmer que « Pulse » ne contient pas de logiciel malveillant…
+   > **« Pulse » n'a pas été ouvert**
+   > Apple n'a pas pu confirmer que « Pulse » ne contient pas de logiciel malveillant…
 
-C'est normal, et ça ne se fait qu'une seule fois. Pour l'autoriser :
+   C'est normal : clique sur **Terminé**.
+2. Ouvre **Réglages Système › Confidentialité et sécurité** et descends **tout en bas**. À côté de *« Pulse » a été bloqué afin de protéger votre Mac*, clique sur **Ouvrir quand même**, puis confirme avec ton mot de passe ou Touch ID (et encore **Ouvrir quand même** si on te le redemande).
 
-1. Clique sur **OK** (ou **Terminé**) pour fermer le message.
-2. Ouvre les **Réglages Système** ( › Réglages Système…).
-3. Va dans **Confidentialité et sécurité**.
-4. **Descends tout en bas** de la page, jusqu'à la section **Sécurité**. Tu y verras la ligne *« Pulse » a été bloqué afin de protéger votre Mac*.
-5. Clique sur **Ouvrir quand même**.
-6. Confirme avec ton mot de passe ou Touch ID, puis clique encore sur **Ouvrir quand même** dans la fenêtre qui s'affiche.
-
-L'app s'ouvre, et macOS ne posera plus la question.
+Pulse s'ouvre, et macOS ne posera plus la question. Les mises à jour installées depuis Pulse ne la posent pas non plus.
 
 <details>
 <summary>Alternative pour les habitués du Terminal</summary>
 
-Cette commande retire le marqueur « téléchargé depuis Internet » de l'app, ce qui évite le blocage :
+À la place de l'étape 2, retire le marqueur de quarantaine (« téléchargé depuis Internet ») dans le Terminal :
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Pulse.app

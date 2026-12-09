@@ -28,6 +28,7 @@
 - **On the lock screen** *(experimental)*: each AI's logo, % and projected time, under the clock.
 - **Notifications**: limit above a threshold, almost reached, available again, session expired. Each alert fires only once.
 - **Widgets** for the desktop and Notification Center: small (one AI, with its ring), medium (all 4 AIs) and large (one AI with its chart). A click opens that AI's window.
+- **SketchyBar** *(new in 0.4)*: a ready-to-use module shows the AI closest to its limit in [SketchyBar](#-sketchybar), and opens the Pulse window on click.
 - **Two ways to connect** each AI: its command-line tool, if it's already installed, or your account, directly in Pulse.
 - **Offline**, the last known values stay on screen.
 - **Automatic updates**: Pulse tells you when a new version is out and installs it in one click.
@@ -37,32 +38,28 @@
 
 ## 📦 Installation
 
-### 1. Download
+Pulse is an independent app, not yet notarized by Apple, so macOS asks you to confirm it once, the first time you open it. It takes a minute, and you won't be asked again.
 
-Download `Pulse-x.y.z.dmg` from the [**latest release**](https://github.com/latifcodess/Pulse/releases/latest), open it, then drag **Pulse** onto the **Applications** shortcut.
+### 1. Install
+
+[**Download the DMG**](https://github.com/latifcodess/Pulse/releases/latest) (`Pulse-x.y.z.dmg`, in the latest release), open it, then drag **Pulse** onto the **Applications** shortcut.
 
 ### 2. Allow the app on first launch
 
-The app is signed with a developer certificate, but **it isn't notarized by Apple** (that requires a paid developer account). On first launch, macOS will block it with a message like:
+1. **Launch Pulse** from Applications. macOS shows a warning like:
 
-> **"Pulse" Not Opened**
-> Apple could not verify "Pulse" is free of malware that may harm your Mac or compromise your privacy.
+   > **"Pulse" Not Opened**
+   > Apple could not verify "Pulse" is free of malware that may harm your Mac or compromise your privacy.
 
-That's expected, and it only happens once. To allow it:
+   That's expected: click **Done**.
+2. Open **System Settings › Privacy & Security** and scroll **all the way down**. Next to *"Pulse" was blocked to protect your Mac.*, click **Open Anyway**, then confirm with your password or Touch ID (and **Open Anyway** once more if asked).
 
-1. Click **Done** (or **OK**) to close the message.
-2. Open **System Settings** ( › System Settings…).
-3. Go to **Privacy & Security**.
-4. **Scroll all the way down** to the **Security** section. You'll see *"Pulse" was blocked to protect your Mac.*
-5. Click **Open Anyway**.
-6. Confirm with your password or Touch ID, then click **Open Anyway** again in the window that appears.
-
-The app opens, and macOS won't ask again.
+Pulse opens, and macOS won't ask again. Updates installed from Pulse don't ask either.
 
 <details>
-<summary>Alternative for Terminal users</summary>
+<summary>Alternative for advanced users</summary>
 
-This command removes the "downloaded from the Internet" flag from the app, which avoids the block:
+Instead of step 2, remove the quarantine flag (the "downloaded from the Internet" marker) in Terminal:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Pulse.app
