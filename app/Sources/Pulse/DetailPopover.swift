@@ -15,7 +15,10 @@ final class DetailSelection {
 @MainActor
 final class DetailPopover: NSObject, NSPopoverDelegate {
     private let app: AppModel
-    private let popover = NSPopover()
+    /// Recréé à chaque ouverture (voir makePopover) : la fenêtre d'un
+    /// NSPopover réutilisé reste attachée au bureau (Space) où il a été
+    /// ouvert la première fois.
+    private var popover = NSPopover()
     private let selection = DetailSelection()
     /// La vue sous laquelle la fenêtre est ouverte : un bouton de la barre des
     /// menus, ou l'ancre invisible d'un lien pulse://show.
@@ -34,10 +37,16 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
     init(app: AppModel) {
         self.app = app
         super.init()
+        popover = makePopover()
+    }
+
+    private func makePopover() -> NSPopover {
+        let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
         popover.appearance = NSAppearance(named: .darkAqua)
         popover.delegate = self
+        return popover
     }
 
     /// Ouvre la fenêtre de `service` sous `button`, ou la ferme si elle y est
@@ -94,6 +103,7 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
     }
 
     private func open(_ service: AiService, from button: NSView, showsSwitcher: Bool) {
+        popover = makePopover()
         selection.service = service
         let controller = NSHostingController(rootView: DetailContainer(
             app: app,
@@ -121,6 +131,9 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
         // se ferme d'un clic ailleurs.
         NSApp.activate()
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        // La fenêtre du popover s'ouvre sur le bureau actif, pas sur celui
+        // d'une ouverture précédente.
+        controller.view.window?.collectionBehavior = [.moveToActiveSpace, .transient, .ignoresCycle, .fullScreenAuxiliary]
         watchOutsideClicks()
     }
 
@@ -172,6 +185,8 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
 
     /// Libère la vue à la fermeture : rien ne tourne en arrière-plan.
     func popoverDidClose(_ notification: Notification) {
+        // La fermeture d'un ancien popover (déjà remplacé par un nouveau) : rien à faire.
+        guard (notification.object as? NSPopover) === popover else { return }
         // Déjà rouverte (sur une autre IA) pendant l'animation de fermeture.
         guard !popover.isShown else { return }
         stopWatchingClicks()

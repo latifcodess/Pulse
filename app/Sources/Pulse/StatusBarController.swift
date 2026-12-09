@@ -24,8 +24,8 @@ final class StatusBarController: NSObject {
     private let menu = NSMenu()
     private var appearanceObservations: [NSKeyValueObservation] = []
     /// Une fenêtre invisible de 2 × 1 pt, sous laquelle s'ouvre la fenêtre de
-    /// Pulse pour un lien pulse://show (icône SketchyBar). Elle n'est à
-    /// l'écran que pendant que la fenêtre est ouverte.
+    /// Pulse pour un lien pulse://show (icône SketchyBar). Créée à chaque
+    /// ouverture, sur le bureau actif, et détruite à la fermeture.
     private var linkAnchor: NSPanel?
 
     init(app: AppModel) {
@@ -46,7 +46,7 @@ final class StatusBarController: NSObject {
             serviceItems.insert((model.service, item), at: 0)
         }
         setUpMenu()
-        popover.onClose = { [weak self] in self?.linkAnchor?.orderOut(nil) }
+        popover.onClose = { [weak self] in self?.removeLinkAnchor() }
 
         // Redessine la barre quand une valeur ou un réglage change…
         observeChanges { [weak self] in self?.render() }
@@ -133,6 +133,7 @@ final class StatusBarController: NSObject {
         let shown = app.services.filter(app.menuBar.showsInBar)
         guard let target = app.nearest(among: shown.isEmpty ? nil : shown) else { return }
         popover.toggle(target.service, from: sender, showsSwitcher: true)
+        removeLinkAnchor() // ouverte sous une icône : l'ancre d'un lien ne sert plus
     }
 
     /// Ouvre la fenêtre d'une IA (clic sur le widget), sous son icône si elle
@@ -147,8 +148,10 @@ final class StatusBarController: NSObject {
             let button = item.button
         {
             popover.show(service, from: button, showsSwitcher: false)
+            removeLinkAnchor() // ouverte sous une icône : l'ancre d'un lien ne sert plus
         } else if let button = mainItem.button {
             popover.show(service, from: button, showsSwitcher: true)
+            removeLinkAnchor() // ouverte sous une icône : l'ancre d'un lien ne sert plus
         }
     }
 
@@ -176,8 +179,10 @@ final class StatusBarController: NSObject {
             let button = item.button
         {
             popover.toggle(target.service, from: button, showsSwitcher: false)
+            removeLinkAnchor() // ouverte sous une icône : l'ancre d'un lien ne sert plus
         } else if let button = mainItem.button {
             popover.toggle(target.service, from: button, showsSwitcher: true)
+            removeLinkAnchor() // ouverte sous une icône : l'ancre d'un lien ne sert plus
         }
     }
 
@@ -191,11 +196,20 @@ final class StatusBarController: NSObject {
         point.x = min(max(point.x, frame.minX + 1), frame.maxX - 1)
         point.y = min(max(point.y, frame.minY + 1), frame.maxY)
 
-        let panel = linkAnchor ?? makeLinkAnchor()
+        // Une nouvelle ancre à chaque ouverture : son comportement d'espace est
+        // fixé à la création, avant qu'elle soit mise au premier plan.
+        removeLinkAnchor()
+        let panel = makeLinkAnchor()
         linkAnchor = panel
         panel.setFrame(NSRect(x: point.x - 1, y: point.y - 1, width: 2, height: 1), display: false)
         panel.orderFrontRegardless()
         return panel.contentView
+    }
+
+    private func removeLinkAnchor() {
+        linkAnchor?.orderOut(nil)
+        linkAnchor?.close()
+        linkAnchor = nil
     }
 
     private func makeLinkAnchor() -> NSPanel {
@@ -209,13 +223,15 @@ final class StatusBarController: NSObject {
         panel.ignoresMouseEvents = true
         panel.isReleasedWhenClosed = false
         panel.level = .statusBar
-        panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenAuxiliary]
+        // Sur le bureau actif (celui de l'icône cliquée), jamais sur un autre.
+        panel.collectionBehavior = [.moveToActiveSpace, .transient, .ignoresCycle, .fullScreenAuxiliary]
         return panel
     }
 
     @objc private func serviceClicked(_ sender: NSStatusBarButton) {
         guard let service = serviceItems.first(where: { $0.item.button === sender })?.service else { return }
         popover.toggle(service, from: sender, showsSwitcher: false)
+        removeLinkAnchor() // ouverte sous une icône : l'ancre d'un lien ne sert plus
     }
 
     // MARK: - Menu (aucune IA suivie)
