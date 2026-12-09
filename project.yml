@@ -99,6 +99,23 @@ targets:
           STRIP_STYLE: all
     scheme: {}
 
+  # Tests unitaires de l'app (format du fichier lu par SketchyBar). Ils ne
+  # compilent que les fichiers testés, sans le cœur Rust ni l'app.
+  # Lancer : xcodebuild test -project Pulse.xcodeproj -scheme PulseTests
+  PulseTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: app/Tests/PulseTests
+      - path: app/Sources/Pulse/SketchyBarUsage.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.latifcodess.pulse.tests
+        GENERATE_INFOPLIST_FILE: YES
+    scheme:
+      testTargets:
+        - PulseTests
+
   # Le widget (WidgetKit) : il ne lit que le fichier écrit par l'app dans le
   # conteneur de l'App Group, sans réseau ni Trousseau.
   PulseWidget:
