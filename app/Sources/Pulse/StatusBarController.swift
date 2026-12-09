@@ -23,6 +23,10 @@ final class StatusBarController: NSObject {
     private var serviceItems: [(service: AiService, item: NSStatusItem)] = []
     private let menu = NSMenu()
     private var appearanceObservations: [NSKeyValueObservation] = []
+    /// Une fenêtre invisible de 2 × 1 pt, sous laquelle s'ouvre la fenêtre de
+    /// Pulse pour un lien pulse://show (icône SketchyBar). Elle n'est à
+    /// l'écran que pendant que la fenêtre est ouverte.
+    private var linkAnchor: NSPanel?
 
     init(app: AppModel) {
         self.app = app
@@ -42,6 +46,7 @@ final class StatusBarController: NSObject {
             serviceItems.insert((model.service, item), at: 0)
         }
         setUpMenu()
+        popover.onClose = { [weak self] in self?.linkAnchor?.orderOut(nil) }
 
         // Redessine la barre quand une valeur ou un réglage change…
         observeChanges { [weak self] in self?.render() }
@@ -145,6 +150,67 @@ final class StatusBarController: NSObject {
         } else if let button = mainItem.button {
             popover.show(service, from: button, showsSwitcher: true)
         }
+    }
+
+    /// pulse://show?x=&y= : la fenêtre de l'IA la plus proche de sa limite,
+    /// sous ce point (coordonnées écran, origine en haut à gauche), avec la
+    /// rangée des IA. Sans point : sous l'icône de la barre des menus.
+    func togglePanel(at topLeft: CGPoint?) {
+        let shown = app.services.filter(app.menuBar.showsInBar)
+        guard let target = app.nearest(among: shown.isEmpty ? nil : shown) else {
+            // Aucune IA suivie : les réglages, pour en suivre une.
+            WindowRouter.shared.showSettings(tab: SettingsTab.general)
+            return
+        }
+        // Déjà ouverte : un deuxième lien la ferme, sans déplacer l'ancre.
+        if topLeft != nil, popover.isOpen {
+            popover.closeIfOpen()
+            return
+        }
+        if let topLeft, let anchor = placeLinkAnchor(at: topLeft) {
+            popover.toggleFromLink(target.service, from: anchor, showsSwitcher: true)
+            return
+        }
+        // Comme un clic sur l'icône : celle de l'IA si elle en a une, sinon l'élément principal.
+        if let item = serviceItems.first(where: { $0.service == target.service })?.item, item.isVisible,
+            let button = item.button
+        {
+            popover.toggle(target.service, from: button, showsSwitcher: false)
+        } else if let button = mainItem.button {
+            popover.toggle(target.service, from: button, showsSwitcher: true)
+        }
+    }
+
+    /// Place l'ancre invisible : centrée sur x, son bas sur y, sur un écran.
+    private func placeLinkAnchor(at topLeft: CGPoint) -> NSView? {
+        guard let primary = NSScreen.screens.first else { return nil }
+        var point = PulseURLCommand.appKitPoint(fromTopLeft: topLeft, primaryScreenHeight: primary.frame.height)
+        // Un point hors de tout écran est ramené sur le plus proche.
+        let screen = NSScreen.screens.first { NSPointInRect(point, $0.frame) } ?? NSScreen.main ?? primary
+        let frame = screen.frame
+        point.x = min(max(point.x, frame.minX + 1), frame.maxX - 1)
+        point.y = min(max(point.y, frame.minY + 1), frame.maxY)
+
+        let panel = linkAnchor ?? makeLinkAnchor()
+        linkAnchor = panel
+        panel.setFrame(NSRect(x: point.x - 1, y: point.y - 1, width: 2, height: 1), display: false)
+        panel.orderFrontRegardless()
+        return panel.contentView
+    }
+
+    private func makeLinkAnchor() -> NSPanel {
+        let panel = NSPanel(
+            contentRect: NSRect(x: 0, y: 0, width: 2, height: 1),
+            styleMask: [.borderless, .nonactivatingPanel],
+            backing: .buffered, defer: false)
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = false
+        panel.ignoresMouseEvents = true
+        panel.isReleasedWhenClosed = false
+        panel.level = .statusBar
+        panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenAuxiliary]
+        return panel
     }
 
     @objc private func serviceClicked(_ sender: NSStatusBarButton) {

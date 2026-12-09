@@ -89,13 +89,6 @@ enum PulseLink {
     static func url(serviceID: String) -> URL {
         URL(string: "\(scheme)://ia/\(serviceID)")!
     }
-
-    /// La clé de l'IA d'un lien Pulse, ou nil si ce n'en est pas un.
-    static func serviceID(from url: URL) -> String? {
-        guard url.scheme == scheme, url.host == "ia" else { return nil }
-        let id = url.lastPathComponent
-        return id.isEmpty || id == "/" ? nil : id
-    }
 }
 
 extension WidgetSnapshot.Service {

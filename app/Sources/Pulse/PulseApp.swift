@@ -17,8 +17,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var app: AppModel?
     private var statusBar: StatusBarController?
     private var lockScreen: LockScreenWindow?
+    private var launchedAt = Date.now
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        launchedAt = .now
         let app = AppModel()
         self.app = app
         WindowRouter.shared.app = app
@@ -28,16 +30,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         WidgetRestart.afterUpdateIfNeeded()
     }
 
-    /// Un clic sur le widget : « pulse://ia/claude » ouvre la fenêtre de Claude.
+    /// Les liens pulse:// (voir PulseURLCommand) :
+    /// - « pulse://ia/claude » (widget) ouvre la fenêtre de Claude ;
+    /// - « pulse://show?x=&y= » (SketchyBar) ouvre ou ferme la fenêtre sous ce point.
     func application(_ application: NSApplication, open urls: [URL]) {
-        guard let id = urls.lazy.compactMap(PulseLink.serviceID(from:)).first,
-            let service = app?.services.first(where: { $0.service.storageKey == id })?.service
-        else { return }
+        guard let command = urls.lazy.compactMap(PulseURLCommand.init(url:)).first else { return }
+        // Lancé par le lien : les éléments de la barre viennent d'apparaître,
+        // on leur laisse le temps d'être placés.
+        let justLaunched = Date.now.timeIntervalSince(launchedAt) < 2
         Task { @MainActor in
-            // Au lancement par le lien, les éléments de la barre viennent
-            // d'apparaître : on leur laisse le temps d'être placés.
-            try? await Task.sleep(for: .milliseconds(400))
-            statusBar?.showDetail(for: service)
+            if justLaunched { try? await Task.sleep(for: .milliseconds(400)) }
+            switch command {
+            case .showService(let id):
+                if let service = app?.services.first(where: { $0.service.storageKey == id })?.service {
+                    statusBar?.showDetail(for: service)
+                }
+            case .togglePanel(let point):
+                statusBar?.togglePanel(at: point)
+            }
         }
     }
 }

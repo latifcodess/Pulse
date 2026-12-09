@@ -170,6 +170,8 @@ Avec l'option **Intégration SketchyBar**, Pulse écrit après chaque actualisat
 
 `percent` est le % utilisé de la limite la plus proche (entier de 0 à 100), `resets_at` son reset, `projected_at` l'heure à laquelle une limite sera atteinte au rythme actuel ; dates en ISO 8601 (UTC), `null` si inconnues. Côté SketchyBar : `sketchybar --add event pulse_update`, puis `--subscribe <item> pulse_update`.
 
+Pour ouvrir la fenêtre de Pulse depuis une icône SketchyBar : `open "pulse://show?x=<X>&y=<Y>"`, où X est le centre horizontal de l'icône et Y le bas de la barre, en coordonnées écran avec l'origine en haut à gauche (par exemple `click_script='open "pulse://show?x=$(( $BUTTON_X ))&y=40"'`). La fenêtre s'ouvre centrée sous ce point, sans sortir de l'écran ; un deuxième appel la ferme, comme un clic ailleurs ou Échap. Sans `x` et `y`, elle s'ouvre sous l'icône de la barre des menus.
+
 ---
 
 ## 🔄 Mises à jour

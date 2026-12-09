@@ -17,11 +17,16 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
     private let app: AppModel
     private let popover = NSPopover()
     private let selection = DetailSelection()
-    /// Le bouton sous lequel la fenêtre est ouverte.
-    private weak var anchor: NSStatusBarButton?
+    /// La vue sous laquelle la fenêtre est ouverte : un bouton de la barre des
+    /// menus, ou l'ancre invisible d'un lien pulse://show.
+    private weak var anchor: NSView?
     /// Un clic sur le bouton ferme d'abord la fenêtre (clic à l'extérieur) :
     /// on s'en souvient pour ne pas la rouvrir aussitôt.
-    private var closedAt: (button: NSStatusBarButton, date: Date)?
+    private var closedAt: (view: NSView, date: Date)?
+    /// La dernière fermeture, quelle qu'en soit la cause (voir toggleFromLink).
+    private var lastClosedAt: Date?
+    /// Appelé à la fermeture (pour retirer l'ancre d'un lien).
+    var onClose: (() -> Void)?
     /// Surveillent les clics pendant que la fenêtre est ouverte (voir
     /// watchOutsideClicks).
     private var clickMonitors: [Any] = []
@@ -38,13 +43,13 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
     /// Ouvre la fenêtre de `service` sous `button`, ou la ferme si elle y est
     /// déjà ouverte. `showsSwitcher` : une rangée de logos pour passer d'une
     /// IA à l'autre (élément regroupé ou compact).
-    func toggle(_ service: AiService, from button: NSStatusBarButton, showsSwitcher: Bool) {
+    func toggle(_ service: AiService, from button: NSView, showsSwitcher: Bool) {
         if popover.isShown {
             let same = anchor === button
             popover.performClose(nil)
             if same { return }
         }
-        if let closedAt, closedAt.button === button, Date.now.timeIntervalSince(closedAt.date) < 0.3 {
+        if let closedAt, closedAt.view === button, Date.now.timeIntervalSince(closedAt.date) < 0.3 {
             self.closedAt = nil
             return
         }
@@ -53,7 +58,7 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
 
     /// Ouvre la fenêtre de `service`, sans la refermer si elle est déjà
     /// ouverte (lien du widget) : elle passe simplement à cette IA.
-    func show(_ service: AiService, from button: NSStatusBarButton, showsSwitcher: Bool) {
+    func show(_ service: AiService, from button: NSView, showsSwitcher: Bool) {
         if popover.isShown, anchor === button {
             selection.service = service
             NSApp.activate()
@@ -63,7 +68,32 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
         open(service, from: button, showsSwitcher: showsSwitcher)
     }
 
-    private func open(_ service: AiService, from button: NSStatusBarButton, showsSwitcher: Bool) {
+    /// La fenêtre est ouverte (sous une icône ou un lien).
+    var isOpen: Bool { popover.isShown }
+
+    /// Ferme la fenêtre si elle est ouverte.
+    func closeIfOpen() {
+        if popover.isShown { popover.performClose(nil) }
+    }
+
+    /// pulse://show : ferme la fenêtre si elle est ouverte, sinon l'ouvre sous
+    /// `anchor`. Cliquer sur l'icône SketchyBar alors que la fenêtre est
+    /// ouverte la ferme d'abord (clic à l'extérieur), puis envoie le lien :
+    /// juste après une fermeture, le lien ne la rouvre donc pas.
+    func toggleFromLink(_ service: AiService, from anchor: NSView, showsSwitcher: Bool) {
+        if popover.isShown {
+            popover.performClose(nil)
+            return
+        }
+        if let lastClosedAt, Date.now.timeIntervalSince(lastClosedAt) < 0.6 {
+            self.lastClosedAt = nil
+            onClose?()
+            return
+        }
+        open(service, from: anchor, showsSwitcher: showsSwitcher)
+    }
+
+    private func open(_ service: AiService, from button: NSView, showsSwitcher: Bool) {
         selection.service = service
         let controller = NSHostingController(rootView: DetailContainer(
             app: app,
@@ -106,6 +136,18 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
         }) {
             clickMonitors.append(global)
         }
+        // Échap ferme la fenêtre, comme un menu.
+        if let escape = NSEvent.addLocalMonitorForEvents(matching: .keyDown, handler: { [weak self] event in
+            guard event.keyCode == 53 else { return event }
+            let handled = MainActor.assumeIsolated { () -> Bool in
+                guard let self, self.popover.isShown else { return false }
+                self.close()
+                return true
+            }
+            return handled ? nil : event
+        }) {
+            clickMonitors.append(escape)
+        }
         // Clic dans Pulse, hors de la fenêtre (réglages, une autre icône de la barre).
         if let local = NSEvent.addLocalMonitorForEvents(matching: mask, handler: { [weak self] event in
             MainActor.assumeIsolated {
@@ -134,8 +176,10 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
         guard !popover.isShown else { return }
         stopWatchingClicks()
         if let anchor { closedAt = (anchor, .now) }
+        lastClosedAt = .now
         anchor = nil
         popover.contentViewController = nil
+        onClose?()
     }
 }
 
