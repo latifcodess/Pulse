@@ -18,8 +18,8 @@ sketchybar --add event pulse_update \
   --add item "$PULSE_ITEM" right \
   --set "$PULSE_ITEM" \
         padding_left=10 \
-        icon="" icon.width=13 icon.padding_right=0 \
-        label="—" label.padding_left=8 \
+        icon="" icon.width=13 icon.padding_right=4 \
+        label="—" label.padding_left=4 \
         update_freq=60 \
         script="$PULSE_DIR/pulse.sh" \
         click_script="$PULSE_DIR/pulse_click.sh" \
@@ -28,8 +28,8 @@ sketchybar --add event pulse_update \
 # ici, puisque le logo est une image de fond de l'icône (icon.background.image)
 # et non un texte : la marge se règle sur l'item.
 # icon.width : la place du logo (à agrandir avec PULSE_ICON_SCALE).
-# label.padding_left : l'espace entre le logo et le %, réglé ici en entier
-# (icon.padding_right=0) pour ne pas dépendre des valeurs par défaut de votre
-# barre ; sinon le logo peut toucher le %.
+# icon.padding_right + label.padding_left : l'espace entre le logo et le %
+# (4 + 4), fixés ici pour ne pas dépendre des valeurs par défaut de votre
+# barre ; à 0, le logo toucherait le %.
 # Événement pulse_update : envoyé par Pulse à chaque actualisation ;
 # update_freq=60 : relecture de secours.
