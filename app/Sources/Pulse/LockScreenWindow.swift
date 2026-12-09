@@ -123,18 +123,30 @@ final class LockScreenWindow {
             return
         }
         prepare(using: skyLight)
-        // Visible seulement pendant le verrouillage.
-        panel?.alphaValue = isLocked ? 1 : 0
-        if let panel { place(panel) }
+        guard let panel else { return }
+        if isLocked {
+            // Rangée dans l'espace d'abord, puis affichée (comme SkyLightWindow).
+            place(panel)
+            if let space {
+                let connection = skyLight.mainConnectionID()
+                _ = skyLight.addWindowsAndRemoveFromSpaces(
+                    connection, space, [panel.windowNumber] as CFArray, Self.removeFromAllSpaces)
+            }
+            panel.orderFrontRegardless()
+        } else {
+            // Hors verrouillage, la fenêtre n'est pas à l'écran du tout : sinon
+            // des outils comme SketchyBar la listent comme un élément de Pulse.
+            panel.orderOut(nil)
+        }
         Self.logger.notice("Fenêtre \(self.isLocked ? "affichée" : "masquée", privacy: .public)")
     }
 
-    /// Crée l'espace et y range la fenêtre (invisible), une seule fois.
+    /// Crée l'espace au-dessus de l'écran verrouillé et la fenêtre, une seule
+    /// fois. La fenêtre n'est montrée qu'au verrouillage.
     private func prepare(using skyLight: SkyLight) {
         guard panel == nil else { return }
         let panel = makePanel()
         place(panel)
-        panel.alphaValue = 0
         self.panel = panel
 
         let connection = skyLight.mainConnectionID()
@@ -148,8 +160,6 @@ final class LockScreenWindow {
         let added = skyLight.addWindowsAndRemoveFromSpaces(
             connection, newSpace, [panel.windowNumber] as CFArray, Self.removeFromAllSpaces)
         space = newSpace
-        // Rangée dans l'espace d'abord, puis affichée (comme SkyLightWindow).
-        panel.orderFrontRegardless()
         Self.logger.notice("""
             Espace \(newSpace, privacy: .public) prêt : niveau \(level, privacy: .public), \
             affichage \(shown, privacy: .public), fenêtre \(panel.windowNumber, privacy: .public) \
