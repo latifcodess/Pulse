@@ -54,7 +54,7 @@ struct SmallServiceView: View {
                             .foregroundStyle(stale ? PulseTheme.tertiary : PulseTheme.text)
                     }
                     .frame(width: 64, height: 64)
-                    let lines = WidgetFormat.labelLines(window.label)
+                    let lines = LimitLabel.lines(window.label)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(lines.0)
                         if let second = lines.1 { Text(second) }
@@ -69,7 +69,7 @@ struct SmallServiceView: View {
                 } else {
                     VStack(alignment: .leading, spacing: 2) {
                         if let fullAt = window.projectedFullAt {
-                            Text("Limite vers \(ChartFormat.time(fullAt, now: now))")
+                            Text("Limit around \(ChartFormat.time(fullAt, now: now))")
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(PulseTheme.warningText)
                         }
@@ -165,11 +165,11 @@ private struct LargeLimitRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack {
-                Text(isNearest ? window.label : "\(window.label) · \(UsageFormatShort.percent(window.percent))")
+                Text(isNearest ? LimitLabel.display(window.label) : "\(LimitLabel.display(window.label)) · \(UsageFormatShort.percent(window.percent))")
                     .fontWeight(.semibold)
                 Spacer(minLength: 8)
                 if let fullAt = window.projectedFullAt, !stale {
-                    Text("Limite vers \(ChartFormat.time(fullAt, now: now))")
+                    Text("Limit around \(ChartFormat.time(fullAt, now: now))")
                         .foregroundStyle(PulseTheme.warningText)
                 } else if let resetsAt = window.resetsAt {
                     Text(WidgetFormat.reset(resetsAt, now: now))
@@ -243,12 +243,12 @@ struct MediumRow: View {
     @ViewBuilder
     private func subtitle(window: WidgetSnapshot.Window?, stale: Bool) -> some View {
         if !service.followed {
-            Text("Non suivie").foregroundStyle(PulseTheme.tertiary)
+            Text(String(localized: "widget.notTracked", defaultValue: "Not tracked", comment: "An AI (feminine in French) not tracked")).foregroundStyle(PulseTheme.tertiary)
         } else if let window {
             if stale {
                 Text(WidgetFormat.updated(service.updatedAt, now: now)).foregroundStyle(PulseTheme.secondary)
             } else if let fullAt = window.projectedFullAt {
-                Text("Limite vers \(ChartFormat.time(fullAt, now: now))").foregroundStyle(PulseTheme.warningText)
+                Text("Limit around \(ChartFormat.time(fullAt, now: now))").foregroundStyle(PulseTheme.warningText)
             } else if let resetsAt = window.resetsAt {
                 Text(WidgetFormat.shortReset(resetsAt, now: now)).foregroundStyle(PulseTheme.secondary)
             }
@@ -298,8 +298,8 @@ private struct NoDataView: View {
                 LogoBadge(kind: WidgetSnapshot.Service.kind(for: serviceID), size: 19)
             }
             Text(notFollowed
-                ? "Cette IA n'est pas suivie dans Pulse."
-                : "Ouvrez Pulse pour afficher vos limites.")
+                ? String(localized: "This AI isn't tracked in Pulse.")
+                : String(localized: "Open Pulse to show your limits."))
                 .font(.system(size: 12))
                 .foregroundStyle(PulseTheme.secondary)
                 .multilineTextAlignment(.center)
@@ -319,7 +319,7 @@ enum UsageFormatShort {
 }
 
 enum WidgetFormat {
-    private static let locale = Locale(identifier: "fr_FR")
+    private static var locale: Locale { AppLocale.current }
 
     /// Bleu, orange ou rouge selon les seuils de l'IA ; gris si périmé.
     static func color(_ percent: Double, _ service: WidgetSnapshot.Service, stale: Bool) -> Color {
@@ -330,55 +330,44 @@ enum WidgetFormat {
     /// « Reset à 17:00 », ou « Reset lun. 09:00 » un autre jour.
     static func reset(_ date: Date, now: Date) -> String {
         Calendar.current.isDate(date, inSameDayAs: now)
-            ? "Reset à \(ChartFormat.time(date))"
-            : "Reset \(ChartFormat.dayAndTime(date))"
+            ? String(localized: "Resets at \(ChartFormat.time(date))")
+            : String(localized: "Resets \(ChartFormat.dayAndTime(date))")
     }
 
     /// Plus court, pour le widget moyen : « Reset 18:10 », « Reset demain »,
     /// « Reset lun. », « Reset 1 déc. ».
     static func shortReset(_ date: Date, now: Date) -> String {
         let calendar = Calendar.current
-        if calendar.isDate(date, inSameDayAs: now) { return "Reset \(ChartFormat.time(date))" }
-        if calendar.isDateInTomorrow(date) { return "Reset demain" }
-        if date.timeIntervalSince(now) < 6 * 86400 { return "Reset \(ChartFormat.day(date))" }
-        return "Reset \(date.formatted(.dateTime.day().month(.abbreviated).locale(locale)))"
+        if calendar.isDate(date, inSameDayAs: now) { return String(localized: "Resets \(ChartFormat.time(date))") }
+        if calendar.isDateInTomorrow(date) { return String(localized: "Resets tomorrow") }
+        if date.timeIntervalSince(now) < 6 * 86400 { return String(localized: "Resets \(ChartFormat.day(date))") }
+        let day = date.formatted(.dateTime.day().month(.abbreviated).locale(locale))
+        return String(localized: "Resets \(day)", comment: "Widget: reset on a later date, e.g. Resets Dec 1")
     }
 
     /// « à l'instant », « il y a 25 min », « il y a 2 h ».
     static func updated(_ date: Date?, now: Date) -> String {
-        guard let date else { return "pas encore mis à jour" }
+        guard let date else { return String(localized: "not updated yet") }
         let minutes = max(0, Int(now.timeIntervalSince(date) / 60))
-        if minutes < 1 { return "à l'instant" }
-        if minutes < 60 { return "il y a \(minutes) min" }
-        return "il y a \(minutes / 60) h"
-    }
-
-    /// « Session (5 h) » → (« Session », « 5 h »).
-    static func labelLines(_ label: String) -> (String, String?) {
-        guard let open = label.firstIndex(of: "("), let close = label.lastIndex(of: ")"), open < close else {
-            return (label, nil)
-        }
-        let first = label[..<open].trimmingCharacters(in: .whitespaces)
-        let second = label[label.index(after: open)..<close].trimmingCharacters(in: .whitespaces)
-        return (first.isEmpty ? label : first, second.isEmpty ? nil : second)
+        if minutes < 1 { return String(localized: "just now") }
+        if minutes < 60 { return String(localized: "\(minutes) min ago") }
+        return String(localized: "\(minutes / 60)h ago")
     }
 
     /// « de la session 5 h », « de la semaine », ou le nom de la limite.
     static func limitPhrase(_ label: String) -> String {
-        let lower = label.lowercased(with: locale)
-        guard lower.hasPrefix("session") || lower.hasPrefix("semaine") else { return label }
-        return "de la " + lower.replacingOccurrences(of: "(", with: "").replacingOccurrences(of: ")", with: "")
+        LimitLabel.phrase(label)
     }
 
     static func stateText(_ state: WidgetSnapshot.State) -> String {
         switch state {
-        case .loading: "Chargement…"
-        case .ok: "Données indisponibles"
-        case .offline: "Hors ligne"
-        case .notConnected: "Non connecté"
-        case .expired: "Connexion expirée"
-        case .blocked: "Accès bloqué"
-        case .unavailable: "Données indisponibles"
+        case .loading: String(localized: "Loading…")
+        case .ok: String(localized: "Data unavailable")
+        case .offline: String(localized: "Offline")
+        case .notConnected: String(localized: "Not connected")
+        case .expired: String(localized: "Sign-in expired")
+        case .blocked: String(localized: "Access blocked")
+        case .unavailable: String(localized: "Data unavailable")
         }
     }
 }

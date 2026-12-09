@@ -231,7 +231,7 @@ private struct LockScreenView: View {
                             .fontWeight(.semibold)
                             .foregroundStyle(Self.color(level))
                         if let fullAt = model.earliestProjection {
-                            Text("· limite \(DetailView.time(fullAt, now: .now))")
+                            Text("· limit \(DetailView.time(fullAt, now: .now))")
                                 .foregroundStyle(.white.opacity(0.35))
                         }
                     }

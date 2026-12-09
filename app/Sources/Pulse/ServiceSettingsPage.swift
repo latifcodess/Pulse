@@ -17,14 +17,14 @@ struct ServiceSettingsPage: View {
                 PageTitle(service.title)
                 Spacer()
                 HStack(spacing: 10) {
-                    Text("Suivre")
+                    Text("Track")
                         .font(.system(size: 13))
                         .foregroundStyle(PulseTheme.secondary)
-                    PulseSwitch(isOn: $model.isEnabled, label: "Suivre \(service.title)")
+                    PulseSwitch(isOn: $model.isEnabled, label: String(localized: "Track \(service.title)"))
                 }
             }
             if !model.isEnabled {
-                SettingsNote("Sans suivi, \(service.title) est retiré de la barre des menus et Pulse ne fait plus aucune requête pour lui.")
+                SettingsNote(String(localized: "When not tracked, \(service.title) is removed from the menu bar and Pulse stops making any request for it."))
             }
 
             if service == .claude {
@@ -48,17 +48,17 @@ private struct ClaudeConnectionSection: View {
     @AppStorage(ClaudeAuthMethod.storageKey) private var method = ClaudeAuthMethod.claudeCode
 
     var body: some View {
-        SettingsSection(title: "Connexion") {
+        SettingsSection(title: String(localized: "Connection")) {
             SegmentedControl(
                 options: ClaudeAuthMethod.allCases.map { ($0, $0.title) },
                 selection: $method,
-                label: "Méthode de connexion")
+                label: String(localized: "Connection method"))
             .onChange(of: method) { model.refreshNow() }
 
             switch method {
             case .claudeCode:
                 ConnectionStatusLine(
-                    model: model, method: "via Claude Code",
+                    model: model, method: String(localized: "via Claude Code"),
                     plan: app.claudeAccount.plan
                 ) {
                     RefreshButton(model: model)
@@ -66,12 +66,12 @@ private struct ClaudeConnectionSection: View {
                 CliInstructions(service: .claude, isSignedIn: model.isSignedIn)
             case .claudeAi:
                 let connected = app.claudeAccount.claudeAiConnected
-                ConnectionStatusLine(model: model, method: "avec le compte claude.ai") {
+                ConnectionStatusLine(model: model, method: String(localized: "with your claude.ai account")) {
                     if connected {
-                        Button("Se déconnecter") { app.disconnectClaudeAi() }
+                        Button("Sign Out") { app.disconnectClaudeAi() }
                             .buttonStyle(.pulse)
                     } else {
-                        Button("Se connecter…") { WindowRouter.shared.show(WindowID.claudeLogin) }
+                        Button("Sign In…") { WindowRouter.shared.show(WindowID.claudeLogin) }
                             .buttonStyle(.pulsePrimary)
                     }
                 }
@@ -96,24 +96,24 @@ private struct AccountConnectionSection: View {
     private var service: AiService { model.service }
 
     var body: some View {
-        SettingsSection(title: "Connexion") {
+        SettingsSection(title: String(localized: "Connection")) {
             SegmentedControl(
                 options: [(ConnectionMethod.cli, service.cliName), (.account, service.accountName)],
                 selection: $method,
-                label: "Méthode de connexion")
+                label: String(localized: "Connection method"))
             .onChange(of: method) { model.refreshNow() }
 
             switch method {
             case .cli:
-                ConnectionStatusLine(model: model, method: "via \(service.cliName)") {
+                ConnectionStatusLine(model: model, method: String(localized: "via \(service.cliName)")) {
                     RefreshButton(model: model)
                 }
                 CliInstructions(service: service, isSignedIn: model.isSignedIn)
             case .account:
                 let connected = app.account(for: service)?.isConnected == true
-                ConnectionStatusLine(model: model, method: "avec le \(service.accountName.lowercasedFirst)") {
+                ConnectionStatusLine(model: model, method: String(localized: "with your \(service.accountNameInSentence)")) {
                     if connected {
-                        Button("Se déconnecter") { app.disconnectAccount(service) }
+                        Button("Sign Out") { app.disconnectAccount(service) }
                             .buttonStyle(.pulse)
                     } else {
                         signInButton
@@ -130,20 +130,20 @@ private struct AccountConnectionSection: View {
     private var signInButton: some View {
         switch service {
         case .chatGpt:
-            Button("Se connecter…") { WindowRouter.shared.show(WindowID.chatGptLogin) }
+            Button("Sign In…") { WindowRouter.shared.show(WindowID.chatGptLogin) }
                 .buttonStyle(.pulsePrimary)
         case .copilot:
-            Button("Se connecter…") { WindowRouter.shared.show(WindowID.githubLogin) }
+            Button("Sign In…") { WindowRouter.shared.show(WindowID.githubLogin) }
                 .buttonStyle(.pulsePrimary)
         case .gemini:
             if case .waiting = app.googleSignIn.phase {
                 HStack(spacing: 8) {
                     ProgressView().controlSize(.small)
-                    Button("Annuler") { app.googleSignIn.cancel() }
+                    Button("Cancel") { app.googleSignIn.cancel() }
                         .buttonStyle(.pulse)
                 }
             } else {
-                Button("Se connecter avec Google…") { app.signInWithGoogle() }
+                Button("Sign In with Google…") { app.signInWithGoogle() }
                     .buttonStyle(.pulsePrimary)
             }
         case .claude:
@@ -155,11 +155,11 @@ private struct AccountConnectionSection: View {
     private var signInNote: some View {
         switch service {
         case .chatGpt:
-            SettingsNote("Connectez-vous avec l'adresse e-mail de votre compte : la connexion via Google, Apple ou Microsoft peut être refusée dans cette fenêtre.")
+            SettingsNote(String(localized: "Sign in with your account's email address: signing in with Google, Apple or Microsoft may be refused in this window."))
         case .gemini:
             switch app.googleSignIn.phase {
             case .waiting:
-                SettingsNote("Connexion en cours dans votre navigateur…")
+                SettingsNote(String(localized: "Signing in in your browser…"))
             case .failed(let message):
                 SettingsNote(message, color: PulseTheme.warningText)
             case .idle:
@@ -207,19 +207,19 @@ private struct ConnectionStatus {
     @MainActor
     init(model: UsageModel, method: String, plan: String?) {
         guard model.isEnabled else {
-            (title, color) = ("Non suivi", PulseTheme.disconnected)
+            (title, color) = (String(localized: "Not tracked"), PulseTheme.disconnected)
             return
         }
         switch model.state {
-        case nil: (title, color) = ("Vérification…", PulseTheme.disconnected)
+        case nil: (title, color) = (String(localized: "Checking…"), PulseTheme.disconnected)
         case .ok:
-            let planText = plan.map { " · plan \($0)" } ?? ""
-            (title, color) = ("Connecté \(method)\(planText)", PulseTheme.connected)
-        case .offline: (title, color) = ("Hors ligne", PulseTheme.disconnected)
-        case .notConnected: (title, color) = ("Non connecté", PulseTheme.disconnected)
-        case .expired: (title, color) = ("Connexion expirée", PulseTheme.warning)
-        case .blocked: (title, color) = ("Connecté, accès bloqué", PulseTheme.warning)
-        case .unavailable: (title, color) = ("Données indisponibles", PulseTheme.warning)
+            let planText = plan.map { String(localized: " · \($0) plan") } ?? ""
+            (title, color) = (String(localized: "Connected \(method)\(planText)"), PulseTheme.connected)
+        case .offline: (title, color) = (String(localized: "Offline"), PulseTheme.disconnected)
+        case .notConnected: (title, color) = (String(localized: "Not connected"), PulseTheme.disconnected)
+        case .expired: (title, color) = (String(localized: "Sign-in expired"), PulseTheme.warning)
+        case .blocked: (title, color) = (String(localized: "Connected, access blocked"), PulseTheme.warning)
+        case .unavailable: (title, color) = (String(localized: "Data unavailable"), PulseTheme.warning)
         }
     }
 }
@@ -228,7 +228,7 @@ private struct RefreshButton: View {
     let model: UsageModel
 
     var body: some View {
-        Button("Vérifier maintenant") { model.refreshNow() }
+        Button("Check Now") { model.refreshNow() }
             .buttonStyle(.pulse)
             .disabled(!model.isEnabled || model.isRefreshing)
     }
@@ -244,7 +244,7 @@ private struct CliInstructions: View {
     var body: some View {
         let instruction = isSignedIn ? service.logoutInstruction : service.loginInstruction
         VStack(alignment: .leading, spacing: 8) {
-            Text(isSignedIn ? "Pour se déconnecter, dans le Terminal :" : "Pour se connecter, dans le Terminal :")
+            Text(isSignedIn ? String(localized: "To sign out, in Terminal:") : String(localized: "To sign in, in Terminal:"))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(PulseTheme.secondary)
             if let command = instruction.command {
@@ -255,12 +255,12 @@ private struct CliInstructions: View {
                         .padding(.horizontal, 10)
                         .frame(height: 28)
                         .background(Color.black.opacity(0.35), in: RoundedRectangle(cornerRadius: 7))
-                    Button("Copier") {
+                    Button("Copy") {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(command, forType: .string)
                     }
                     .buttonStyle(.pulse)
-                    Button("Ouvrir le Terminal") {
+                    Button("Open Terminal") {
                         NSWorkspace.shared.openApplication(
                             at: URL(fileURLWithPath: "/System/Applications/Utilities/Terminal.app"),
                             configuration: NSWorkspace.OpenConfiguration())
@@ -288,55 +288,60 @@ extension AiService {
     var cliName: String {
         switch self {
         case .claude: "Claude Code"
-        case .chatGpt: "Codex CLI"
-        case .gemini: "Gemini CLI"
-        case .copilot: "GitHub CLI"
+        case .chatGpt: String(localized: "Codex CLI")
+        case .gemini: String(localized: "Gemini CLI")
+        case .copilot: String(localized: "GitHub CLI")
         }
     }
 
     /// Le compte qu'on peut connecter directement dans Pulse.
     var accountName: String {
         switch self {
-        case .claude: "Compte claude.ai"
-        case .chatGpt: "Compte ChatGPT"
-        case .gemini: "Compte Google"
-        case .copilot: "Compte GitHub"
+        case .claude: String(localized: "claude.ai account")
+        case .chatGpt: String(localized: "ChatGPT account")
+        case .gemini: String(localized: "Google account")
+        case .copilot: String(localized: "GitHub account")
+        }
+    }
+
+    /// Le compte, au milieu d'une phrase : « your ChatGPT account »,
+    /// « votre compte ChatGPT » (sans majuscule en français).
+    var accountNameInSentence: String {
+        switch self {
+        case .claude: String(localized: "account.inSentence.claude", defaultValue: "claude.ai account", comment: "Mid-sentence, after 'your'")
+        case .chatGpt: String(localized: "account.inSentence.chatgpt", defaultValue: "ChatGPT account", comment: "Mid-sentence, after 'your'")
+        case .gemini: String(localized: "account.inSentence.gemini", defaultValue: "Google account", comment: "Mid-sentence, after 'your'")
+        case .copilot: String(localized: "account.inSentence.copilot", defaultValue: "GitHub account", comment: "Mid-sentence, after 'your'")
         }
     }
 
     fileprivate var loginInstruction: CliInstruction {
         switch self {
         case .claude:
-            CliInstruction(command: "claude", note: "Dans Claude Code, tapez /login. Pulse lit ensuite le token dans le Trousseau.")
+            CliInstruction(command: "claude", note: String(localized: "In Claude Code, type /login. Pulse then reads the token from the Keychain."))
         case .chatGpt:
-            CliInstruction(command: "codex login", note: "Connectez-vous avec votre compte ChatGPT dans le navigateur qui s'ouvre.")
+            CliInstruction(command: "codex login", note: String(localized: "Sign in with your ChatGPT account in the browser that opens."))
         case .gemini:
-            CliInstruction(command: "gemini", note: "Choisissez « Login with Google », puis connectez-vous dans le navigateur.")
+            CliInstruction(command: "gemini", note: String(localized: "Choose “Login with Google”, then sign in in the browser."))
         case .copilot:
-            CliInstruction(command: "gh auth login", note: "Si gh n'est pas installé : brew install gh.")
+            CliInstruction(command: "gh auth login", note: String(localized: "If gh isn't installed: brew install gh."))
         }
     }
 
     fileprivate var logoutInstruction: CliInstruction {
         switch self {
         case .claude:
-            CliInstruction(command: "claude", note: "Dans Claude Code, tapez /logout. Pulse ne modifie jamais ses identifiants.")
+            CliInstruction(command: "claude", note: String(localized: "In Claude Code, type /logout. Pulse never changes its credentials."))
         case .chatGpt:
-            CliInstruction(command: "codex logout", note: "Pulse ne modifie jamais les identifiants de Codex.")
+            CliInstruction(command: "codex logout", note: String(localized: "Pulse never changes Codex's credentials."))
         case .gemini:
-            CliInstruction(command: nil, note: "Dans Gemini CLI, tapez /auth pour changer de compte. Pulse ne modifie jamais ses identifiants.")
+            CliInstruction(command: nil, note: String(localized: "In Gemini CLI, type /auth to switch accounts. Pulse never changes its credentials."))
         case .copilot:
-            CliInstruction(command: "gh auth logout", note: "Pulse ne modifie jamais les identifiants de GitHub CLI.")
+            CliInstruction(command: "gh auth logout", note: String(localized: "Pulse never changes GitHub CLI's credentials."))
         }
     }
 }
 
-extension String {
-    /// « Compte ChatGPT » → « compte ChatGPT ».
-    var lowercasedFirst: String {
-        prefix(1).lowercased() + dropFirst()
-    }
-}
 
 // MARK: - Affichage
 
@@ -346,31 +351,31 @@ private struct DisplaySection: View {
 
     var body: some View {
         @Bindable var settings = model.settings
-        SettingsSection(title: "Affichage", spacing: 14) {
+        SettingsSection(title: String(localized: "Display"), spacing: 14) {
             HStack(alignment: .top, spacing: 24) {
-                labeled("Valeur dans la barre") {
+                labeled(String(localized: "Value in the bar")) {
                     SegmentedControl(
                         options: displayOptions, selection: $settings.display,
-                        height: 26, fills: true, label: "Valeur dans la barre")
+                        height: 26, fills: true, label: String(localized: "Value in the bar"))
                 }
-                labeled("Format") {
+                labeled(String(localized: "Format")) {
                     SegmentedControl(
                         options: ValueMode.allCases.map { ($0, $0.title) }, selection: $settings.valueMode,
-                        height: 26, fills: true, label: "Format")
+                        height: 26, fills: true, label: String(localized: "Format"))
                 }
             }
             HStack(alignment: .top, spacing: 24) {
                 ThresholdSlider(
-                    title: "Seuil orange", value: $settings.thresholds.warning,
+                    title: String(localized: "Orange threshold"), value: $settings.thresholds.warning,
                     range: 5...(settings.thresholds.critical - 5), color: PulseTheme.warning)
                 .frame(maxWidth: .infinity)
                 ThresholdSlider(
-                    title: "Seuil rouge", value: $settings.thresholds.critical,
+                    title: String(localized: "Red threshold"), value: $settings.thresholds.critical,
                     range: (settings.thresholds.warning + 5)...100, color: PulseTheme.critical)
                 .frame(maxWidth: .infinity)
             }
             .padding(.top, 2)
-            SettingsNote("Les seuils portent sur le % utilisé, même si la barre affiche le restant.")
+            SettingsNote(String(localized: "Thresholds apply to the % used, even when the bar shows what's left."))
         }
     }
 
@@ -385,19 +390,14 @@ private struct DisplaySection: View {
     /// « Session », « Semaine »… d'après les limites de l'IA, quand elles
     /// sont connues.
     private var displayOptions: [(value: BarDisplay, title: String)] {
-        let labels = model.windows.map { Self.shortLabel($0.label) }
+        let labels = model.windows.map { LimitLabel.short($0.label) }
         return [
-            (.first, labels.first ?? "1re limite"),
-            (.second, labels.count > 1 ? labels[1] : "2e limite"),
-            (.both, "Les deux"),
+            (.first, labels.first ?? String(localized: "1st limit")),
+            (.second, labels.count > 1 ? labels[1] : String(localized: "2nd limit")),
+            (.both, String(localized: "Both")),
         ]
     }
 
-    /// « Session (5 h) » → « Session ».
-    private static func shortLabel(_ label: String) -> String {
-        let short = label.split(separator: "(").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? label
-        return short.isEmpty ? label : short
-    }
 }
 
 // MARK: - Aperçu et actualisation
@@ -415,15 +415,15 @@ private struct PreviewSection: View {
     var body: some View {
         SettingsSection(padding: EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16)) {
             HStack(spacing: 14) {
-                Text("Aperçu").font(.system(size: 13))
+                Text("Preview").font(.system(size: 13))
                 chip
-                    .help(model.windows.isEmpty ? "Valeurs d'exemple" : "Valeurs actuelles")
+                    .help(model.windows.isEmpty ? String(localized: "Sample values") : String(localized: "Current values"))
                 Spacer(minLength: 12)
-                Text("Actualiser toutes les").font(.system(size: 13))
+                Text("Refresh every").font(.system(size: 13))
                 PopupMenu(
                     options: ServiceSettings.intervals.map { ($0, UsageFormat.interval($0)) },
                     selection: $model.refreshInterval,
-                    label: "Actualiser toutes les")
+                    label: String(localized: "Refresh every"))
             }
         }
     }

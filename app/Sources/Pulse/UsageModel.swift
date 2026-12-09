@@ -136,12 +136,12 @@ final class UsageModel {
     private static func stateText(_ state: AiState?) -> String {
         switch state {
         case nil: "…"
-        case .ok, .offline(.some): "indisponible"
-        case .offline(nil): "hors ligne"
-        case .notConnected: "non connecté"
-        case .expired: "expiré"
-        case .blocked: "bloqué"
-        case .unavailable: "indisponible"
+        case .ok, .offline(.some): String(localized: "unavailable")
+        case .offline(nil): String(localized: "offline")
+        case .notConnected: String(localized: "not connected")
+        case .expired: String(localized: "expired")
+        case .blocked: String(localized: "blocked")
+        case .unavailable: String(localized: "unavailable")
         }
     }
 }

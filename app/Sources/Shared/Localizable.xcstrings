@@ -1,0 +1,3204 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    " · %@ plan": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · plan %@"
+          }
+        }
+      }
+    },
+    " · limit around %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · limite vers %@"
+          }
+        }
+      }
+    },
+    "%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%"
+          }
+        }
+      }
+    },
+    "%@ (%@)": {
+      "comment": "Limit name with its duration, e.g. Session (5h)",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@)"
+          }
+        }
+      }
+    },
+    "%@ Click to open Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Cliquez pour ouvrir les réglages."
+          }
+        }
+      }
+    },
+    "%@ available again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de nouveau disponible"
+          }
+        }
+      }
+    },
+    "%@ reset": {
+      "comment": "Chart axis: time of the reset",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reset"
+          }
+        }
+      }
+    },
+    "%@: %@": {
+      "comment": "Menu bar tooltip: AI name and its value",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : %@"
+          }
+        }
+      }
+    },
+    "%@: %@ used": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : %@ utilisé"
+          }
+        }
+      }
+    },
+    "%@: limit almost reached": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : limite bientôt atteinte"
+          }
+        }
+      }
+    },
+    "%@: session expired": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : session expirée"
+          }
+        }
+      }
+    },
+    "%lld %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %@"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "comment": "Usage limit name, e.g. 30 days",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld min": {
+      "comment": "Minutes",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld min ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il y a %lld min"
+          }
+        }
+      }
+    },
+    "%lld s": {
+      "comment": "Seconds",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld s"
+          }
+        }
+      }
+    },
+    "%lld%%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %%"
+          }
+        }
+      }
+    },
+    "%lldh": {
+      "comment": "A duration in hours, e.g. 5h",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld h"
+          }
+        }
+      }
+    },
+    "%lldh ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il y a %lld h"
+          }
+        }
+      }
+    },
+    "100%% around %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 %% vers %@"
+          }
+        }
+      }
+    },
+    "1st limit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1re limite"
+          }
+        }
+      }
+    },
+    "2nd limit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2e limite"
+          }
+        }
+      }
+    },
+    "3rd limit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3e limite"
+          }
+        }
+      }
+    },
+    "A Pulse update is available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une mise à jour de Pulse est disponible"
+          }
+        }
+      }
+    },
+    "A new version of Pulse is available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une nouvelle version de Pulse est disponible"
+          }
+        }
+      }
+    },
+    "AI": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IA"
+          }
+        }
+      }
+    },
+    "Above": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au-dessus de"
+          }
+        }
+      }
+    },
+    "Access blocked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès bloqué"
+          }
+        }
+      }
+    },
+    "Access temporarily blocked. Retrying in %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès temporairement bloqué. Nouvel essai dans %@."
+          }
+        }
+      }
+    },
+    "Add an Alert": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une alerte"
+          }
+        }
+      }
+    },
+    "Alerts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertes"
+          }
+        }
+      }
+    },
+    "All 4 AIs at a glance: %, projection or reset.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les 4 IA d'un coup d'œil : %, projection ou reset."
+          }
+        }
+      }
+    },
+    "All AIs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les IA"
+          }
+        }
+      }
+    },
+    "Allow": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisées"
+          }
+        }
+      }
+    },
+    "An AI's closest limit, with its projection; in large, the chart and all its limits.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La limite la plus proche d'une IA, avec sa projection ; en grand, le graphique et toutes ses limites."
+          }
+        }
+      }
+    },
+    "Asking GitHub for a code…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demande d'un code à GitHub…"
+          }
+        }
+      }
+    },
+    "At launch, then every day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au lancement, puis chaque jour"
+          }
+        }
+      }
+    },
+    "At the current pace of use. Only once per window.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au rythme actuel de consommation. Une seule fois par fenêtre."
+          }
+        }
+      }
+    },
+    "At the current pace, the limit will be reached around %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au rythme actuel, la limite sera atteinte vers %@."
+          }
+        }
+      }
+    },
+    "At the current pace, you'll be blocked from %@ to %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au rythme actuel, tu seras bloqué de %@ à %@."
+          }
+        }
+      }
+    },
+    "At the current pace, “%@” (%@) will hit 100%% around %@, in %lld min.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au rythme actuel, « %@ » (%@) atteindra 100 %% vers %@, dans %lld min."
+          }
+        }
+      }
+    },
+    "Available again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De nouveau disponible"
+          }
+        }
+      }
+    },
+    "Both": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les deux"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Chat": {
+      "comment": "Copilot quota name",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat"
+          }
+        }
+      }
+    },
+    "ChatGPT": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT"
+          }
+        }
+      }
+    },
+    "ChatGPT account": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte ChatGPT"
+          }
+        }
+      }
+    },
+    "Check Now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier maintenant"
+          }
+        }
+      }
+    },
+    "Check automatically": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher automatiquement"
+          }
+        }
+      }
+    },
+    "Check for Updates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher maintenant"
+          }
+        }
+      }
+    },
+    "Check for Updates…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher les mises à jour…"
+          }
+        }
+      }
+    },
+    "Checked at %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifié à %@"
+          }
+        }
+      }
+    },
+    "Checking for updates…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche en cours…"
+          }
+        }
+      }
+    },
+    "Checking…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification…"
+          }
+        }
+      }
+    },
+    "Choose the AI": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir l'IA"
+          }
+        }
+      }
+    },
+    "Choose “Login with Google”, then sign in in the browser.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez « Login with Google », puis connectez-vous dans le navigateur."
+          }
+        }
+      }
+    },
+    "Claude": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude"
+          }
+        }
+      }
+    },
+    "Claude Code's token expired. Open Claude Code to renew it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le token de Claude Code a expiré. Lancez Claude Code pour le renouveler."
+          }
+        }
+      }
+    },
+    "Click to install it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez pour l'installer."
+          }
+        }
+      }
+    },
+    "Clicking the notification opens the AI's settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un clic sur la notification ouvre les réglages de l'IA."
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        }
+      }
+    },
+    "Codex CLI": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex CLI"
+          }
+        }
+      }
+    },
+    "Codex isn't signed in. Run “codex login” in Terminal, or connect your account in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex n'est pas connecté. Lancez « codex login » dans le Terminal, ou connectez votre compte dans les Réglages."
+          }
+        }
+      }
+    },
+    "Codex's token expired. Open Codex to renew it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le token de Codex a expiré. Lancez Codex pour le renouveler."
+          }
+        }
+      }
+    },
+    "Color": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couleur"
+          }
+        }
+      }
+    },
+    "Compact": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compact"
+          }
+        }
+      }
+    },
+    "Completions": {
+      "comment": "Copilot quota name",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complétions"
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté"
+          }
+        }
+      }
+    },
+    "Connected %@%@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté %@%@"
+          }
+        }
+      }
+    },
+    "Connected, access blocked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté, accès bloqué"
+          }
+        }
+      }
+    },
+    "Connection": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion"
+          }
+        }
+      }
+    },
+    "Connection method": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Méthode de connexion"
+          }
+        }
+      }
+    },
+    "Copilot": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copilot"
+          }
+        }
+      }
+    },
+    "Copy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier"
+          }
+        }
+      }
+    },
+    "Copy Code and Open GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le code et ouvrir GitHub"
+          }
+        }
+      }
+    },
+    "Couldn't copy the new version next to the old one. Drag it to Applications.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de copier la nouvelle version à côté de l'ancienne. Glissez-la dans Applications."
+          }
+        }
+      }
+    },
+    "Couldn't open the downloaded disk image.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'ouvrir l'image disque téléchargée."
+          }
+        }
+      }
+    },
+    "Couldn't prepare the sign-in. Try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de préparer la connexion. Réessayez."
+          }
+        }
+      }
+    },
+    "Couldn't save the downloaded file.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'enregistrer le fichier téléchargé."
+          }
+        }
+      }
+    },
+    "Current values": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs actuelles"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personnalisée"
+          }
+        }
+      }
+    },
+    "Data unavailable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données indisponibles"
+          }
+        }
+      }
+    },
+    "Data unavailable.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données indisponibles."
+          }
+        }
+      }
+    },
+    "Day": {
+      "comment": "Usage limit name",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jour"
+          }
+        }
+      }
+    },
+    "Default Color": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couleur par défaut"
+          }
+        }
+      }
+    },
+    "Delete This Alert": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer cette alerte"
+          }
+        }
+      }
+    },
+    "Display": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affichage"
+          }
+        }
+      }
+    },
+    "Downloading Pulse %@…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement de Pulse %@…"
+          }
+        }
+      }
+    },
+    "Downloading…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement…"
+          }
+        }
+      }
+    },
+    "Each alert fires only once, then re-arms when the value drops back below the threshold.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque alerte ne se déclenche qu'une fois, puis se réarme quand la valeur redescend sous le seuil."
+          }
+        }
+      }
+    },
+    "Enter this code on GitHub:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez ce code sur GitHub :"
+          }
+        }
+      }
+    },
+    "Every AI, readable at a glance.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les IA, lisible d'un coup d'œil."
+          }
+        }
+      }
+    },
+    "Experimental: each AI's logo, % and projection, under the clock. Visible to anyone in front of the Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expérimental : le logo, le % et la projection de chaque IA, sous l'horloge. Visible par toute personne devant le Mac."
+          }
+        }
+      }
+    },
+    "For percentages, bars and rings below the orange threshold, in the menu bar, windows and widgets. Orange and red stay the threshold colors.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour les pourcentages, les barres et les anneaux sous le seuil orange, dans la barre des menus, les fenêtres et les widgets. L'orange et le rouge restent ceux des seuils."
+          }
+        }
+      }
+    },
+    "Format": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
+          }
+        }
+      }
+    },
+    "Gemini": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini"
+          }
+        }
+      }
+    },
+    "Gemini CLI": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini CLI"
+          }
+        }
+      }
+    },
+    "Gemini CLI isn't signed in. Run “gemini” in Terminal, or connect your account in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini CLI n'est pas connecté. Lancez « gemini » dans le Terminal, ou connectez votre compte dans les Réglages."
+          }
+        }
+      }
+    },
+    "Gemini CLI's sign-in is no longer accepted. Run “gemini” again to sign back in.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion de Gemini CLI n'est plus acceptée. Relancez « gemini » pour vous reconnecter."
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Général"
+          }
+        }
+      }
+    },
+    "GitHub CLI": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub CLI"
+          }
+        }
+      }
+    },
+    "GitHub CLI isn't signed in. Run “gh auth login” in Terminal, or connect your account in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub CLI n'est pas connecté. Lancez « gh auth login » dans le Terminal, ou connectez votre compte dans les Réglages."
+          }
+        }
+      }
+    },
+    "GitHub CLI's token is no longer accepted. Run “gh auth login” in Terminal.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le token de GitHub CLI n'est plus accepté. Lancez « gh auth login » dans le Terminal."
+          }
+        }
+      }
+    },
+    "GitHub account": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte GitHub"
+          }
+        }
+      }
+    },
+    "GitHub is rate-limiting requests. Try again in an hour.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub limite les requêtes. Réessayez dans une heure."
+          }
+        }
+      }
+    },
+    "GitHub isn't responding properly. Try again later.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub ne répond pas correctement. Réessayez plus tard."
+          }
+        }
+      }
+    },
+    "GitHub isn't responding. Check your Internet connection.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub ne répond pas. Vérifiez votre connexion à Internet."
+          }
+        }
+      }
+    },
+    "Glacier": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glacier"
+          }
+        }
+      }
+    },
+    "Google account": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte Google"
+          }
+        }
+      }
+    },
+    "Green": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vert"
+          }
+        }
+      }
+    },
+    "Group the AIs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regrouper les IA"
+          }
+        }
+      }
+    },
+    "Group the AIs into a single item": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regrouper les IA dans un seul élément"
+          }
+        }
+      }
+    },
+    "Hide an AI while it's below": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer une IA tant qu'elle est sous"
+          }
+        }
+      }
+    },
+    "Hiding threshold": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuil de masquage"
+          }
+        }
+      }
+    },
+    "If gh isn't installed: brew install gh.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si gh n'est pas installé : brew install gh."
+          }
+        }
+      }
+    },
+    "If reached in less than": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si atteinte dans moins de"
+          }
+        }
+      }
+    },
+    "If the previous window went over": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si la fenêtre précédente a dépassé"
+          }
+        }
+      }
+    },
+    "In Claude Code, type /login. Pulse then reads the token from the Keychain.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Claude Code, tapez /login. Pulse lit ensuite le token dans le Trousseau."
+          }
+        }
+      }
+    },
+    "In Claude Code, type /logout. Pulse never changes its credentials.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Claude Code, tapez /logout. Pulse ne modifie jamais ses identifiants."
+          }
+        }
+      }
+    },
+    "In Gemini CLI, type /auth to switch accounts. Pulse never changes its credentials.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Gemini CLI, tapez /auth pour changer de compte. Pulse ne modifie jamais ses identifiants."
+          }
+        }
+      }
+    },
+    "Indigo": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indigo"
+          }
+        }
+      }
+    },
+    "Install and Relaunch": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer et relancer"
+          }
+        }
+      }
+    },
+    "Installed version": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version installée"
+          }
+        }
+      }
+    },
+    "Installing… Pulse will restart.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installation… Pulse va redémarrer."
+          }
+        }
+      }
+    },
+    "Later": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus tard"
+          }
+        }
+      }
+    },
+    "Light gray": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gris clair"
+          }
+        }
+      }
+    },
+    "Lime": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citron vert"
+          }
+        }
+      }
+    },
+    "Limit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite"
+          }
+        }
+      }
+    },
+    "Limit above a threshold": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite au-dessus d'un seuil"
+          }
+        }
+      }
+    },
+    "Limit almost reached": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite bientôt atteinte"
+          }
+        }
+      }
+    },
+    "Limit almost reached (projection)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite bientôt atteinte (projection)"
+          }
+        }
+      }
+    },
+    "Limit around %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite vers %@"
+          }
+        }
+      }
+    },
+    "Limit reached %@ around %@": {
+      "comment": "e.g. Limit reached Mon around 15:40",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite atteinte %@ vers %@"
+          }
+        }
+      }
+    },
+    "Limit reached around %@": {
+      "comment": "e.g. Limit reached around 15:40",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite atteinte vers %@"
+          }
+        }
+      }
+    },
+    "Limits": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limites"
+          }
+        }
+      }
+    },
+    "Loading…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement…"
+          }
+        }
+      }
+    },
+    "Menu bar style": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style dans la barre des menus"
+          }
+        }
+      }
+    },
+    "Mint": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menthe"
+          }
+        }
+      }
+    },
+    "Month": {
+      "comment": "Usage limit name",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mois"
+          }
+        }
+      }
+    },
+    "Never": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jamais"
+          }
+        }
+      }
+    },
+    "No AI tracked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune IA suivie"
+          }
+        }
+      }
+    },
+    "No Internet connection.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de connexion à Internet."
+          }
+        }
+      }
+    },
+    "No alerts.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune alerte."
+          }
+        }
+      }
+    },
+    "No version published yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune version publiée pour l'instant."
+          }
+        }
+      }
+    },
+    "Not available on this version of macOS": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non disponible sur cette version de macOS"
+          }
+        }
+      }
+    },
+    "Not checked yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore recherché"
+          }
+        }
+      }
+    },
+    "Not connected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non connecté"
+          }
+        }
+      }
+    },
+    "Not connected. Choose a connection method in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non connecté. Choisissez une méthode de connexion dans les Réglages."
+          }
+        }
+      }
+    },
+    "Not connected. Connect your %@ in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non connecté. Connectez votre %@ dans les Réglages."
+          }
+        }
+      }
+    },
+    "Not tracked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non suivi"
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "Notifications are working.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notifications fonctionnent."
+          }
+        }
+      }
+    },
+    "Off: each AI has its own icon, movable with ⌘": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé : chaque IA a sa propre icône, déplaçable avec ⌘"
+          }
+        }
+      }
+    },
+    "Offline": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors ligne"
+          }
+        }
+      }
+    },
+    "Offline.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors ligne."
+          }
+        }
+      }
+    },
+    "Offline: last known values.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors ligne : dernières valeurs connues."
+          }
+        }
+      }
+    },
+    "Only the AI closest to its limit; a click opens its window.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seulement l'IA la plus proche de sa limite ; un clic ouvre sa fenêtre."
+          }
+        }
+      }
+    },
+    "Open Pulse at login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Pulse au démarrage"
+          }
+        }
+      }
+    },
+    "Open Pulse to show your limits.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Pulse pour afficher vos limites."
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les Réglages Système"
+          }
+        }
+      }
+    },
+    "Open Terminal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le Terminal"
+          }
+        }
+      }
+    },
+    "Open at login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir au démarrage"
+          }
+        }
+      }
+    },
+    "Orange threshold": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuil orange"
+          }
+        }
+      }
+    },
+    "Periwinkle": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleu pervenche"
+          }
+        }
+      }
+    },
+    "Permission": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisation"
+          }
+        }
+      }
+    },
+    "Pink": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rose"
+          }
+        }
+      }
+    },
+    "Premium requests": {
+      "comment": "Copilot quota name",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requêtes premium"
+          }
+        }
+      }
+    },
+    "Preview": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aperçu"
+          }
+        }
+      }
+    },
+    "Pulse %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse %@"
+          }
+        }
+      }
+    },
+    "Pulse %@ is available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse %@ est disponible"
+          }
+        }
+      }
+    },
+    "Pulse %@ is available. You have version %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse %@ est disponible. Vous avez la version %@."
+          }
+        }
+      }
+    },
+    "Pulse Update": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise à jour de Pulse"
+          }
+        }
+      }
+    },
+    "Pulse can't replace itself in this folder. Drag the new version to Applications.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse ne peut pas se remplacer dans ce dossier. Glissez la nouvelle version dans Applications."
+          }
+        }
+      }
+    },
+    "Pulse is up to date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse est à jour"
+          }
+        }
+      }
+    },
+    "Pulse never changes Codex's credentials.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse ne modifie jamais les identifiants de Codex."
+          }
+        }
+      }
+    },
+    "Pulse never changes GitHub CLI's credentials.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse ne modifie jamais les identifiants de GitHub CLI."
+          }
+        }
+      }
+    },
+    "Pulse was updated": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse a été mis à jour"
+          }
+        }
+      }
+    },
+    "Pulse — all AIs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse — toutes les IA"
+          }
+        }
+      }
+    },
+    "Pulse — one AI": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse — une IA"
+          }
+        }
+      }
+    },
+    "Pulse's notifications are turned off in macOS.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notifications de Pulse sont désactivées dans macOS."
+          }
+        }
+      }
+    },
+    "Pulse: no AI tracked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse : aucune IA suivie"
+          }
+        }
+      }
+    },
+    "Quit Pulse": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter Pulse"
+          }
+        }
+      }
+    },
+    "Red threshold": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuil rouge"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser"
+          }
+        }
+      }
+    },
+    "Refresh every": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser toutes les"
+          }
+        }
+      }
+    },
+    "Remaining": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restant"
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "Reset time unknown": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure de réinitialisation inconnue"
+          }
+        }
+      }
+    },
+    "Reset unknown": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset inconnu"
+          }
+        }
+      }
+    },
+    "Resets %@": {
+      "comment": "Widget: reset on a later date, e.g. Resets Dec 1",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset %@"
+          }
+        }
+      }
+    },
+    "Resets %@ at %@ · %@": {
+      "comment": "e.g. Resets Mon at 09:00 · in 2d 3h",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialisé %@ à %@ · %@"
+          }
+        }
+      }
+    },
+    "Resets at %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset à %@"
+          }
+        }
+      }
+    },
+    "Resets at %@ · %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset à %@ · %@"
+          }
+        }
+      }
+    },
+    "Resets tomorrow": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset demain"
+          }
+        }
+      }
+    },
+    "Restore Default Alerts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablir les alertes par défaut"
+          }
+        }
+      }
+    },
+    "Rings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anneaux"
+          }
+        }
+      }
+    },
+    "Rules": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles"
+          }
+        }
+      }
+    },
+    "Sage green": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vert sauge"
+          }
+        }
+      }
+    },
+    "Sample values": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs d'exemple"
+          }
+        }
+      }
+    },
+    "Send": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer"
+          }
+        }
+      }
+    },
+    "Series": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Série"
+          }
+        }
+      }
+    },
+    "Session": {
+      "comment": "Usage limit name",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session"
+          }
+        }
+      }
+    },
+    "Session expired": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session expirée"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        }
+      }
+    },
+    "Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages…"
+          }
+        }
+      }
+    },
+    "Show on the lock screen": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher sur l'écran verrouillé"
+          }
+        }
+      }
+    },
+    "Sign In to ChatGPT": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion à ChatGPT"
+          }
+        }
+      }
+    },
+    "Sign In to GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion à GitHub"
+          }
+        }
+      }
+    },
+    "Sign In to claude.ai": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion à claude.ai"
+          }
+        }
+      }
+    },
+    "Sign In with Google…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter avec Google…"
+          }
+        }
+      }
+    },
+    "Sign In…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter…"
+          }
+        }
+      }
+    },
+    "Sign Out": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se déconnecter"
+          }
+        }
+      }
+    },
+    "Sign in with your ChatGPT account in the browser that opens.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous avec votre compte ChatGPT dans le navigateur qui s'ouvre."
+          }
+        }
+      }
+    },
+    "Sign in with your account's email address: signing in with Google, Apple or Microsoft may be refused in this window.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous avec l'adresse e-mail de votre compte : la connexion via Google, Apple ou Microsoft peut être refusée dans cette fenêtre."
+          }
+        }
+      }
+    },
+    "Sign-in expired": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion expirée"
+          }
+        }
+      }
+    },
+    "Signing in in your browser…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion en cours dans votre navigateur…"
+          }
+        }
+      }
+    },
+    "SketchyBar integration": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intégration SketchyBar"
+          }
+        }
+      }
+    },
+    "SketchyBar isn't installed: Pulse will only write ~/Library/Application Support/Pulse/usage.json.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SketchyBar n'est pas installé : Pulse écrira seulement ~/Library/Application Support/Pulse/usage.json."
+          }
+        }
+      }
+    },
+    "Skip This Version": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer cette version"
+          }
+        }
+      }
+    },
+    "Sky blue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleu ciel"
+          }
+        }
+      }
+    },
+    "Test notification": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification de test"
+          }
+        }
+      }
+    },
+    "The AI shown in the widget.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'IA affichée dans le widget."
+          }
+        }
+      }
+    },
+    "The Compact style always shows a single item": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le style Compact affiche toujours un seul élément"
+          }
+        }
+      }
+    },
+    "The app in the update is damaged.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app contenue dans la mise à jour est endommagée."
+          }
+        }
+      }
+    },
+    "The bar stays quiet until it matters": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La barre reste discrète jusqu'à ce que ça compte"
+          }
+        }
+      }
+    },
+    "The check failed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La recherche a échoué"
+          }
+        }
+      }
+    },
+    "The code expired.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le code a expiré."
+          }
+        }
+      }
+    },
+    "The downloaded file is corrupted: it was deleted.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier téléchargé est corrompu : il a été supprimé."
+          }
+        }
+      }
+    },
+    "The most compact, ideal with a notch.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus compact, idéal avec une encoche."
+          }
+        }
+      }
+    },
+    "The published version is incomplete (missing DMG or checksum).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La version publiée est incomplète (DMG ou empreinte manquante)."
+          }
+        }
+      }
+    },
+    "The sign-in failed. Try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion a échoué. Réessayez."
+          }
+        }
+      }
+    },
+    "The sign-in was declined on GitHub.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion a été refusée sur GitHub."
+          }
+        }
+      }
+    },
+    "The sign-in was declined on Google's page.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion a été refusée sur la page de Google."
+          }
+        }
+      }
+    },
+    "The update doesn't contain Pulse %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mise à jour ne contient pas Pulse %@."
+          }
+        }
+      }
+    },
+    "The update is installed. Quit and reopen Pulse to use it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mise à jour est installée. Quittez puis rouvrez Pulse pour l'utiliser."
+          }
+        }
+      }
+    },
+    "This AI isn't tracked in Pulse.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette IA n'est pas suivie dans Pulse."
+          }
+        }
+      }
+    },
+    "This update isn't compatible with this Mac's processor.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette mise à jour n'est pas compatible avec le processeur de ce Mac."
+          }
+        }
+      }
+    },
+    "This update requires macOS %@ or later.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette mise à jour demande macOS %@ ou plus récent."
+          }
+        }
+      }
+    },
+    "Thresholds apply to the % used, even when the bar shows what's left.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les seuils portent sur le % utilisé, même si la barre affiche le restant."
+          }
+        }
+      }
+    },
+    "Time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure"
+          }
+        }
+      }
+    },
+    "Timed out. Start the sign-in again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délai dépassé. Recommencez la connexion."
+          }
+        }
+      }
+    },
+    "To see what an alert looks like": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour voir à quoi ressemble une alerte"
+          }
+        }
+      }
+    },
+    "To sign in, in Terminal:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour se connecter, dans le Terminal :"
+          }
+        }
+      }
+    },
+    "To sign out, in Terminal:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour se déconnecter, dans le Terminal :"
+          }
+        }
+      }
+    },
+    "Track": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivre"
+          }
+        }
+      }
+    },
+    "Track %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivre %@"
+          }
+        }
+      }
+    },
+    "Tracked AIs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IA suivies"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommencer"
+          }
+        }
+      }
+    },
+    "Turquoise": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turquoise"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mises à jour"
+          }
+        }
+      }
+    },
+    "Updates come from Pulse's GitHub releases. Every download is verified (SHA-256 checksum) before installing.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mises à jour viennent des releases GitHub de Pulse. Chaque téléchargement est vérifié (empreinte SHA-256) avant l'installation."
+          }
+        }
+      }
+    },
+    "Used": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé"
+          }
+        }
+      }
+    },
+    "Value in the bar": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeur dans la barre"
+          }
+        }
+      }
+    },
+    "Version %@ is installed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La version %@ est installée."
+          }
+        }
+      }
+    },
+    "View on GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir sur GitHub"
+          }
+        }
+      }
+    },
+    "Waiting for your approval…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de votre validation…"
+          }
+        }
+      }
+    },
+    "Week": {
+      "comment": "Usage limit name",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine"
+          }
+        }
+      }
+    },
+    "What's New": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés"
+          }
+        }
+      }
+    },
+    "When not tracked, %@ is removed from the menu bar and Pulse stops making any request for it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans suivi, %@ est retiré de la barre des menus et Pulse ne fait plus aucune requête pour lui."
+          }
+        }
+      }
+    },
+    "White": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blanc"
+          }
+        }
+      }
+    },
+    "Will last until the reset": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiendra jusqu'au reset"
+          }
+        }
+      }
+    },
+    "Writes ~/Library/Application Support/Pulse/usage.json and notifies SketchyBar on every refresh.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrit ~/Library/Application Support/Pulse/usage.json et prévient SketchyBar à chaque actualisation."
+          }
+        }
+      }
+    },
+    "You have the latest version (%@).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez la dernière version (%@)."
+          }
+        }
+      }
+    },
+    "Your claude.ai session expired. Sign in again in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La session claude.ai a expiré. Reconnectez-vous dans les Réglages."
+          }
+        }
+      }
+    },
+    "Your sign-in expired. Reconnect your %@ in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion a expiré. Reconnectez votre %@ dans les Réglages."
+          }
+        }
+      }
+    },
+    "Zero": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zéro"
+          }
+        }
+      }
+    },
+    "account.inSentence.chatgpt": {
+      "comment": "Mid-sentence, after 'your'",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT account"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compte ChatGPT"
+          }
+        }
+      }
+    },
+    "account.inSentence.claude": {
+      "comment": "Mid-sentence, after 'your'",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "claude.ai account"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compte claude.ai"
+          }
+        }
+      }
+    },
+    "account.inSentence.copilot": {
+      "comment": "Mid-sentence, after 'your'",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub account"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compte GitHub"
+          }
+        }
+      }
+    },
+    "account.inSentence.gemini": {
+      "comment": "Mid-sentence, after 'your'",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google account"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compte Google"
+          }
+        }
+      }
+    },
+    "blocked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bloqué"
+          }
+        }
+      }
+    },
+    "claude.ai account": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte claude.ai"
+          }
+        }
+      }
+    },
+    "connected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connecté"
+          }
+        }
+      }
+    },
+    "expired": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "expiré"
+          }
+        }
+      }
+    },
+    "in %lld min": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans %lld min"
+          }
+        }
+      }
+    },
+    "in %lldd": {
+      "comment": "e.g. in 3d (days)",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans %lld j"
+          }
+        }
+      }
+    },
+    "in %lldd %lldh": {
+      "comment": "e.g. in 3d 4h (days and hours)",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans %lld j %lld h"
+          }
+        }
+      }
+    },
+    "in %lldh": {
+      "comment": "e.g. in 2h",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans %lld h"
+          }
+        }
+      }
+    },
+    "in %lldh %@": {
+      "comment": "e.g. in 2h 05 (hours and minutes)",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans %lld h %@"
+          }
+        }
+      }
+    },
+    "in less than 1 min": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans moins d'1 min"
+          }
+        }
+      }
+    },
+    "just now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "à l'instant"
+          }
+        }
+      }
+    },
+    "macOS hasn't allowed Pulse's notifications yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS n'a pas encore autorisé les notifications de Pulse."
+          }
+        }
+      }
+    },
+    "macOS is waiting for your approval in System Settings › General › Login Items.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS attend votre accord dans Réglages Système › Général › Ouverture."
+          }
+        }
+      }
+    },
+    "macOS refused the change. Move Pulse to the Applications folder, then try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS a refusé la modification. Placez Pulse dans le dossier Applications, puis réessayez."
+          }
+        }
+      }
+    },
+    "macOS refused to replace Pulse. Drag the new version to Applications.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS a refusé de remplacer Pulse. Glissez la nouvelle version dans Applications."
+          }
+        }
+      }
+    },
+    "not connected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non connecté"
+          }
+        }
+      }
+    },
+    "not tracked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non suivi"
+          }
+        }
+      }
+    },
+    "not updated yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pas encore mis à jour"
+          }
+        }
+      }
+    },
+    "now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "maintenant"
+          }
+        }
+      }
+    },
+    "of the %lldh session": {
+      "comment": "After a percentage: 78% of the 5h session",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de la session %lld h"
+          }
+        }
+      }
+    },
+    "of the session": {
+      "comment": "After a percentage: 78% of the session",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de la session"
+          }
+        }
+      }
+    },
+    "of the week": {
+      "comment": "After a percentage: 41% of the week",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de la semaine"
+          }
+        }
+      }
+    },
+    "off": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "désactivé"
+          }
+        }
+      }
+    },
+    "offline": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hors ligne"
+          }
+        }
+      }
+    },
+    "on": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "activé"
+          }
+        }
+      }
+    },
+    "unavailable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "indisponible"
+          }
+        }
+      }
+    },
+    "updated %lld min ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mis à jour il y a %lld min"
+          }
+        }
+      }
+    },
+    "updated %lldh ago": {
+      "comment": "e.g. updated 2h ago",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mis à jour il y a %lld h"
+          }
+        }
+      }
+    },
+    "updated just now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mis à jour à l'instant"
+          }
+        }
+      }
+    },
+    "usage.resetsAt": {
+      "comment": "e.g. Resets at 17:00 · in 2h 15",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resets at %@ · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialisé à %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "via %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "via %@"
+          }
+        }
+      }
+    },
+    "via Claude Code": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "via Claude Code"
+          }
+        }
+      }
+    },
+    "widget.notTracked": {
+      "comment": "An AI (feminine in French) not tracked",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not tracked"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non suivie"
+          }
+        }
+      }
+    },
+    "with your %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "avec le %@"
+          }
+        }
+      }
+    },
+    "with your claude.ai account": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "avec le compte claude.ai"
+          }
+        }
+      }
+    },
+    "· %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %@"
+          }
+        }
+      }
+    },
+    "· limit %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· limite %@"
+          }
+        }
+      }
+    },
+    "“%@” is back to zero (the previous window reached %@).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » repart à zéro (la fenêtre précédente avait atteint %@)."
+          }
+        }
+      }
+    },
+    "“%@” went over the %@ threshold.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » a dépassé le seuil de %@."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

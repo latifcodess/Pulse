@@ -26,7 +26,7 @@ final class GoogleSignIn {
         guard let login = await Task.detached(operation: { geminiLoginStart() }).value,
             let url = URL(string: login.authorizationUrl())
         else {
-            phase = .failed("Impossible de préparer la connexion. Réessayez.")
+            phase = .failed(String(localized: "Couldn't prepare the sign-in. Try again."))
             return
         }
         self.login = login
@@ -41,11 +41,11 @@ final class GoogleSignIn {
             await onToken(refreshToken)
             phase = .idle
         case .denied:
-            phase = .failed("La connexion a été refusée sur la page de Google.")
+            phase = .failed(String(localized: "The sign-in was declined on Google's page."))
         case .cancelled:
-            phase = cancelledByUser ? .idle : .failed("Délai dépassé. Recommencez la connexion.")
+            phase = cancelledByUser ? .idle : .failed(String(localized: "Timed out. Start the sign-in again."))
         case .failed:
-            phase = .failed("La connexion a échoué. Réessayez.")
+            phase = .failed(String(localized: "The sign-in failed. Try again."))
         }
     }
 

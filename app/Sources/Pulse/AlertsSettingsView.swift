@@ -8,21 +8,21 @@ struct AlertsSettingsPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            PageTitle("Alertes")
+            PageTitle(String(localized: "Alerts"))
 
-            SettingsSection(title: "Notifications", padding: EdgeInsets(top: 14, leading: 16, bottom: 4, trailing: 16), spacing: 0) {
+            SettingsSection(title: String(localized: "Notifications"), padding: EdgeInsets(top: 14, leading: 16, bottom: 4, trailing: 16), spacing: 0) {
                 AuthorizationRow(alerts: alerts)
                     .padding(.top, 4)
-                SettingsRow(title: "Notification de test", subtitle: "Pour voir à quoi ressemble une alerte", showsDivider: false) {
-                    Button("Envoyer") { alerts.sendTest() }
+                SettingsRow(title: String(localized: "Test notification"), subtitle: String(localized: "To see what an alert looks like"), showsDivider: false) {
+                    Button("Send") { alerts.sendTest() }
                         .buttonStyle(.pulse)
                         .disabled(!alerts.isAuthorized)
                 }
             }
 
-            SettingsSection(title: "Règles", spacing: 10) {
+            SettingsSection(title: String(localized: "Rules"), spacing: 10) {
                 if alerts.rules.isEmpty {
-                    SettingsNote("Aucune alerte.")
+                    SettingsNote(String(localized: "No alerts."))
                 }
                 ForEach($alerts.rules, id: \.id) { $rule in
                     AlertRuleCard(rule: $rule, services: services) {
@@ -31,21 +31,21 @@ struct AlertsSettingsPage: View {
                         }
                     }
                 }
-                SettingsNote("Chaque alerte ne se déclenche qu'une fois, puis se réarme quand la valeur redescend sous le seuil.")
+                SettingsNote(String(localized: "Each alert fires only once, then re-arms when the value drops back below the threshold."))
                 HStack(spacing: 10) {
                     Menu {
-                        Button("Limite au-dessus d'un seuil") { add(.threshold(windowIndex: 0, percent: 80)) }
-                        Button("De nouveau disponible") { add(.available(afterPercent: 80)) }
-                        Button("Session expirée") { add(.expired) }
-                        Button("Limite bientôt atteinte (projection)") { add(.projection(minutes: 30)) }
+                        Button(String(localized: "Limit above a threshold")) { add(.threshold(windowIndex: 0, percent: 80)) }
+                        Button(String(localized: "Available again")) { add(.available(afterPercent: 80)) }
+                        Button(String(localized: "Session expired")) { add(.expired) }
+                        Button("Limit almost reached (projection)") { add(.projection(minutes: 30)) }
                     } label: {
-                        Label("Ajouter une alerte", systemImage: "plus")
+                        Label("Add an Alert", systemImage: "plus")
                     }
                     .menuStyle(.button)
                     .buttonStyle(.pulsePrimary)
                     .menuIndicator(.hidden)
                     .fixedSize()
-                    Button("Rétablir les alertes par défaut") { alerts.resetRules() }
+                    Button("Restore Default Alerts") { alerts.resetRules() }
                         .buttonStyle(.pulse)
                 }
                 .padding(.top, 2)
@@ -71,20 +71,20 @@ private struct AuthorizationRow: View {
     var body: some View {
         switch alerts.authorization {
         case .authorized, .provisional, .ephemeral:
-            SettingsRow(title: "Autorisation") {
+            SettingsRow(title: String(localized: "Permission")) {
                 HStack(spacing: 6) {
                     StatusDot(color: PulseTheme.connected)
-                    Text("Autorisées").font(.system(size: 13)).foregroundStyle(PulseTheme.secondary)
+                    Text("Allowed").font(.system(size: 13)).foregroundStyle(PulseTheme.secondary)
                 }
             }
         case .denied:
-            SettingsRow(title: "Autorisation", subtitle: "Les notifications de Pulse sont désactivées dans macOS.") {
-                Button("Ouvrir les Réglages Système") { alerts.openSystemSettings() }
+            SettingsRow(title: String(localized: "Permission"), subtitle: String(localized: "Pulse's notifications are turned off in macOS.")) {
+                Button("Open System Settings") { alerts.openSystemSettings() }
                     .buttonStyle(.pulse)
             }
         default:
-            SettingsRow(title: "Autorisation", subtitle: "macOS n'a pas encore autorisé les notifications de Pulse.") {
-                Button("Autoriser") {
+            SettingsRow(title: String(localized: "Permission"), subtitle: String(localized: "macOS hasn't allowed Pulse's notifications yet.")) {
+                Button("Allow") {
                     Task { await alerts.requestAuthorizationIfNeeded() }
                 }
                 .buttonStyle(.pulsePrimary)
@@ -117,25 +117,25 @@ private struct AlertRuleCard: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help("Supprimer cette alerte")
-                .accessibilityLabel("Supprimer cette alerte")
+                .help("Delete This Alert")
+                .accessibilityLabel("Delete This Alert")
                 PulseSwitch(isOn: $rule.enabled, label: rule.kind.title)
             }
 
             Group {
                 HStack(spacing: 16) {
-                    labeled("IA") {
+                    labeled(String(localized: "AI")) {
                         PopupMenu(
-                            options: [(AiService?.none, "Toutes les IA")] + services.map { (AiService?.some($0), $0.title) },
+                            options: [(AiService?.none, String(localized: "All AIs"))] + services.map { (AiService?.some($0), $0.title) },
                             selection: $rule.service,
-                            label: "IA")
+                            label: String(localized: "AI"))
                     }
                     if case .threshold = rule.kind {
-                        labeled("Limite") {
+                        labeled(String(localized: "Limit")) {
                             PopupMenu(
-                                options: [(UInt32(0), "1re limite"), (1, "2e limite"), (2, "3e limite")],
+                                options: [(UInt32(0), String(localized: "1st limit")), (1, String(localized: "2nd limit")), (2, String(localized: "3rd limit"))],
                                 selection: windowIndex,
-                                label: "Limite")
+                                label: String(localized: "Limit"))
                         }
                     }
                     Spacer(minLength: 0)
@@ -143,18 +143,18 @@ private struct AlertRuleCard: View {
 
                 switch rule.kind {
                 case .threshold:
-                    ThresholdSlider(title: "Au-dessus de", value: percent, range: 5...100, color: PulseTheme.warning)
+                    ThresholdSlider(title: String(localized: "Above"), value: percent, range: 5...100, color: PulseTheme.warning)
                 case .available:
                     ThresholdSlider(
-                        title: "Si la fenêtre précédente a dépassé", value: percent, range: 5...100,
+                        title: String(localized: "If the previous window went over"), value: percent, range: 5...100,
                         color: PulseTheme.normal)
                 case .expired:
-                    SettingsNote("Un clic sur la notification ouvre les réglages de l'IA.")
+                    SettingsNote(String(localized: "Clicking the notification opens the AI's settings."))
                 case .projection:
                     ThresholdSlider(
-                        title: "Si atteinte dans moins de", value: minutes, range: 5...120,
+                        title: String(localized: "If reached in less than"), value: minutes, range: 5...120,
                         color: PulseTheme.normal, scale: 0...120, unit: "min")
-                    SettingsNote("Au rythme actuel de consommation. Une seule fois par fenêtre.")
+                    SettingsNote(String(localized: "At the current pace of use. Only once per window."))
                 }
             }
             .disabled(!rule.enabled)
@@ -216,10 +216,10 @@ private struct AlertRuleCard: View {
 extension AlertKind {
     var title: String {
         switch self {
-        case .threshold: "Limite au-dessus d'un seuil"
-        case .available: "De nouveau disponible"
-        case .expired: "Session expirée"
-        case .projection: "Limite bientôt atteinte"
+        case .threshold: String(localized: "Limit above a threshold")
+        case .available: String(localized: "Available again")
+        case .expired: String(localized: "Session expired")
+        case .projection: String(localized: "Limit almost reached")
         }
     }
 

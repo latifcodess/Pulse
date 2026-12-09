@@ -1,18 +1,18 @@
-# ─── Pulse ─── à coller dans ~/.config/sketchybar/sketchybarrc
-# Copiez d'abord pulse.sh et pulse_click.sh dans un dossier de votre choix
-# (ici ~/.config/sketchybar/plugins), puis activez dans Pulse :
-# Réglages → Intégration SketchyBar.
+# ─── Pulse ─── paste into ~/.config/sketchybar/sketchybarrc
+# First copy pulse.sh and pulse_click.sh to a folder of your choice
+# (here ~/.config/sketchybar/plugins), then turn on in Pulse:
+# Settings → SketchyBar integration.
 
-PULSE_ITEM=pulse                               # nom de l'item, à changer ici seulement
-PULSE_DIR="$HOME/.config/sketchybar/plugins"   # où sont pulse.sh et pulse_click.sh
+PULSE_ITEM=pulse                               # item name, change it here only
+PULSE_DIR="$HOME/.config/sketchybar/plugins"   # where pulse.sh and pulse_click.sh are
 
-# Réglages : à écrire devant pulse.sh dans script=, par exemple
+# Settings: write them before pulse.sh in script=, for example
 #   script="PULSE_ICON_STYLE=white PULSE_COLOR_HIGH=0xffff0000 $PULSE_DIR/pulse.sh"
-# (un export dans ce fichier ne suffit pas : SketchyBar ne le voit pas)
-#   PULSE_COLOR_LOW=0xffa6e3a1  PULSE_COLOR_MID=0xfff9e2af   couleurs du % (0xAARRGGBB)
+# (an export in this file isn't enough: SketchyBar doesn't see it)
+#   PULSE_COLOR_LOW=0xffa6e3a1  PULSE_COLOR_MID=0xfff9e2af   colors of the % (0xAARRGGBB)
 #   PULSE_COLOR_HIGH=0xfff38ba8 PULSE_COLOR_EMPTY=0xff7f849c
-#   PULSE_ICON_STYLE=color|white   logo dans sa couleur (défaut) ou en blanc
-#   PULSE_ICON_SCALE=0.4           taille du logo (0.4 : ~13 px)
+#   PULSE_ICON_STYLE=color|white   logo in its color (default) or white
+#   PULSE_ICON_SCALE=0.4           logo size (0.4: ~13 px)
 
 sketchybar --add event pulse_update \
   --add item "$PULSE_ITEM" right \
@@ -24,12 +24,12 @@ sketchybar --add event pulse_update \
         script="$PULSE_DIR/pulse.sh" \
         click_script="$PULSE_DIR/pulse_click.sh" \
   --subscribe "$PULSE_ITEM" pulse_update system_woke
-# padding_left : la marge avant le logo. icon.padding_left n'a pas d'effet
-# ici, puisque le logo est une image de fond de l'icône (icon.background.image)
-# et non un texte : la marge se règle sur l'item.
-# icon.width : la place du logo (à agrandir avec PULSE_ICON_SCALE).
-# icon.padding_right + label.padding_left : l'espace entre le logo et le %
-# (4 + 4), fixés ici pour ne pas dépendre des valeurs par défaut de votre
-# barre ; à 0, le logo toucherait le %.
-# Événement pulse_update : envoyé par Pulse à chaque actualisation ;
-# update_freq=60 : relecture de secours.
+# padding_left: the margin before the logo. icon.padding_left has no effect
+# here, since the logo is the icon's background image (icon.background.image)
+# rather than text: the margin is set on the item.
+# icon.width: room for the logo (make it wider along with PULSE_ICON_SCALE).
+# icon.padding_right + label.padding_left: the gap between the logo and the %
+# (4 + 4), set here so it doesn't depend on your bar's defaults; at 0, the
+# logo would touch the %.
+# pulse_update event: sent by Pulse on every refresh;
+# update_freq=60: fallback re-read.

@@ -46,24 +46,24 @@ final class WindowRouter: NSObject, NSWindowDelegate {
     private func makeWindow(_ id: String, app: AppModel) -> NSWindow {
         let (title, content, size, resizable): (String, AnyView, NSSize?, Bool) = switch id {
         case WindowID.update:
-            ("Mise à jour de Pulse", AnyView(UpdateWindow(updater: app.updater)), nil, false)
+            (String(localized: "Pulse Update"), AnyView(UpdateWindow(updater: app.updater)), nil, false)
         case WindowID.claudeLogin:
-            ("Connexion à claude.ai", AnyView(WebLoginView.claude { sessionKey in
+            (String(localized: "Sign In to claude.ai"), AnyView(WebLoginView.claude { sessionKey in
                 app.connectClaudeAi(sessionKey: sessionKey)
                 WindowRouter.shared.close(WindowID.claudeLogin)
             }), NSSize(width: 520, height: 720), true)
         case WindowID.chatGptLogin:
-            ("Connexion à ChatGPT", AnyView(WebLoginView.chatGpt { cookie in
+            (String(localized: "Sign In to ChatGPT"), AnyView(WebLoginView.chatGpt { cookie in
                 app.connectAccount(.chatGpt, secret: cookie)
                 WindowRouter.shared.close(WindowID.chatGptLogin)
             }), NSSize(width: 520, height: 720), true)
         case WindowID.githubLogin:
-            ("Connexion à GitHub", AnyView(GitHubLoginView(monitor: app.monitor) { token in
+            (String(localized: "Sign In to GitHub"), AnyView(GitHubLoginView(monitor: app.monitor) { token in
                 app.connectAccount(.copilot, secret: token)
                 WindowRouter.shared.close(WindowID.githubLogin)
             }), nil, false)
         default:
-            ("Réglages", AnyView(SettingsView(app: app)), NSSize(width: 780, height: 540), true)
+            (String(localized: "Settings"), AnyView(SettingsView(app: app)), NSSize(width: 780, height: 540), true)
         }
 
         let controller = NSHostingController(rootView: content)

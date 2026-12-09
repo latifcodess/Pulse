@@ -7,7 +7,7 @@ use std::thread::{self, JoinHandle};
 use std::time::Duration;
 
 use pulse_core::claude::ParseError;
-use pulse_core::gemini::{GeminiCreds, model_label, parse_creds, parse_gemini_quota, read_creds};
+use pulse_core::gemini::{GeminiCreds, model_label, parse_creds, parse_gemini_quota, prefers_french, read_creds};
 use pulse_core::model::{AiState, AiUsage};
 use pulse_core::monitor::{AiMonitor, MonitorConfig};
 
@@ -312,4 +312,18 @@ fn pas_de_reseau_donne_offline() {
     drop(listener);
 
     assert_eq!(monitor(&url, &dir).refresh_gemini(), AiState::Offline(None));
+}
+
+// Langue des pages affichées dans le navigateur après la connexion Google.
+#[test]
+fn callback_pages_follow_the_browser_language() {
+    let request = |language: &str| {
+        format!("GET /oauth2callback?code=x HTTP/1.1\r\nHost: 127.0.0.1\r\nAccept-Language: {language}\r\n\r\n")
+    };
+    assert!(prefers_french(&request("fr-CH,fr;q=0.9,en;q=0.8")));
+    assert!(prefers_french(&request("FR")));
+    assert!(!prefers_french(&request("en-US,en;q=0.9,fr;q=0.8")));
+    assert!(!prefers_french(&request("de-CH")));
+    // Sans en-tête : anglais.
+    assert!(!prefers_french("GET /oauth2callback?code=x HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"));
 }

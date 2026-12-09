@@ -194,11 +194,16 @@ struct BarContentView: View {
     /// L'infobulle et le texte lu par VoiceOver.
     var description: String {
         switch content {
-        case .single(let entry, _): "\(entry.title) : \(entry.text)"
-        case .group(let entries, _): entries.map { "\($0.title) : \($0.text)" }.joined(separator: " · ")
+        case .single(let entry, _): Self.line(entry.title, entry.text)
+        case .group(let entries, _): entries.map { Self.line($0.title, $0.text) }.joined(separator: " · ")
         case .compact(let entry):
-            "\(entry.title) : \(entry.text)" + (entry.time.map { " · limite vers \($0)" } ?? "")
+            Self.line(entry.title, entry.text) + (entry.time.map { String(localized: " · limit around \($0)") } ?? "")
         }
+    }
+
+    /// « Claude: 78% » (« Claude : 78% » en français).
+    private static func line(_ title: String, _ text: String) -> String {
+        String(localized: "\(title): \(text)", comment: "Menu bar tooltip: AI name and its value")
     }
 
     /// L'image à mettre dans le bouton de la barre.

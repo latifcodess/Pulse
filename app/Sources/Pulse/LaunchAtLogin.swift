@@ -41,7 +41,7 @@ final class LaunchAtLogin {
             errorMessage = nil
         } catch {
             Self.logger.error("Ouverture au démarrage : \(error.localizedDescription, privacy: .public)")
-            errorMessage = "macOS a refusé la modification. Placez Pulse dans le dossier Applications, puis réessayez."
+            errorMessage = String(localized: "macOS refused the change. Move Pulse to the Applications folder, then try again.")
         }
         reload()
     }

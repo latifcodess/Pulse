@@ -17,8 +17,8 @@ struct SingleServiceWidget: Widget {
             SingleServiceView(entry: entry)
                 .pulseWidgetStyle()
         }
-        .configurationDisplayName("Pulse — une IA")
-        .description("La limite la plus proche d'une IA, avec sa projection ; en grand, le graphique et toutes ses limites.")
+        .configurationDisplayName("Pulse — one AI")
+        .description("An AI's closest limit, with its projection; in large, the chart and all its limits.")
         .supportedFamilies([.systemSmall, .systemLarge])
         // Les marges viennent de la maquette (14 à 18 pt selon la taille).
         .contentMarginsDisabled()
@@ -31,8 +31,8 @@ struct AllServicesWidget: Widget {
             AllServicesView(entry: entry)
                 .pulseWidgetStyle()
         }
-        .configurationDisplayName("Pulse — toutes les IA")
-        .description("Les 4 IA d'un coup d'œil : %, projection ou reset.")
+        .configurationDisplayName("Pulse — all AIs")
+        .description("All 4 AIs at a glance: %, projection or reset.")
         .supportedFamilies([.systemMedium])
         .contentMarginsDisabled()
     }

@@ -35,30 +35,30 @@ extension AiService {
     @MainActor
     var notConnectedHint: String {
         if self != .claude, ConnectionMethod.current(for: self) == .account {
-            return "Non connecté. Connectez votre \(accountName.lowercasedFirst) dans les Réglages."
+            return String(localized: "Not connected. Connect your \(accountNameInSentence) in Settings.")
         }
         switch self {
-        case .claude: return "Non connecté. Choisissez une méthode de connexion dans les Réglages."
-        case .chatGpt: return "Codex n'est pas connecté. Lancez « codex login » dans le Terminal, ou connectez votre compte dans les Réglages."
-        case .copilot: return "GitHub CLI n'est pas connecté. Lancez « gh auth login » dans le Terminal, ou connectez votre compte dans les Réglages."
-        case .gemini: return "Gemini CLI n'est pas connecté. Lancez « gemini » dans le Terminal, ou connectez votre compte dans les Réglages."
+        case .claude: return String(localized: "Not connected. Choose a connection method in Settings.")
+        case .chatGpt: return String(localized: "Codex isn't signed in. Run “codex login” in Terminal, or connect your account in Settings.")
+        case .copilot: return String(localized: "GitHub CLI isn't signed in. Run “gh auth login” in Terminal, or connect your account in Settings.")
+        case .gemini: return String(localized: "Gemini CLI isn't signed in. Run “gemini” in Terminal, or connect your account in Settings.")
         }
     }
 
     @MainActor
     var expiredHint: String {
         if self != .claude, ConnectionMethod.current(for: self) == .account {
-            return "La connexion a expiré. Reconnectez votre \(accountName.lowercasedFirst) dans les Réglages."
+            return String(localized: "Your sign-in expired. Reconnect your \(accountNameInSentence) in Settings.")
         }
         switch self {
         case .claude:
             switch ClaudeAuthMethod.current {
-            case .claudeCode: return "Le token de Claude Code a expiré. Lancez Claude Code pour le renouveler."
-            case .claudeAi: return "La session claude.ai a expiré. Reconnectez-vous dans les Réglages."
+            case .claudeCode: return String(localized: "Claude Code's token expired. Open Claude Code to renew it.")
+            case .claudeAi: return String(localized: "Your claude.ai session expired. Sign in again in Settings.")
             }
-        case .chatGpt: return "Le token de Codex a expiré. Lancez Codex pour le renouveler."
-        case .copilot: return "Le token de GitHub CLI n'est plus accepté. Lancez « gh auth login » dans le Terminal."
-        case .gemini: return "La connexion de Gemini CLI n'est plus acceptée. Relancez « gemini » pour vous reconnecter."
+        case .chatGpt: return String(localized: "Codex's token expired. Open Codex to renew it.")
+        case .copilot: return String(localized: "GitHub CLI's token is no longer accepted. Run “gh auth login” in Terminal.")
+        case .gemini: return String(localized: "Gemini CLI's sign-in is no longer accepted. Run “gemini” again to sign back in.")
         }
     }
 }

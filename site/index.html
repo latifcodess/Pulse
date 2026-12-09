@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pulse — tes limites IA dans la barre des menus</title>
-  <meta name="description" content="Pulse affiche dans ta barre des menus le pourcentage utilisé de Claude, ChatGPT, Gemini et Copilot, et calcule l'heure à laquelle tu seras bloqué.">
+  <title>Pulse — your AI limits in the menu bar</title>
+  <meta name="description" content="Pulse shows in your menu bar how much of your Claude, ChatGPT, Gemini and Copilot limits you've used, and works out when you'll be blocked.">
   <meta name="theme-color" content="#0B0B0D">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="fr" href="fr/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Les logos des IA (Simple Icons, CC0), réutilisés dans la page. -->
+  <!-- AI logos (Simple Icons, CC0), reused across the page. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="logo-claude" viewBox="0 0 24 24"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
     <symbol id="logo-chatgpt" viewBox="0 0 24 24"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
@@ -27,46 +29,47 @@
         <img src="assets/favicon.png" alt="" width="24" height="24">
         <span>Pulse</span>
       </a>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#fonctionnalites">Fonctionnalités</a>
-        <a href="#comment">Comment ça marche</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
         <a href="https://github.com/latifcodess/Pulse">GitHub</a>
       </nav>
-      <a class="btn btn-light btn-small" data-download href="https://github.com/latifcodess/Pulse/releases/latest">Télécharger</a>
+      <a class="lang-switch" href="fr/" hreflang="fr" lang="fr" aria-label="Version française">🇫🇷 Français</a>
+      <a class="btn btn-light btn-small" data-download href="https://github.com/latifcodess/Pulse/releases/latest">Download</a>
     </div>
   </header>
 
   <main>
-    <!-- Accroche -->
+    <!-- Hero -->
     <section class="hero container">
       <div class="hero-text">
-        <span class="pill">App de barre des menus pour macOS</span>
-        <h1>Vois venir ta limite avant qu’elle t’arrête.</h1>
-        <p class="lead">Pulse affiche dans ta barre des menus le pourcentage utilisé de Claude, ChatGPT, Gemini et Copilot, et calcule l’heure à laquelle tu seras bloqué.</p>
+        <span class="pill">Menu bar app for macOS</span>
+        <h1>See your limit coming before it stops you.</h1>
+        <p class="lead">Pulse shows in your menu bar how much of your Claude, ChatGPT, Gemini and Copilot limits you’ve used, and works out when you’ll be blocked.</p>
         <div class="actions">
           <a class="btn btn-accent" data-download href="https://github.com/latifcodess/Pulse/releases/latest">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Télécharger pour macOS
+            Download for macOS
           </a>
-          <a class="btn btn-outline" href="https://github.com/latifcodess/Pulse">Voir le code</a>
+          <a class="btn btn-outline" href="https://github.com/latifcodess/Pulse">View the code</a>
         </div>
-        <p class="fine">macOS 15 ou plus récent · Apple Silicon et Intel</p>
+        <p class="fine">macOS 15 or later · Apple Silicon and Intel</p>
       </div>
 
-      <div class="hero-visual" aria-label="Aperçu de Pulse : Claude à 78 %, limite atteinte vers 15:32">
+      <div class="hero-visual" aria-label="Pulse preview: Claude at 78%, limit reached around 15:32">
         <div class="menubar">
           <span class="chips">
             <span class="chip"><span class="logo-sq claude"><svg><use href="#logo-claude"/></svg></span><b class="warn">78%</b></span>
             <span class="chip"><span class="logo-sq chatgpt"><svg><use href="#logo-chatgpt"/></svg></span><b>42%</b></span>
             <span class="chip"><span class="logo-sq gemini"><svg><use href="#logo-gemini"/></svg></span><b>12%</b></span>
           </span>
-          <span class="clock" data-clock>mer. 18 nov. 19:20</span>
+          <span class="clock" data-clock>Wed 18 Nov 19:20</span>
         </div>
         <div class="popover">
           <div class="popover-head">
             <span class="logo-sq claude big"><svg><use href="#logo-claude"/></svg></span>
-            <span class="popover-title"><b>Claude</b><small>Session 5 h</small></span>
+            <span class="popover-title"><b>Claude</b><small>5h session</small></span>
             <span class="popover-percent">78%</span>
           </div>
           <svg class="mini-chart" viewBox="0 0 220 80" preserveAspectRatio="none" aria-hidden="true">
@@ -78,41 +81,41 @@
             <circle cx="123" cy="30" r="3.4" class="now"/>
             <circle cx="148" cy="4" r="3" class="full"/>
           </svg>
-          <p class="banner">Au rythme actuel, limite atteinte vers 15:32.</p>
+          <p class="banner">At the current pace, limit reached around 15:32.</p>
           <div class="limit">
-            <div class="limit-row"><span>Semaine</span><b class="normal">41%</b></div>
+            <div class="limit-row"><span>Week</span><b class="normal">41%</b></div>
             <div class="bar"><span style="width:41%"></span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- IA prises en charge -->
-    <section class="supported" aria-label="IA prises en charge">
+    <!-- Supported AIs -->
+    <section class="supported" aria-label="Supported AIs">
       <div class="container supported-inner">
-        <span class="muted">Suit les limites de</span>
-        <span class="ai"><span class="logo-sq claude"><svg><use href="#logo-claude"/></svg></span><b>Claude</b><small>via Claude Code ou claude.ai</small></span>
+        <span class="muted">Tracks the limits of</span>
+        <span class="ai"><span class="logo-sq claude"><svg><use href="#logo-claude"/></svg></span><b>Claude</b><small>via Claude Code or claude.ai</small></span>
         <span class="ai"><span class="logo-sq chatgpt"><svg><use href="#logo-chatgpt"/></svg></span><b>ChatGPT</b><small>via Codex CLI</small></span>
         <span class="ai"><span class="logo-sq gemini"><svg><use href="#logo-gemini"/></svg></span><b>Gemini</b><small>via Gemini CLI</small></span>
         <span class="ai"><span class="logo-sq copilot"><svg><use href="#logo-copilot"/></svg></span><b>Copilot</b><small>via GitHub CLI</small></span>
       </div>
     </section>
 
-    <!-- La projection -->
+    <!-- Projection -->
     <section class="projection-section container">
       <div>
-        <span class="eyebrow">La projection</span>
-        <h2>Le pourcentage te dit où tu en es. La projection te dit quand ça s’arrête.</h2>
-        <p class="lead">Pulse mesure ta vitesse de consommation sur les 30 dernières minutes et la prolonge jusqu’au reset. Tu sais si tu peux finir ta tâche, ou s’il vaut mieux changer d’IA maintenant.</p>
+        <span class="eyebrow">Projection</span>
+        <h2>The percentage tells you where you are. The projection tells you when it stops.</h2>
+        <p class="lead">Pulse measures how fast you’ve been using each limit over the last 30 minutes and extends it to the reset. You know whether you can finish your task, or whether it’s better to switch AIs now.</p>
         <div class="tags">
-          <span class="tag tag-warn">Limite vers 15:32</span>
-          <span class="tag tag-ok">Tiendra jusqu’au reset</span>
+          <span class="tag tag-warn">Limit around 15:32</span>
+          <span class="tag tag-ok">Will last until the reset</span>
         </div>
       </div>
-      <figure class="chart-card" aria-label="Utilisation de la session de Claude : limite atteinte vers 15:32, bloqué jusqu’au reset de 17:00">
+      <figure class="chart-card" aria-label="Claude session usage: limit reached around 15:32, blocked until the 17:00 reset">
         <div class="chart-legend">
-          <span>Claude · session 5 h</span>
-          <span class="legend"><i class="l-used"></i>utilisé <i class="l-proj"></i>projection <i class="l-reset"></i>reset</span>
+          <span>Claude · 5h session</span>
+          <span class="legend"><i class="l-used"></i>used <i class="l-proj"></i>projection <i class="l-reset"></i>reset</span>
         </div>
         <div class="chart-area">
           <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
@@ -126,121 +129,121 @@
             <path d="M0,178 L35,165 L70,147 L105,132 L140,113 L175,85 L200,63" class="used"/>
             <path d="M200,63 L240,1" class="projection"/>
           </svg>
-          <span class="blocked-label">bloqué</span>
+          <span class="blocked-label">blocked</span>
         </div>
         <div class="chart-hours"><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span class="reset">17:00</span></div>
       </figure>
     </section>
 
-    <!-- Fonctionnalités -->
-    <section id="fonctionnalites" class="container section">
-      <span class="eyebrow">Fonctionnalités</span>
-      <h2 class="narrow">Tout ce qu’il faut, rien de plus.</h2>
+    <!-- Features -->
+    <section id="features" class="container section">
+      <span class="eyebrow">Features</span>
+      <h2 class="narrow">Everything you need, nothing more.</h2>
       <div class="features">
         <article class="card">
           <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M7 12h10M9 16h6"/></svg></span>
-          <h3>Dans ta barre des menus</h3>
-          <p>Trois styles au choix : logo et pourcentage, mini anneaux, ou seulement l’IA la plus proche de sa limite.</p>
+          <h3>In your menu bar</h3>
+          <p>Three styles: logo and percentage, mini rings, or only the AI closest to its limit.</p>
         </article>
         <article class="card">
           <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
           <h3>Projection</h3>
-          <p>L’heure à laquelle chaque limite sera atteinte, recalculée à chaque actualisation.</p>
+          <p>When each limit will be reached, recalculated on every refresh.</p>
         </article>
         <article class="card">
           <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
-          <h3>Alertes</h3>
-          <p>Une notification avant de toucher le plafond, et une autre quand ta limite redevient disponible.</p>
+          <h3>Alerts</h3>
+          <p>A notification before you hit the ceiling, and another when your limit is available again.</p>
         </article>
         <article class="card">
           <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M10 21V10"/></svg></span>
           <h3>Widgets</h3>
-          <p>Petit, moyen ou grand, sur ton bureau ou dans le Centre de notifications.</p>
+          <p>Small, medium or large, on your desktop or in Notification Center.</p>
         </article>
         <article class="card">
           <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
-          <h3>Hors ligne sans souci</h3>
-          <p>Sans connexion, la dernière valeur reste affichée, et une limite passée son reset repart à zéro.</p>
+          <h3>Fine offline</h3>
+          <p>Without a connection, the last value stays on screen, and a limit past its reset starts again from zero.</p>
         </article>
         <article class="card">
           <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-          <h3>Léger</h3>
-          <p>Écrit en Swift et en Rust, sans icône dans le Dock, presque aucune ressource au repos.</p>
+          <h3>Lightweight</h3>
+          <p>Written in Swift and Rust, no Dock icon, almost no resources when idle.</p>
         </article>
       </div>
     </section>
 
-    <!-- Comment ça marche -->
-    <section id="comment" class="container section">
-      <span class="eyebrow">Comment ça marche</span>
-      <h2>Prêt en une minute.</h2>
+    <!-- How it works -->
+    <section id="how" class="container section">
+      <span class="eyebrow">How it works</span>
+      <h2>Ready in a minute.</h2>
       <ol class="steps">
         <li>
           <span class="step-number">01</span>
-          <h3>Installe Pulse</h3>
-          <p>Ouvre le DMG et glisse Pulse dans Applications. L’icône apparaît dans ta barre des menus.</p>
+          <h3>Install Pulse</h3>
+          <p>Open the DMG and drag Pulse to Applications. The icon shows up in your menu bar.</p>
         </li>
         <li>
           <span class="step-number">02</span>
-          <h3>Connecte tes IA</h3>
-          <p>Pulse retrouve tes outils déjà connectés : Claude Code, Codex, Gemini CLI et GitHub CLI. Pour Claude, tu peux aussi te connecter avec ton compte claude.ai.</p>
+          <h3>Connect your AIs</h3>
+          <p>Pulse finds the tools you’re already signed in to: Claude Code, Codex, Gemini CLI and GitHub CLI. For Claude, you can also sign in with your claude.ai account.</p>
         </li>
         <li>
           <span class="step-number">03</span>
-          <h3>Code tranquille</h3>
-          <p>Un coup d’œil suffit. Et si une limite approche, Pulse te prévient avant.</p>
+          <h3>Code in peace</h3>
+          <p>A glance is enough. And if a limit gets close, Pulse warns you first.</p>
         </li>
       </ol>
     </section>
 
-    <!-- Confidentialité -->
+    <!-- Privacy -->
     <section class="container section">
       <div class="privacy card">
         <span class="lock"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
         <div>
-          <h2>Tes identifiants ne quittent jamais ton Mac.</h2>
-          <p>Pulse lit les connexions de tes outils sans les copier ni les modifier. Ce qu’il garde lui-même reste dans le Trousseau macOS. Il ne parle qu’aux services concernés, et à personne d’autre.</p>
+          <h2>Your credentials never leave your Mac.</h2>
+          <p>Pulse reads your tools’ sign-ins without copying or changing them. What it keeps itself stays in the macOS Keychain. It only talks to the services concerned, and to no one else.</p>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
     <section id="faq" class="container section faq">
-      <h2>Questions fréquentes</h2>
+      <h2>Frequently asked questions</h2>
       <details>
-        <summary>Pulse est-il une app officielle de ces services ?</summary>
-        <p>Non. Pulse lit les mêmes informations d’utilisation que les outils officiels, mais n’est affilié à aucun de ces services.</p>
+        <summary>Is Pulse an official app of these services?</summary>
+        <p>No. Pulse reads the same usage information as the official tools, but isn’t affiliated with any of these services.</p>
       </details>
       <details>
-        <summary>Mes identifiants sont-ils envoyés quelque part ?</summary>
-        <p>Non. Ils restent sur ton Mac, et Pulse ne contacte que le service concerné pour lire ton utilisation.</p>
+        <summary>Are my credentials sent anywhere?</summary>
+        <p>No. They stay on your Mac, and Pulse only contacts the service concerned to read your usage.</p>
       </details>
       <details>
-        <summary>Pourquoi une IA affiche « Données indisponibles » ?</summary>
-        <p>Le service a probablement changé le format de ses réponses. La dernière valeur connue reste affichée en attendant une mise à jour de Pulse.</p>
+        <summary>Why does an AI say “Data unavailable”?</summary>
+        <p>The service has probably changed the format of its responses. The last known value stays on screen until Pulse is updated.</p>
       </details>
       <details>
-        <summary>Sur quels Mac fonctionne Pulse ?</summary>
-        <p>Sur macOS 15 Sequoia ou plus récent, avec une puce Apple ou un processeur Intel.</p>
+        <summary>Which Macs does Pulse run on?</summary>
+        <p>macOS 15 Sequoia or later, with Apple silicon or an Intel processor.</p>
       </details>
     </section>
 
-    <!-- Appel final -->
+    <!-- Final call to action -->
     <section class="container final">
-      <img src="assets/icon.png" alt="Icône de Pulse" width="96" height="96">
-      <h2>Ne te fais plus surprendre.</h2>
-      <p class="muted">Version <span data-version>récente</span> · macOS 15 ou plus récent</p>
+      <img src="assets/icon.png" alt="Pulse icon" width="96" height="96">
+      <h2>Never get caught off guard again.</h2>
+      <p class="muted">Version <span data-version>latest</span> · macOS 15 or later</p>
       <div class="actions center">
-        <a class="btn btn-accent" data-download href="https://github.com/latifcodess/Pulse/releases/latest">Télécharger le DMG</a>
-        <a class="btn btn-outline" data-notes href="https://github.com/latifcodess/Pulse/releases/latest">Notes de version</a>
+        <a class="btn btn-accent" data-download href="https://github.com/latifcodess/Pulse/releases/latest">Download the DMG</a>
+        <a class="btn btn-outline" data-notes href="https://github.com/latifcodess/Pulse/releases/latest">Release notes</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Pulse, un projet de Latif Krasniqi · <a href="https://github.com/latifcodess">github.com/latifcodess</a></span>
-      <span>Pulse n’est affilié ni à Anthropic, ni à OpenAI, ni à Google, ni à GitHub.</span>
+      <span>Pulse, a project by Latif Krasniqi · <a href="https://github.com/latifcodess">github.com/latifcodess</a></span>
+      <span>Pulse isn’t affiliated with Anthropic, OpenAI, Google or GitHub.</span>
     </div>
   </footer>
 

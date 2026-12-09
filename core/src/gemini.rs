@@ -361,6 +361,8 @@ impl GeminiLogin {
         let count = stream.read(&mut buffer).ok()?;
         let request = String::from_utf8_lossy(&buffer[..count]);
         let target = request.lines().next()?.split_whitespace().nth(1)?.to_string();
+        let french = prefers_french(&request);
+        let text = |en: &'static str, fr: &'static str| if french { fr } else { en };
 
         let Some(query) = target.strip_prefix("/oauth2callback?") else {
             respond(&mut stream, "404 Not Found", "");
@@ -371,22 +373,34 @@ impl GeminiLogin {
 
         // Une réponse qui ne vient pas de notre demande est refusée.
         if param("state") != Some(self.state.as_str()) {
-            respond(&mut stream, "400 Bad Request", "La connexion n'a pas pu être vérifiée. Recommencez depuis Pulse.");
+            respond(&mut stream, "400 Bad Request", text(
+                "The sign-in couldn't be verified. Start again from Pulse.",
+                "La connexion n'a pas pu être vérifiée. Recommencez depuis Pulse.",
+            ));
             return Some(GeminiLoginResult::Failed);
         }
         if param("error").is_some() {
-            respond(&mut stream, "200 OK", "Connexion annulée. Vous pouvez fermer cet onglet.");
+            respond(&mut stream, "200 OK", text(
+                "Sign-in cancelled. You can close this tab.",
+                "Connexion annulée. Vous pouvez fermer cet onglet.",
+            ));
             return Some(GeminiLoginResult::Denied);
         }
         let Some(code) = param("code") else {
-            respond(&mut stream, "400 Bad Request", "Réponse de Google incomplète. Recommencez depuis Pulse.");
+            respond(&mut stream, "400 Bad Request", text(
+                "Google's response was incomplete. Start again from Pulse.",
+                "Réponse de Google incomplète. Recommencez depuis Pulse.",
+            ));
             return Some(GeminiLoginResult::Failed);
         };
 
         let result = self.exchange(code);
         let message = match result {
-            GeminiLoginResult::Success { .. } => "Pulse est connecté à votre compte Google. Vous pouvez fermer cet onglet.",
-            _ => "La connexion a échoué. Recommencez depuis Pulse.",
+            GeminiLoginResult::Success { .. } => text(
+                "Pulse is connected to your Google account. You can close this tab.",
+                "Pulse est connecté à votre compte Google. Vous pouvez fermer cet onglet.",
+            ),
+            _ => text("The sign-in failed. Start again from Pulse.", "La connexion a échoué. Recommencez depuis Pulse."),
         };
         respond(&mut stream, "200 OK", message);
         Some(result)
@@ -420,7 +434,23 @@ impl GeminiLogin {
     }
 }
 
-/// Répond au navigateur avec une petite page en français.
+/// Vrai si la première langue demandée par le navigateur (en-tête
+/// Accept-Language) est le français : les pages sont alors en français,
+/// sinon en anglais.
+pub fn prefers_french(request: &str) -> bool {
+    request
+        .lines()
+        .skip(1)
+        .take_while(|line| !line.is_empty())
+        .find_map(|line| {
+            let (name, value) = line.split_once(':')?;
+            name.trim().eq_ignore_ascii_case("accept-language").then(|| value.trim().to_ascii_lowercase())
+        })
+        .and_then(|value| value.split(',').next().map(|first| first.trim().starts_with("fr")))
+        .unwrap_or(false)
+}
+
+/// Répond au navigateur avec une petite page (en anglais ou en français).
 fn respond(stream: &mut TcpStream, status: &str, message: &str) {
     let body = format!(
         "<!doctype html><meta charset=\"utf-8\"><title>Pulse</title>\

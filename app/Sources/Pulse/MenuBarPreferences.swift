@@ -16,16 +16,16 @@ enum MenuBarStyle: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .logoPercent: "Logo + %"
-        case .rings: "Anneaux"
-        case .compact: "Compact"
+        case .rings: String(localized: "Rings")
+        case .compact: String(localized: "Compact")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .logoPercent: "Toutes les IA, lisible d'un coup d'œil."
-        case .rings: "Le plus compact, idéal avec une encoche."
-        case .compact: "Seulement l'IA la plus proche de sa limite ; un clic ouvre sa fenêtre."
+        case .logoPercent: String(localized: "Every AI, readable at a glance.")
+        case .rings: String(localized: "The most compact, ideal with a notch.")
+        case .compact: String(localized: "Only the AI closest to its limit; a click opens its window.")
         }
     }
 }

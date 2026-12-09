@@ -127,33 +127,33 @@ struct ProjectionChart: View {
         let domain = xDomain
         Chart {
             // Ligne 100 %, en pointillés rouges.
-            RuleMark(y: .value("Limite", 100))
+            RuleMark(y: .value("Limit", 100))
                 .foregroundStyle(PulseTheme.critical.opacity(0.45))
                 .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 4]))
-            RuleMark(y: .value("Zéro", 0))
+            RuleMark(y: .value("Zero", 0))
                 .foregroundStyle(Color.white.opacity(0.10))
                 .lineStyle(StrokeStyle(lineWidth: 1))
 
             // Utilisation mesurée, jusqu'à maintenant (dès qu'il y a deux mesures).
             ForEach(points.count > 1 ? points : []) { sample in
-                AreaMark(x: .value("Heure", sample.date), y: .value("%", sample.percent))
+                AreaMark(x: .value("Time", sample.date), y: .value("%", sample.percent))
                     .foregroundStyle(color.opacity(0.16))
                     .interpolationMethod(.linear)
-                LineMark(x: .value("Heure", sample.date), y: .value("%", sample.percent), series: .value("Série", "mesure"))
+                LineMark(x: .value("Time", sample.date), y: .value("%", sample.percent), series: .value("Series", "mesure"))
                     .foregroundStyle(color)
                     .lineStyle(StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
             }
 
             // Projection jusqu'à 100 %.
             if let projectedFullAt {
-                LineMark(x: .value("Heure", now), y: .value("%", percent), series: .value("Série", "projection"))
+                LineMark(x: .value("Time", now), y: .value("%", percent), series: .value("Series", "projection"))
                     .foregroundStyle(color)
                     .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, dash: [4, 4]))
-                LineMark(x: .value("Heure", projectedFullAt), y: .value("%", 100), series: .value("Série", "projection"))
+                LineMark(x: .value("Time", projectedFullAt), y: .value("%", 100), series: .value("Series", "projection"))
                     .foregroundStyle(color)
                     .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, dash: [4, 4]))
                 let fullOnLeft = fraction(projectedFullAt, in: domain) < 0.5
-                PointMark(x: .value("Heure", projectedFullAt), y: .value("%", 100))
+                PointMark(x: .value("Time", projectedFullAt), y: .value("%", 100))
                     .symbol { Circle().fill(PulseTheme.critical).frame(width: 7, height: 7) }
                     .annotation(
                         position: fullOnLeft ? .bottomTrailing : .bottomLeading,
@@ -162,7 +162,7 @@ struct ProjectionChart: View {
                     ) {
                         Text(compact
                             ? ChartFormat.time(projectedFullAt, now: now)
-                            : "100 % vers \(ChartFormat.time(projectedFullAt, now: now))")
+                            : String(localized: "100% around \(ChartFormat.time(projectedFullAt, now: now))"))
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(PulseTheme.criticalText)
                             .padding(.horizontal, 3)
@@ -183,7 +183,7 @@ struct ProjectionChart: View {
             let nowIsLow = percent < 35
             // Dans le widget, le point n'apparaît que s'il est seul (pas encore de courbe).
             if !compact || points.count < 2 {
-                PointMark(x: .value("Heure", now), y: .value("%", percent))
+                PointMark(x: .value("Time", now), y: .value("%", percent))
                     .symbol {
                         Circle()
                             .fill(PulseTheme.background)
@@ -197,7 +197,7 @@ struct ProjectionChart: View {
                         alignment: nowOnLeft ? .leading : .trailing,
                         spacing: 4
                     ) {
-                        Text("maintenant")
+                        Text("now")
                             .font(.system(size: 11))
                             .foregroundStyle(PulseTheme.text)
                     }
@@ -219,7 +219,7 @@ struct ProjectionChart: View {
                         // Sur plusieurs jours : le jour (« jeu. »), et le jour et l'heure du reset.
                         let resetText = multiDay ? ChartFormat.dayAndTime(date) : ChartFormat.time(date)
                         let text = isReset
-                            ? (compact ? resetText : resetText + " reset")
+                            ? (compact ? resetText : String(localized: "\(resetText) reset", comment: "Chart axis: time of the reset"))
                             : (multiDay ? ChartFormat.day(date) : ChartFormat.time(date))
                         Text(text)
                             .font(.system(size: compact ? 10 : 11))
@@ -295,7 +295,7 @@ struct ProjectionChart: View {
 }
 
 enum ChartFormat {
-    private static let locale = Locale(identifier: "fr_FR")
+    private static var locale: Locale { AppLocale.current }
 
     /// « 17:00 ».
     static func time(_ date: Date) -> String {

@@ -134,7 +134,7 @@ struct PulseSwitch: View {
         .buttonStyle(.plain)
         .opacity(isEnabled ? 1 : 0.45)
         .accessibilityLabel(label)
-        .accessibilityValue(isOn ? "activé" : "désactivé")
+        .accessibilityValue(isOn ? String(localized: "on") : String(localized: "off"))
         .accessibilityAddTraits(.isToggle)
     }
 }

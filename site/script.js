@@ -24,13 +24,15 @@
   }
 })();
 
-// L'heure de la fausse barre des menus : « mer. 18 nov. 19:20 ».
+// L'heure de la fausse barre des menus, dans la langue de la page :
+// « Wed 18 Nov 19:20 » sur /, « mer. 18 nov. 19:20 » sur /fr/.
 const clock = document.querySelector("[data-clock]");
 if (clock) {
+  const locale = document.documentElement.lang === "fr" ? "fr-FR" : "en-GB";
   const update = () => {
     const now = new Date();
-    const day = now.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
-    const time = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    const day = now.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
+    const time = now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
     clock.textContent = `${day} ${time}`;
   };
   update();

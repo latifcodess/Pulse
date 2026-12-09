@@ -25,34 +25,34 @@ struct GitHubLoginView: View {
             Image(nsImage: AiService.copilot.logo(size: 40))
                 .renderingMode(.template)
                 .foregroundStyle(.secondary)
-            Text("Connexion à GitHub")
+            Text("Sign In to GitHub")
                 .font(.title3.weight(.semibold))
 
             switch phase {
             case .requesting:
-                ProgressView("Demande d'un code à GitHub…")
+                ProgressView("Asking GitHub for a code…")
                     .controlSize(.small)
             case .waiting(let code):
-                Text("Saisissez ce code sur GitHub :")
+                Text("Enter this code on GitHub:")
                     .foregroundStyle(.secondary)
                 Text(code.userCode)
                     .font(.system(size: 30, weight: .semibold, design: .monospaced))
                     .textSelection(.enabled)
-                Button("Copier le code et ouvrir GitHub") { open(code) }
+                Button("Copy Code and Open GitHub") { open(code) }
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
                 HStack(spacing: 6) {
                     ProgressView().controlSize(.small)
-                    Text("En attente de votre validation…")
+                    Text("Waiting for your approval…")
                         .foregroundStyle(.secondary)
                 }
                 .font(.callout)
             case .expired:
-                retry("Le code a expiré.")
+                retry(String(localized: "The code expired."))
             case .denied:
-                retry("La connexion a été refusée sur GitHub.")
+                retry(String(localized: "The sign-in was declined on GitHub."))
             case .failed:
-                retry("GitHub ne répond pas. Vérifiez votre connexion à Internet.")
+                retry(String(localized: "GitHub isn't responding. Check your Internet connection."))
             }
         }
         .padding(24)
@@ -64,7 +64,7 @@ struct GitHubLoginView: View {
         VStack(spacing: 10) {
             Label(message, systemImage: "exclamationmark.triangle")
                 .foregroundStyle(.orange)
-            Button("Recommencer") { attempt += 1 }
+            Button("Try Again") { attempt += 1 }
         }
     }
 

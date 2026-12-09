@@ -5,7 +5,7 @@ import WidgetKit
 enum WidgetService: String, AppEnum {
     case claude, chatgpt, gemini, copilot
 
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "IA"
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "AI"
     static let caseDisplayRepresentations: [WidgetService: DisplayRepresentation] = [
         .claude: "Claude",
         .chatgpt: "ChatGPT",
@@ -15,10 +15,10 @@ enum WidgetService: String, AppEnum {
 }
 
 struct SelectServiceIntent: WidgetConfigurationIntent {
-    static let title: LocalizedStringResource = "Choisir l'IA"
-    static let description = IntentDescription("L'IA affichée dans le widget.")
+    static let title: LocalizedStringResource = "Choose the AI"
+    static let description = IntentDescription("The AI shown in the widget.")
 
-    @Parameter(title: "IA", default: .claude)
+    @Parameter(title: "AI", default: .claude)
     var service: WidgetService
 
     init() {}

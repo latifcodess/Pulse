@@ -60,7 +60,7 @@ final class Updater {
     func start() {
         if CommandLine.arguments.contains(Self.updatedFlag) {
             Self.logger.notice("Mise à jour installée : version \(self.currentVersion, privacy: .public)")
-            notify?("Pulse a été mis à jour", "La version \(currentVersion) est installée.")
+            notify?(String(localized: "Pulse was updated"), String(localized: "Version \(currentVersion) is installed."))
         }
         Task.detached(priority: .background) { Self.removeLeftovers() }
         Task { await automaticLoop() }
@@ -160,7 +160,7 @@ final class Updater {
     private func notifyOnce(about info: UpdateInfo) {
         guard UserDefaults.standard.string(forKey: Self.notifiedVersionKey) != info.version else { return }
         UserDefaults.standard.set(info.version, forKey: Self.notifiedVersionKey)
-        notify?("Pulse \(info.version) est disponible", "Cliquez pour l'installer.")
+        notify?(String(localized: "Pulse \(info.version) is available"), String(localized: "Click to install it."))
     }
 
     // MARK: - Installation
@@ -235,7 +235,7 @@ final class Updater {
         let parent = target.deletingLastPathComponent()
         guard files.isWritableFile(atPath: parent.path) else {
             return .failure(.manual(
-                "Pulse ne peut pas se remplacer dans ce dossier. Glissez la nouvelle version dans Applications."))
+                String(localized: "Pulse can't replace itself in this folder. Drag the new version to Applications.")))
         }
 
         let mountPoint = files.temporaryDirectory
@@ -245,7 +245,7 @@ final class Updater {
                                       "-mountpoint", mountPoint.path]) == 0
         else {
             _ = rmdir(mountPoint.path)
-            return .failure(.invalid("Impossible d'ouvrir l'image disque téléchargée."))
+            return .failure(.invalid(String(localized: "Couldn't open the downloaded disk image.")))
         }
         defer {
             _ = run("/usr/bin/hdiutil", ["detach", mountPoint.path, "-force"])
@@ -263,7 +263,7 @@ final class Updater {
         guard run("/usr/bin/ditto", [newApp.path, staged.path]) == 0 else {
             try? files.removeItem(at: staged)
             return .failure(.manual(
-                "Impossible de copier la nouvelle version à côté de l'ancienne. Glissez-la dans Applications."))
+                String(localized: "Couldn't copy the new version next to the old one. Drag it to Applications.")))
         }
         // Échange atomique des deux dossiers : à tout instant, une app complète
         // se trouve à l'emplacement de Pulse.
@@ -272,7 +272,7 @@ final class Updater {
             logger.error("Échange des deux versions refusé : errno \(code)")
             try? files.removeItem(at: staged)
             return .failure(.manual(
-                "macOS a refusé de remplacer Pulse. Glissez la nouvelle version dans Applications."))
+                String(localized: "macOS refused to replace Pulse. Drag the new version to Applications.")))
         }
         // `staged` contient maintenant l'ancienne version.
         return .success(staged)
@@ -286,19 +286,19 @@ final class Updater {
             bundle.bundleIdentifier == ownIdentifier,
             bundle.infoDictionary?["CFBundleShortVersionString"] as? String == version
         else {
-            return "La mise à jour ne contient pas Pulse \(version)."
+            return String(localized: "The update doesn't contain Pulse \(version).")
         }
         guard run("/usr/bin/codesign", ["--verify", "--deep", "--strict", app.path]) == 0 else {
-            return "L'app contenue dans la mise à jour est endommagée."
+            return String(localized: "The app in the update is damaged.")
         }
         guard bundle.executableArchitectures?.contains(where: { $0.intValue == ownArchitecture }) == true else {
-            return "Cette mise à jour n'est pas compatible avec le processeur de ce Mac."
+            return String(localized: "This update isn't compatible with this Mac's processor.")
         }
         if let minimum = bundle.infoDictionary?["LSMinimumSystemVersion"] as? String,
             let required = systemVersion(minimum),
             !ProcessInfo.processInfo.isOperatingSystemAtLeast(required)
         {
-            return "Cette mise à jour demande macOS \(minimum) ou plus récent."
+            return String(localized: "This update requires macOS \(minimum) or later.")
         }
         return nil
     }
@@ -345,7 +345,7 @@ final class Updater {
         } catch {
             // La nouvelle version est déjà en place : elle servira au prochain lancement.
             Self.logger.error("Relance impossible : \(error.localizedDescription, privacy: .public)")
-            phase = .failed("La mise à jour est installée. Quittez puis rouvrez Pulse pour l'utiliser.")
+            phase = .failed(String(localized: "The update is installed. Quit and reopen Pulse to use it."))
         }
     }
 
@@ -378,13 +378,13 @@ final class Updater {
 
     private static func message(for reason: UpdateFailure) -> String {
         switch reason {
-        case .offline: "Pas de connexion à Internet."
-        case .noRelease: "Aucune version publiée pour l'instant."
-        case .rateLimited: "GitHub limite les requêtes. Réessayez dans une heure."
-        case .invalidRelease: "La version publiée est incomplète (DMG ou empreinte manquante)."
-        case .checksumMismatch: "Le fichier téléchargé est corrompu : il a été supprimé."
-        case .writeFailed: "Impossible d'enregistrer le fichier téléchargé."
-        case .unavailable: "GitHub ne répond pas correctement. Réessayez plus tard."
+        case .offline: String(localized: "No Internet connection.")
+        case .noRelease: String(localized: "No version published yet.")
+        case .rateLimited: String(localized: "GitHub is rate-limiting requests. Try again in an hour.")
+        case .invalidRelease: String(localized: "The published version is incomplete (missing DMG or checksum).")
+        case .checksumMismatch: String(localized: "The downloaded file is corrupted: it was deleted.")
+        case .writeFailed: String(localized: "Couldn't save the downloaded file.")
+        case .unavailable: String(localized: "GitHub isn't responding properly. Try again later.")
         }
     }
 }

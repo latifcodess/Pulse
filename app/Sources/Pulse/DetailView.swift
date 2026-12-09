@@ -31,7 +31,7 @@ struct DetailView: View {
                             .padding(.horizontal, 12)
                             .padding(.top, 10)
                     }
-                    SectionTitle("Limites")
+                    SectionTitle(String(localized: "Limits"))
                         .padding(EdgeInsets(top: 16, leading: 18, bottom: 6, trailing: 18))
                     VStack(spacing: 14) {
                         ForEach(model.windows, id: \.label) { window in
@@ -70,7 +70,7 @@ struct DetailView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(service.title)
                     .font(.system(size: 15, weight: .semibold))
-                Text("\(StateMessage.status(model.state)) · \(connectionMethod)")
+                Text(verbatim: "\(StateMessage.status(model.state)) · \(connectionMethod)")
                     .font(.system(size: 12))
                     .foregroundStyle(PulseTheme.secondary)
             }
@@ -134,11 +134,9 @@ struct DetailView: View {
         .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(PulseTheme.cardBorder))
     }
 
-    /// « de la session 5 h », « de la semaine », ou le nom de la limite.
+    /// « of the 5h session », « de la semaine », ou le nom de la limite.
     static func limitPhrase(_ label: String) -> String {
-        let lower = label.lowercased(with: Locale(identifier: "fr_FR"))
-        guard lower.hasPrefix("session") || lower.hasPrefix("semaine") else { return label }
-        return "de la " + lower.replacingOccurrences(of: "(", with: "").replacingOccurrences(of: ")", with: "")
+        LimitLabel.phrase(label)
     }
 
     /// « Au rythme actuel, tu seras bloqué de 15:32 à 17:00. » pour la
@@ -150,9 +148,9 @@ struct DetailView: View {
         guard let (window, fullAt) = first else { return nil }
         let full = Self.time(fullAt, now: now)
         guard let resetsAt = window.resetsAt.map(Self.date) else {
-            return "Au rythme actuel, la limite sera atteinte vers \(full)."
+            return String(localized: "At the current pace, the limit will be reached around \(full).")
         }
-        return "Au rythme actuel, tu seras bloqué de \(full) à \(Self.time(resetsAt, now: now))."
+        return String(localized: "At the current pace, you'll be blocked from \(full) to \(Self.time(resetsAt, now: now)).")
     }
 
     // MARK: - Pied
@@ -170,11 +168,11 @@ struct DetailView: View {
                         .foregroundStyle(PulseTheme.accent)
                 }
                 .buttonStyle(.plain)
-                .help("Une mise à jour de Pulse est disponible")
+                .help("A Pulse update is available")
             }
-            IconButton(systemImage: "arrow.clockwise", help: "Actualiser", isBusy: model.isRefreshing, action: onRefresh)
-            IconButton(systemImage: "gearshape", help: "Réglages", action: onSettings)
-            IconButton(systemImage: "power", help: "Quitter Pulse", action: onQuit)
+            IconButton(systemImage: "arrow.clockwise", help: String(localized: "Refresh"), isBusy: model.isRefreshing, action: onRefresh)
+            IconButton(systemImage: "gearshape", help: String(localized: "Settings"), action: onSettings)
+            IconButton(systemImage: "power", help: String(localized: "Quit Pulse"), action: onQuit)
         }
         .padding(EdgeInsets(top: 12, leading: 16, bottom: 14, trailing: 16))
         .overlay(alignment: .top) {
@@ -202,7 +200,7 @@ struct DetailView: View {
     static func time(_ date: Date, now: Date) -> String {
         let time = UsageFormat.hourMinute(date)
         guard !Calendar.current.isDate(date, inSameDayAs: now) else { return time }
-        return date.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "fr_FR"))) + " " + time
+        return date.formatted(.dateTime.weekday(.abbreviated).locale(AppLocale.current)) + " " + time
     }
 }
 
@@ -218,7 +216,7 @@ private struct LimitRow: View {
         let color = PulseTheme.levelColor(window.percent, warning: thresholds.warning, critical: thresholds.critical)
         VStack(alignment: .leading, spacing: 7) {
             HStack {
-                Text(window.label)
+                Text(LimitLabel.display(window.label))
                     .font(.system(size: 14, weight: .medium))
                 Spacer()
                 Text(UsageFormat.percent(window.percent))
@@ -232,10 +230,10 @@ private struct LimitRow: View {
                     .foregroundStyle(PulseTheme.secondary)
                 Spacer(minLength: 8)
                 if let fullAt = window.projectedFullAt.map(DetailView.date) {
-                    Text("Limite vers \(DetailView.time(fullAt, now: now))")
+                    Text("Limit around \(DetailView.time(fullAt, now: now))")
                         .foregroundStyle(PulseTheme.warningText)
                 } else {
-                    Text("Tiendra jusqu'au reset")
+                    Text("Will last until the reset")
                         .foregroundStyle(PulseTheme.secondary)
                 }
             }
@@ -246,11 +244,11 @@ private struct LimitRow: View {
 
     /// « Reset à 17:00 · dans 2 h 05 », ou « Reset lun. 09:00 » un autre jour.
     private var resetText: String {
-        guard let resetsAt = window.resetsAt.map(DetailView.date) else { return "Reset inconnu" }
+        guard let resetsAt = window.resetsAt.map(DetailView.date) else { return String(localized: "Reset unknown") }
         if Calendar.current.isDate(resetsAt, inSameDayAs: now) {
-            return "Reset à \(UsageFormat.hourMinute(resetsAt)) · \(UsageFormat.remaining(resetsAt.timeIntervalSince(now)))"
+            return String(localized: "Resets at \(UsageFormat.hourMinute(resetsAt)) · \(UsageFormat.remaining(resetsAt.timeIntervalSince(now)))")
         }
-        return "Reset \(DetailView.time(resetsAt, now: now))"
+        return String(localized: "Resets \(DetailView.time(resetsAt, now: now))")
     }
 }
 

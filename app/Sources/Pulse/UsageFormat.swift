@@ -17,33 +17,37 @@ enum UsageLevel {
     }
 }
 
-/// Textes affichés, en français.
+/// Textes affichés (anglais, ou français via Localizable.xcstrings).
 enum UsageFormat {
-    private static let locale = Locale(identifier: "fr_FR")
+    private static var locale: Locale { AppLocale.current }
 
     /// « 78% », sans espace, comme dans les maquettes.
     static func percent(_ value: Double) -> String {
         "\(Int(value.rounded()))%"
     }
 
-    /// « Réinitialisé à 17:00 · dans 2 h 15 », avec le jour s'il ne s'agit pas d'aujourd'hui.
+    /// « Resets at 17:00 · in 2h 15 », avec le jour s'il ne s'agit pas d'aujourd'hui.
     static func reset(_ resetsAt: Int64?, now: Date) -> String {
-        guard let resetsAt else { return "Heure de réinitialisation inconnue" }
+        guard let resetsAt else { return String(localized: "Reset time unknown") }
         let date = Date(timeIntervalSince1970: TimeInterval(resetsAt))
-
-        let day =
-            Calendar.current.isDate(date, inSameDayAs: now)
-            ? "" : date.formatted(.dateTime.weekday(.abbreviated).locale(locale)) + " "
-        return "Réinitialisé \(day)à \(hourMinute(date)) · \(remaining(date.timeIntervalSince(now)))"
+        let remaining = remaining(date.timeIntervalSince(now))
+        let time = hourMinute(date)
+        guard Calendar.current.isDate(date, inSameDayAs: now) else {
+            let day = date.formatted(.dateTime.weekday(.abbreviated).locale(locale))
+            return String(localized: "Resets \(day) at \(time) · \(remaining)", comment: "e.g. Resets Mon at 09:00 · in 2d 3h")
+        }
+        return String(localized: "usage.resetsAt", defaultValue: "Resets at \(time) · \(remaining)", comment: "e.g. Resets at 17:00 · in 2h 15")
     }
 
-    /// « Limite atteinte vers 15:40 », avec le jour si ce n'est pas aujourd'hui.
+    /// « Limit reached around 15:40 », avec le jour si ce n'est pas aujourd'hui.
     static func projection(_ fullAt: Int64, now: Date) -> String {
         let date = Date(timeIntervalSince1970: TimeInterval(fullAt))
-        let day =
-            Calendar.current.isDate(date, inSameDayAs: now)
-            ? "" : date.formatted(.dateTime.weekday(.abbreviated).locale(locale)) + " "
-        return "Limite atteinte \(day)vers \(hourMinute(date))"
+        let time = hourMinute(date)
+        guard Calendar.current.isDate(date, inSameDayAs: now) else {
+            let day = date.formatted(.dateTime.weekday(.abbreviated).locale(locale))
+            return String(localized: "Limit reached \(day) around \(time)", comment: "e.g. Limit reached Mon around 15:40")
+        }
+        return String(localized: "Limit reached around \(time)", comment: "e.g. Limit reached around 15:40")
     }
 
     /// « 17:00 ».
@@ -51,37 +55,40 @@ enum UsageFormat {
         date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(locale))
     }
 
-    /// « dans 45 min », « dans 2 h 15 », « dans 3 j 4 h ».
+    /// « in 45 min », « in 2h 15 », « in 3d 4h ».
     static func remaining(_ seconds: TimeInterval) -> String {
-        guard seconds >= 60 else { return "dans moins d'1 min" }
+        guard seconds >= 60 else { return String(localized: "in less than 1 min") }
         let minutes = Int(seconds / 60)
         if minutes < 60 {
-            return "dans \(minutes) min"
+            return String(localized: "in \(minutes) min")
         }
         let hours = minutes / 60
         if hours < 24 {
             let rest = minutes % 60
-            return rest == 0 ? "dans \(hours) h" : "dans \(hours) h \(String(format: "%02d", rest))"
+            if rest == 0 { return String(localized: "in \(hours)h", comment: "e.g. in 2h") }
+            let padded = String(format: "%02d", rest)
+            return String(localized: "in \(hours)h \(padded)", comment: "e.g. in 2h 05 (hours and minutes)")
         }
         let days = hours / 24
         let rest = hours % 24
-        return rest == 0 ? "dans \(days) j" : "dans \(days) j \(rest) h"
+        if rest == 0 { return String(localized: "in \(days)d", comment: "e.g. in 3d (days)") }
+        return String(localized: "in \(days)d \(rest)h", comment: "e.g. in 3d 4h (days and hours)")
     }
 
     /// « 30 s », « 1 min », « 10 min ».
     static func interval(_ seconds: Int) -> String {
-        seconds < 60 ? "\(seconds) s" : "\(seconds / 60) min"
+        seconds < 60 ? String(localized: "\(seconds) s", comment: "Seconds") : String(localized: "\(seconds / 60) min", comment: "Minutes")
     }
 
     static func updated(_ date: Date?, now: Date) -> String {
-        guard let date else { return "pas encore mis à jour" }
+        guard let date else { return String(localized: "not updated yet") }
         let minutes = Int(now.timeIntervalSince(date) / 60)
         if minutes < 1 {
-            return "mis à jour à l'instant"
+            return String(localized: "updated just now")
         }
         if minutes < 60 {
-            return "mis à jour il y a \(minutes) min"
+            return String(localized: "updated \(minutes) min ago")
         }
-        return "mis à jour il y a \(minutes / 60) h"
+        return String(localized: "updated \(minutes / 60)h ago", comment: "e.g. updated 2h ago")
     }
 }

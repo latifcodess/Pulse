@@ -7,7 +7,9 @@ options:
   deploymentTarget:
     macOS: "15.0"
   createIntermediateGroups: true
-  developmentLanguage: fr
+  # Textes en anglais dans le code, traduction française dans
+  # app/Sources/Shared/Localizable.xcstrings (app et widget).
+  developmentLanguage: en
 
 settings:
   base:
@@ -25,6 +27,10 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: NO
     # Le module C « pulse_coreFFI » (en-tête + module.modulemap générés par UniFFI).
     SWIFT_INCLUDE_PATHS: $(SRCROOT)/app/Sources/pulse_coreFFI
+    # Localisation : le compilateur relève les textes à traduire, le String
+    # Catalog fournit l'anglais et le français.
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 
 targets:
   # Les bindings Swift générés par UniFFI, au-dessus de la lib Rust.
@@ -111,6 +117,8 @@ targets:
       - path: app/Sources/Pulse/SketchyBarIcons.swift
       - path: app/Sources/Shared/ServiceLogo.swift
       - path: app/Sources/Pulse/PulseURLCommand.swift
+      - path: app/Sources/Pulse/ReleaseNotes.swift
+      - path: app/Sources/Shared/Localization.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ch.latifcodess.pulse.tests

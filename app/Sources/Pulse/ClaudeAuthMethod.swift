@@ -17,7 +17,7 @@ enum ClaudeAuthMethod: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .claudeCode: "Claude Code"
-        case .claudeAi: "Compte claude.ai"
+        case .claudeAi: String(localized: "claude.ai account")
         }
     }
 }

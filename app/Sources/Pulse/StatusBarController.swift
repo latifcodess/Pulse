@@ -121,7 +121,7 @@ final class StatusBarController: NSObject {
     /// L'icône de Pulse : aucune IA suivie, ou toutes masquées sous le seuil.
     private func drawPulseIcon(in button: NSStatusBarButton) {
         button.image = NSImage(systemSymbolName: "waveform.path.ecg", accessibilityDescription: "Pulse")
-        button.toolTip = app.followed.isEmpty ? "Pulse : aucune IA suivie" : "Pulse"
+        button.toolTip = app.followed.isEmpty ? String(localized: "Pulse: no AI tracked") : "Pulse"
         button.setAccessibilityValue(nil)
     }
 
@@ -246,14 +246,14 @@ final class StatusBarController: NSObject {
     // MARK: - Menu (aucune IA suivie)
 
     private func setUpMenu() {
-        let title = NSMenuItem(title: "Aucune IA suivie", action: nil, keyEquivalent: "")
+        let title = NSMenuItem(title: String(localized: "No AI tracked"), action: nil, keyEquivalent: "")
         title.isEnabled = false
         menu.addItem(title)
         menu.addItem(.separator())
-        menu.addItem(menuItem("Réglages…", #selector(openSettings), key: ","))
-        menu.addItem(menuItem("Rechercher les mises à jour…", #selector(checkForUpdates), key: ""))
+        menu.addItem(menuItem(String(localized: "Settings…"), #selector(openSettings), key: ","))
+        menu.addItem(menuItem(String(localized: "Check for Updates…"), #selector(checkForUpdates), key: ""))
         menu.addItem(.separator())
-        menu.addItem(menuItem("Quitter Pulse", #selector(quit), key: "q"))
+        menu.addItem(menuItem(String(localized: "Quit Pulse"), #selector(quit), key: "q"))
     }
 
     private func menuItem(_ title: String, _ action: Selector, key: String) -> NSMenuItem {

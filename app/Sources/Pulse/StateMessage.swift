@@ -5,27 +5,27 @@ enum StateMessage {
     @MainActor
     static func message(for state: AiState?, service: AiService, refreshInterval: Int) -> (text: String, icon: String)? {
         switch state {
-        case nil: ("Chargement…", "hourglass")
+        case nil: (String(localized: "Loading…"), "hourglass")
         case .ok: nil
-        case .offline(.some): ("Hors ligne : dernières valeurs connues.", "wifi.slash")
-        case .offline(nil): ("Hors ligne.", "wifi.slash")
+        case .offline(.some): (String(localized: "Offline: last known values."), "wifi.slash")
+        case .offline(nil): (String(localized: "Offline."), "wifi.slash")
         case .notConnected: (service.notConnectedHint, "person.crop.circle.badge.questionmark")
         case .expired: (service.expiredHint, "clock.badge.exclamationmark")
-        case .blocked: ("Accès temporairement bloqué. Nouvel essai dans \(UsageFormat.interval(refreshInterval)).", "hand.raised")
-        case .unavailable: ("Données indisponibles.", "exclamationmark.triangle")
+        case .blocked: (String(localized: "Access temporarily blocked. Retrying in \(UsageFormat.interval(refreshInterval))."), "hand.raised")
+        case .unavailable: (String(localized: "Data unavailable."), "exclamationmark.triangle")
         }
     }
 
     /// Le mot court de l'en-tête : « Connecté », « Non connecté »…
     static func status(_ state: AiState?) -> String {
         switch state {
-        case nil: "Chargement…"
-        case .ok, .offline(.some): "Connecté"
-        case .offline(nil): "Hors ligne"
-        case .notConnected: "Non connecté"
-        case .expired: "Connexion expirée"
-        case .blocked: "Accès bloqué"
-        case .unavailable: "Données indisponibles"
+        case nil: String(localized: "Loading…")
+        case .ok, .offline(.some): String(localized: "Connected")
+        case .offline(nil): String(localized: "Offline")
+        case .notConnected: String(localized: "Not connected")
+        case .expired: String(localized: "Sign-in expired")
+        case .blocked: String(localized: "Access blocked")
+        case .unavailable: String(localized: "Data unavailable")
         }
     }
 }

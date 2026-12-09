@@ -83,7 +83,7 @@ final class AlertCenter: NSObject, UNUserNotificationCenterDelegate {
     func sendTest() {
         let content = UNMutableNotificationContent()
         content.title = "Pulse"
-        content.body = "Les notifications fonctionnent."
+        content.body = String(localized: "Notifications are working.")
         content.sound = .default
         deliver(content, identifier: "test")
     }
@@ -109,28 +109,29 @@ final class AlertCenter: NSObject, UNUserNotificationCenterDelegate {
 
         switch event.kind {
         case .threshold(let label, let percent, let threshold, let resetsAt):
-            content.title = "\(service.title) : \(UsageFormat.percent(percent)) utilisé"
-            var body = "« \(label) » a dépassé le seuil de \(UsageFormat.percent(threshold))."
+            let name = LimitLabel.display(label)
+            content.title = String(localized: "\(service.title): \(UsageFormat.percent(percent)) used")
+            var body = String(localized: "“\(name)” went over the \(UsageFormat.percent(threshold)) threshold.")
             if resetsAt != nil {
                 body += " " + UsageFormat.reset(resetsAt, now: .now) + "."
             }
             content.body = body
             identifier += ".\(label)"
         case .available(let label, let previousPercent):
-            content.title = "\(service.title) de nouveau disponible"
-            content.body = "« \(label) » repart à zéro (la fenêtre précédente avait atteint \(UsageFormat.percent(previousPercent)))."
+            let name = LimitLabel.display(label)
+            content.title = String(localized: "\(service.title) available again")
+            content.body = String(localized: "“\(name)” is back to zero (the previous window reached \(UsageFormat.percent(previousPercent))).")
             identifier += ".\(label)"
         case .projection(let label, let percent, let fullAt):
             let minutes = max(0, Int((Double(fullAt) - Date.now.timeIntervalSince1970) / 60))
-            content.title = "\(service.title) : limite bientôt atteinte"
-            let time = Date(timeIntervalSince1970: TimeInterval(fullAt))
-                .formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(Locale(identifier: "fr_FR")))
-            content.body = "Au rythme actuel, « \(label) » (\(UsageFormat.percent(percent))) atteindra 100 % "
-                + "vers \(time), dans \(minutes) min."
+            let name = LimitLabel.display(label)
+            content.title = String(localized: "\(service.title): limit almost reached")
+            let time = UsageFormat.hourMinute(Date(timeIntervalSince1970: TimeInterval(fullAt)))
+            content.body = String(localized: "At the current pace, “\(name)” (\(UsageFormat.percent(percent))) will hit 100% around \(time), in \(minutes) min.")
             identifier += ".\(label)"
         case .expired:
-            content.title = "\(service.title) : session expirée"
-            content.body = "\(service.expiredHint) Cliquez pour ouvrir les réglages."
+            content.title = String(localized: "\(service.title): session expired")
+            content.body = String(localized: "\(service.expiredHint) Click to open Settings.")
             content.userInfo = [Self.userInfoTabKey: service.storageKey]
         }
         deliver(content, identifier: identifier)

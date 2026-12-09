@@ -59,10 +59,10 @@ final class NormalColor: @unchecked Sendable {
 
     /// Les couleurs proposées dans les réglages.
     static let presets: [(name: String, hex: UInt32)] = [
-        ("Bleu ciel", 0x64D2FF), ("Blanc", 0xF5F5F7), ("Vert", 0x30D158),
-        ("Menthe", 0x66D4CF), ("Indigo", 0x7D7AFF), ("Gris clair", 0xAEAEB2),
-        ("Vert sauge", 0x8FD19E), ("Citron vert", 0xB5E853), ("Turquoise", 0x40C8E0),
-        ("Bleu pervenche", 0x8AB4F8), ("Glacier", 0xA5E4F0), ("Rose", 0xFF7AB6),
+        (String(localized: "Sky blue"), 0x64D2FF), (String(localized: "White"), 0xF5F5F7), (String(localized: "Green"), 0x30D158),
+        (String(localized: "Mint"), 0x66D4CF), (String(localized: "Indigo"), 0x7D7AFF), (String(localized: "Light gray"), 0xAEAEB2),
+        (String(localized: "Sage green"), 0x8FD19E), (String(localized: "Lime"), 0xB5E853), (String(localized: "Turquoise"), 0x40C8E0),
+        (String(localized: "Periwinkle"), 0x8AB4F8), (String(localized: "Glacier"), 0xA5E4F0), (String(localized: "Pink"), 0xFF7AB6),
     ]
 
     var hex: UInt32 = defaultHex

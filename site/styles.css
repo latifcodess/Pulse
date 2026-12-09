@@ -85,6 +85,11 @@ p { margin: 0; }
 .brand img { border-radius: 6px; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 13px; color: #d1d1d6; }
 .nav-links a:hover { color: var(--text); }
+.lang-switch {
+  font-size: 13px; color: #d1d1d6; white-space: nowrap;
+  padding: 5px 11px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px;
+}
+.lang-switch:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }
 
 /* ---------- Accroche ---------- */
 
@@ -274,7 +279,7 @@ details p { padding: 0 0 18px; color: var(--secondary); font-size: 14px; }
   .hero { padding-top: 32px; }
   .features, .steps { grid-template-columns: 1fr 1fr; }
   .nav-links { display: none; }
-  .nav-inner .btn { margin-left: auto; }
+  .nav-inner .lang-switch { margin-left: auto; }
 }
 
 @media (max-width: 560px) {

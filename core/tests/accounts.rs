@@ -266,7 +266,8 @@ fn connexion_google_reussie() {
     let host = redirect_uri.trim_end_matches("/oauth2callback");
     assert!(browser_get(&format!("{host}/favicon.ico")).starts_with("HTTP/1.1 404"));
     let page = browser_get(&format!("{redirect_uri}?state={state}&code=4%2F0Ab&scope=x"));
-    assert!(page.contains("Pulse est connecté"));
+    // Sans Accept-Language, la page est en anglais (voir prefers_french).
+    assert!(page.contains("Pulse is connected"));
 
     assert_eq!(waiter.join().unwrap(), GeminiLoginResult::Success { refresh_token: "1//refresh".into() });
     let exchange = &handle.join().unwrap()[0];

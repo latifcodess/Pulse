@@ -17,13 +17,13 @@ struct UpdateWindow: View {
                 if let info = updater.foundUpdate {
                     content(for: info)
                 } else {
-                    Text("Pulse est à jour")
+                    Text("Pulse is up to date")
                         .font(.headline)
-                    Text("Vous avez la dernière version (\(updater.currentVersion)).")
+                    Text("You have the latest version (\(updater.currentVersion)).")
                         .foregroundStyle(.secondary)
                     HStack {
                         Spacer()
-                        Button("Fermer") { close() }
+                        Button("Close") { close() }
                             .keyboardShortcut(.defaultAction)
                     }
                 }
@@ -35,17 +35,17 @@ struct UpdateWindow: View {
 
     @ViewBuilder
     private func content(for info: UpdateInfo) -> some View {
-        Text("Une nouvelle version de Pulse est disponible")
+        Text("A new version of Pulse is available")
             .font(.headline)
-        Text("Pulse \(info.version) est disponible. Vous avez la version \(updater.currentVersion).")
+        Text("Pulse \(info.version) is available. You have version \(updater.currentVersion).")
             .foregroundStyle(.secondary)
 
         if !info.notes.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Nouveautés")
+                Text("What's New")
                     .font(.subheadline.weight(.semibold))
                 ScrollView {
-                    Text(info.notes.replacingOccurrences(of: "\r", with: ""))
+                    Text(ReleaseNotes.localized(info.notes))
                         .font(.callout)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .textSelection(.enabled)
@@ -60,15 +60,15 @@ struct UpdateWindow: View {
         status
 
         HStack {
-            Button("Ignorer cette version") {
+            Button("Skip This Version") {
                 updater.skip(info)
                 close()
             }
             .disabled(updater.isBusy)
             Spacer()
-            Button("Plus tard") { close() }
+            Button("Later") { close() }
                 .keyboardShortcut(.cancelAction)
-            Button("Installer et relancer") {
+            Button("Install and Relaunch") {
                 Task { await updater.install(info) }
             }
             .keyboardShortcut(.defaultAction)
@@ -81,9 +81,9 @@ struct UpdateWindow: View {
     private var status: some View {
         switch updater.phase {
         case .downloading:
-            progress("Téléchargement…")
+            progress(String(localized: "Downloading…"))
         case .installing:
-            progress("Installation… Pulse va redémarrer.")
+            progress(String(localized: "Installing… Pulse will restart."))
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle")
                 .foregroundStyle(.orange)

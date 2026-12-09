@@ -1,20 +1,20 @@
 #!/bin/zsh
-# Pulse pour SketchyBar : affiche le % de l'IA la plus proche de sa limite,
-# avec son logo. Lit ~/Library/Application Support/Pulse/usage.json, écrit
-# par Pulse (option « Intégration SketchyBar »), qui déclenche ensuite
-# l'événement pulse_update.
+# Pulse for SketchyBar: shows the % of the AI closest to its limit, with its
+# logo. Reads ~/Library/Application Support/Pulse/usage.json, written by
+# Pulse (option "SketchyBar integration"), which then triggers the
+# pulse_update event.
 #
-# Dépendance : jq.
+# Requires: jq.
 #
-# Surcharges possibles (variables d'environnement, voir sketchybarrc.example) :
-#   PULSE_COLOR_LOW   couleur sous 50 %          (défaut : vert)
-#   PULSE_COLOR_MID   couleur de 50 à 79 %       (défaut : jaune)
-#   PULSE_COLOR_HIGH  couleur à partir de 80 %   (défaut : rouge)
-#   PULSE_COLOR_EMPTY couleur sans données       (défaut : gris)
-#   PULSE_ICON_STYLE  color (logo dans sa couleur, défaut) ou white (logo blanc)
-#   PULSE_ICON_SCALE  taille du logo de 32 px    (défaut : 0.4, soit ~13 px)
+# Overrides (environment variables, see sketchybarrc.example):
+#   PULSE_COLOR_LOW   color below 50%           (default: green)
+#   PULSE_COLOR_MID   color from 50 to 79%      (default: yellow)
+#   PULSE_COLOR_HIGH  color from 80%            (default: red)
+#   PULSE_COLOR_EMPTY color without data        (default: gray)
+#   PULSE_ICON_STYLE  color (logo in its color, default) or white (white logo)
+#   PULSE_ICON_SCALE  size of the 32 px logo    (default: 0.4, about 13 px)
 
-ITEM="${NAME:-pulse}"   # SketchyBar fournit le nom de l'item dans $NAME
+ITEM="${NAME:-pulse}"   # SketchyBar passes the item name in $NAME
 SUPPORT="$HOME/Library/Application Support/Pulse"
 FILE="$SUPPORT/usage.json"
 ICONS="$SUPPORT/icons"
@@ -26,8 +26,8 @@ EMPTY="${PULSE_COLOR_EMPTY:-0xff7f849c}"
 STYLE="${PULSE_ICON_STYLE:-color}"
 SCALE="${PULSE_ICON_SCALE:-0.4}"
 
-# Le logo de l'IA <id> (variante blanche si demandée), sinon celui de Pulse,
-# sinon rien. Pulse écrit ces fichiers à son lancement.
+# The logo of AI <id> (white variant if requested), else Pulse's logo,
+# else nothing. Pulse writes these files when it launches.
 logo_for() {
   local CANDIDATES=("$ICONS/$1.png")
   [ "$STYLE" = "white" ] && CANDIDATES=("$ICONS/$1-white.png" "${CANDIDATES[@]}")
@@ -46,14 +46,14 @@ set_logo() {
   fi
 }
 
-# Pas de jq, pas de fichier, fichier illisible ou aucune IA : « — ».
+# No jq, no file, unreadable file or no AI: "—".
 if ! command -v jq >/dev/null || ! jq -e '.providers | length > 0' "$FILE" >/dev/null 2>&1; then
   set_logo pulse
   sketchybar --set "$ITEM" label="—" label.color="$EMPTY"
   exit 0
 fi
 
-# L'IA la plus proche de sa limite : son id et son % (entier).
+# The AI closest to its limit: its id and its % (integer).
 read -r ID PCT <<< "$(jq -r '.providers | max_by(.percent) | "\(.id) \(.percent | floor)"' "$FILE")"
 
 if   [ "$PCT" -ge 80 ]; then COLOR="$HIGH"

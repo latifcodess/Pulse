@@ -1,12 +1,12 @@
 #!/bin/zsh
-# Clic sur l'item Pulse : ouvre (ou ferme) le panneau de Pulse juste sous
-# l'item, via le lien pulse://show?x=<centre de l'item>&y=<bas de la barre>.
+# Click on the Pulse item: opens (or closes) the Pulse panel right under the
+# item, with the link pulse://show?x=<center of the item>&y=<bottom of the bar>.
 
-ITEM="${NAME:-pulse}"   # SketchyBar fournit le nom de l'item dans $NAME
+ITEM="${NAME:-pulse}"   # SketchyBar passes the item name in $NAME
 RECT=$(sketchybar --query "$ITEM" | jq '.bounding_rects | to_entries[0].value')
 
 if [ -z "$RECT" ] || [ "$RECT" = "null" ]; then
-  open "pulse://show"   # position inconnue : sous l'icône de la barre des menus
+  open "pulse://show"   # unknown position: under the menu bar icon
   exit 0
 fi
 

@@ -69,14 +69,14 @@ private struct SettingsSidebar: View {
             // La place des boutons de la fenêtre (fermer, réduire).
             Color.clear.frame(height: 32)
 
-            row(SettingsTab.general, title: "Général") {
+            row(SettingsTab.general, title: String(localized: "General")) {
                 SymbolBadge(systemImage: "gearshape.fill", color: Color(hex: 0x636366))
             }
-            row(SettingsTab.alerts, title: "Alertes") {
+            row(SettingsTab.alerts, title: String(localized: "Alerts")) {
                 SymbolBadge(systemImage: "bell.fill", color: PulseTheme.warning)
             }
 
-            Text("IA suivies".uppercased())
+            Text(String(localized: "Tracked AIs").uppercased(with: AppLocale.current))
                 .font(.system(size: 11, weight: .semibold))
                 .kerning(0.44)
                 .foregroundStyle(PulseTheme.tertiary)
@@ -87,7 +87,7 @@ private struct SettingsSidebar: View {
                 let isConnected = model.isEnabled && model.isSignedIn
                 row(model.service.storageKey, title: model.service.title, trailing: {
                     StatusDot(color: isConnected ? PulseTheme.connected : PulseTheme.disconnected, size: 7)
-                        .accessibilityLabel(isConnected ? "connecté" : (model.isEnabled ? "non connecté" : "non suivi"))
+                        .accessibilityLabel(isConnected ? String(localized: "connected") : (model.isEnabled ? String(localized: "not connected") : String(localized: "not tracked")))
                 }) {
                     LogoBadge(kind: model.service.logoKind, size: 16)
                 }
@@ -153,9 +153,9 @@ private struct GeneralSettingsPage: View {
         @Bindable var menuBar = app.menuBar
         @Bindable var launchAtLogin = app.launchAtLogin
         VStack(alignment: .leading, spacing: 16) {
-            PageTitle("Général")
+            PageTitle(String(localized: "General"))
 
-            SettingsSection(title: "Style dans la barre des menus") {
+            SettingsSection(title: String(localized: "Menu bar style")) {
                 HStack(alignment: .top, spacing: 10) {
                     ForEach(MenuBarStyle.allCases) { style in
                         StyleCard(style: style, isSelected: menuBar.style == style) {
@@ -170,36 +170,36 @@ private struct GeneralSettingsPage: View {
 
             SettingsSection(padding: EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16), spacing: 0) {
                 SettingsRow(
-                    title: "Regrouper les IA dans un seul élément",
+                    title: String(localized: "Group the AIs into a single item"),
                     subtitle: menuBar.style == .compact
-                        ? "Le style Compact affiche toujours un seul élément"
-                        : "Désactivé : chaque IA a sa propre icône, déplaçable avec ⌘"
+                        ? String(localized: "The Compact style always shows a single item")
+                        : String(localized: "Off: each AI has its own icon, movable with ⌘")
                 ) {
-                    PulseSwitch(isOn: $menuBar.groupsServices, label: "Regrouper les IA")
+                    PulseSwitch(isOn: $menuBar.groupsServices, label: String(localized: "Group the AIs"))
                         .disabled(menuBar.style == .compact)
                 }
                 SettingsRow(
-                    title: "Masquer une IA tant qu'elle est sous",
-                    subtitle: "La barre reste discrète jusqu'à ce que ça compte"
+                    title: String(localized: "Hide an AI while it's below"),
+                    subtitle: String(localized: "The bar stays quiet until it matters")
                 ) {
                     PopupMenu(
-                        options: MenuBarPreferences.hideOptions.map { ($0, $0 == 0 ? "Jamais" : "\($0) %") },
+                        options: MenuBarPreferences.hideOptions.map { ($0, $0 == 0 ? String(localized: "Never") : String(localized: "\($0)%")) },
                         selection: $menuBar.hideBelow,
-                        label: "Seuil de masquage")
+                        label: String(localized: "Hiding threshold"))
                 }
                 SettingsRow(
-                    title: "Ouvrir Pulse au démarrage",
+                    title: String(localized: "Open Pulse at login"),
                     subtitle: launchAtLogin.needsApproval
-                        ? "macOS attend votre accord dans Réglages Système › Général › Ouverture."
+                        ? String(localized: "macOS is waiting for your approval in System Settings › General › Login Items.")
                         : nil,
                     showsDivider: launchAtLogin.errorMessage == nil
                 ) {
                     HStack(spacing: 10) {
                         if launchAtLogin.needsApproval {
-                            Button("Ouvrir les Réglages Système") { launchAtLogin.openSystemSettings() }
+                            Button("Open System Settings") { launchAtLogin.openSystemSettings() }
                                 .buttonStyle(.pulse)
                         }
-                        PulseSwitch(isOn: $launchAtLogin.isEnabled, label: "Ouvrir au démarrage")
+                        PulseSwitch(isOn: $launchAtLogin.isEnabled, label: String(localized: "Open at login"))
                     }
                 }
                 if let error = launchAtLogin.errorMessage {
@@ -209,25 +209,25 @@ private struct GeneralSettingsPage: View {
                         .overlay(alignment: .bottom) { Rectangle().fill(PulseTheme.cardBorder).frame(height: 1) }
                 }
                 SettingsRow(
-                    title: "Afficher sur l'écran verrouillé",
+                    title: String(localized: "Show on the lock screen"),
                     subtitle: LockScreenWindow.isAvailable
-                        ? "Expérimental : le logo, le % et la projection de chaque IA, sous l'horloge. Visible par toute personne devant le Mac."
-                        : "Non disponible sur cette version de macOS",
+                        ? String(localized: "Experimental: each AI's logo, % and projection, under the clock. Visible to anyone in front of the Mac.")
+                        : String(localized: "Not available on this version of macOS"),
                     showsDivider: false
                 ) {
-                    PulseSwitch(isOn: $menuBar.showsOnLockScreen, label: "Afficher sur l'écran verrouillé")
+                    PulseSwitch(isOn: $menuBar.showsOnLockScreen, label: String(localized: "Show on the lock screen"))
                         .disabled(!LockScreenWindow.isAvailable)
                 }
                 .opacity(LockScreenWindow.isAvailable ? 1 : 0.6)
                 .overlay(alignment: .bottom) { Rectangle().fill(PulseTheme.cardBorder).frame(height: 1) }
                 SettingsRow(
-                    title: "Intégration SketchyBar",
+                    title: String(localized: "SketchyBar integration"),
                     subtitle: SketchyBarExporter.isInstalled
-                        ? "Écrit ~/Library/Application Support/Pulse/usage.json et prévient SketchyBar à chaque actualisation."
-                        : "SketchyBar n'est pas installé : Pulse écrira seulement ~/Library/Application Support/Pulse/usage.json.",
+                        ? String(localized: "Writes ~/Library/Application Support/Pulse/usage.json and notifies SketchyBar on every refresh.")
+                        : String(localized: "SketchyBar isn't installed: Pulse will only write ~/Library/Application Support/Pulse/usage.json."),
                     showsDivider: false
                 ) {
-                    PulseSwitch(isOn: $menuBar.sketchyBarEnabled, label: "Intégration SketchyBar")
+                    PulseSwitch(isOn: $menuBar.sketchyBarEnabled, label: String(localized: "SketchyBar integration"))
                 }
             }
 
@@ -244,7 +244,7 @@ private struct ColorSection: View {
 
     var body: some View {
         let isPreset = NormalColor.presets.contains { $0.hex == menuBar.normalColorHex }
-        SettingsSection(title: "Couleur") {
+        SettingsSection(title: String(localized: "Color")) {
             HStack(spacing: 8) {
                 ForEach(NormalColor.presets, id: \.hex) { preset in
                     swatch(preset.hex, name: preset.name)
@@ -252,7 +252,7 @@ private struct ColorSection: View {
             }
             HStack(spacing: 10) {
                 ColorPicker(selection: customColor, supportsOpacity: false) {
-                    Text("Personnalisée").font(.system(size: 13))
+                    Text("Custom").font(.system(size: 13))
                 }
                 .fixedSize()
                 if !isPreset {
@@ -262,11 +262,11 @@ private struct ColorSection: View {
                 }
                 Spacer()
                 if menuBar.normalColorHex != NormalColor.defaultHex {
-                    Button("Couleur par défaut") { menuBar.normalColorHex = NormalColor.defaultHex }
+                    Button("Default Color") { menuBar.normalColorHex = NormalColor.defaultHex }
                         .buttonStyle(.pulse)
                 }
             }
-            SettingsNote("Pour les pourcentages, les barres et les anneaux sous le seuil orange, dans la barre des menus, les fenêtres et les widgets. L'orange et le rouge restent ceux des seuils.")
+            SettingsNote(String(localized: "For percentages, bars and rings below the orange threshold, in the menu bar, windows and widgets. Orange and red stay the threshold colors."))
         }
     }
 
@@ -352,13 +352,13 @@ private struct StylePreview: View {
             case .logoPercent:
                 HStack(spacing: 2) {
                     LogoBadge(kind: .claude, size: 9)
-                    Text("78%").foregroundStyle(PulseTheme.warning)
+                    Text(verbatim: "78%").foregroundStyle(PulseTheme.warning)
                 }
                 HStack(spacing: 2) {
                     LogoBadge(kind: .chatGpt, size: 9)
-                    Text("42%")
+                    Text(verbatim: "42%")
                 }
-                Text("+2")
+                Text(verbatim: "+2")
                     .fontWeight(.medium)
                     .foregroundStyle(PulseTheme.secondary)
             case .rings:
@@ -369,8 +369,8 @@ private struct StylePreview: View {
                 PulseGlyph()
                     .stroke(PulseTheme.warning, style: StrokeStyle(lineWidth: 2.6 * 13 / 24, lineCap: .round, lineJoin: .round))
                     .frame(width: 13, height: 13)
-                Text("78%").foregroundStyle(PulseTheme.warning)
-                Text("· 15:32")
+                Text(verbatim: "78%").foregroundStyle(PulseTheme.warning)
+                Text(verbatim: "· 15:32")
                     .fontWeight(.medium)
                     .foregroundStyle(PulseTheme.secondary)
             }
@@ -389,19 +389,19 @@ private struct UpdatesSection: View {
     @Bindable var updater: Updater
 
     var body: some View {
-        SettingsSection(title: "Mises à jour", padding: EdgeInsets(top: 14, leading: 16, bottom: 12, trailing: 16), spacing: 0) {
-            SettingsRow(title: "Version installée") {
+        SettingsSection(title: String(localized: "Updates"), padding: EdgeInsets(top: 14, leading: 16, bottom: 12, trailing: 16), spacing: 0) {
+            SettingsRow(title: String(localized: "Installed version")) {
                 Text(updater.currentVersion)
                     .font(.system(size: 13))
                     .monospacedDigit()
                     .foregroundStyle(PulseTheme.secondary)
             }
             .padding(.top, 4)
-            SettingsRow(title: "Rechercher automatiquement", subtitle: "Au lancement, puis chaque jour") {
-                PulseSwitch(isOn: $updater.automaticChecks, label: "Rechercher automatiquement")
+            SettingsRow(title: String(localized: "Check automatically"), subtitle: String(localized: "At launch, then every day")) {
+                PulseSwitch(isOn: $updater.automaticChecks, label: String(localized: "Check automatically"))
             }
             status
-            SettingsNote("Les mises à jour viennent des releases GitHub de Pulse. Chaque téléchargement est vérifié (empreinte SHA-256) avant l'installation.")
+            SettingsNote(String(localized: "Updates come from Pulse's GitHub releases. Every download is verified (SHA-256 checksum) before installing."))
                 .padding(.top, 10)
         }
     }
@@ -411,23 +411,23 @@ private struct UpdatesSection: View {
         switch updater.phase {
         case .available(let info):
             VStack(alignment: .leading, spacing: 8) {
-                Label("Pulse \(info.version) est disponible", systemImage: "arrow.down.circle.fill")
+                Label("Pulse \(info.version) is available", systemImage: "arrow.down.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(PulseTheme.accent)
                 if !info.notes.isEmpty {
-                    Text(info.notes.replacingOccurrences(of: "\r", with: ""))
+                    Text(ReleaseNotes.localized(info.notes))
                         .font(.system(size: 12))
                         .foregroundStyle(PulseTheme.secondary)
                         .lineLimit(8)
                         .textSelection(.enabled)
                 }
                 HStack(spacing: 10) {
-                    Button("Installer et relancer") {
+                    Button("Install and Relaunch") {
                         Task { await updater.install(info) }
                     }
                     .buttonStyle(.pulsePrimary)
                     if let page = URL(string: info.pageUrl), !info.pageUrl.isEmpty {
-                        Link("Voir sur GitHub", destination: page)
+                        Link("View on GitHub", destination: page)
                             .font(.system(size: 12))
                     }
                 }
@@ -436,16 +436,16 @@ private struct UpdatesSection: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .overlay(alignment: .bottom) { Rectangle().fill(PulseTheme.cardBorder).frame(height: 1) }
         case .downloading(let info):
-            progressRow("Téléchargement de Pulse \(info.version)…")
+            progressRow(String(localized: "Downloading Pulse \(info.version)…"))
         case .installing:
-            progressRow("Installation… Pulse va redémarrer.")
+            progressRow(String(localized: "Installing… Pulse will restart."))
         default:
             let text = statusText
             SettingsRow(title: text.title, subtitle: text.subtitle) {
                 if case .checking = updater.phase {
                     ProgressView().controlSize(.small)
                 } else {
-                    Button("Rechercher maintenant") {
+                    Button("Check for Updates") {
                         Task { await updater.check(.user) }
                     }
                     .buttonStyle(.pulse)
@@ -463,14 +463,14 @@ private struct UpdatesSection: View {
     private var statusText: (title: String, subtitle: String?) {
         switch updater.phase {
         case .checking:
-            return ("Recherche en cours…", nil)
+            return (String(localized: "Checking for updates…"), nil)
         case .upToDate:
-            guard let lastCheck = updater.lastCheck else { return ("Pulse est à jour", nil) }
-            return ("Pulse est à jour", "Vérifié à \(UsageFormat.hourMinute(lastCheck))")
+            guard let lastCheck = updater.lastCheck else { return (String(localized: "Pulse is up to date"), nil) }
+            return (String(localized: "Pulse is up to date"), String(localized: "Checked at \(UsageFormat.hourMinute(lastCheck))"))
         case .failed(let message):
-            return ("La recherche a échoué", message)
+            return (String(localized: "The check failed"), message)
         default:
-            return ("Pas encore recherché", nil)
+            return (String(localized: "Not checked yet"), nil)
         }
     }
 }

@@ -12,9 +12,9 @@ enum BarDisplay: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .first: "1re limite"
-        case .second: "2e limite"
-        case .both: "Les deux"
+        case .first: String(localized: "1st limit")
+        case .second: String(localized: "2nd limit")
+        case .both: String(localized: "Both")
         }
     }
 
@@ -37,8 +37,8 @@ enum ValueMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .used: "Utilisé"
-        case .remaining: "Restant"
+        case .used: String(localized: "Used")
+        case .remaining: String(localized: "Remaining")
         }
     }
 

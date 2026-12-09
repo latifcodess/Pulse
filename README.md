@@ -1,66 +1,68 @@
 <div align="center">
 
-<img src="docs/icon.png" width="128" height="128" alt="Icône de Pulse">
+**🇬🇧 English** · [🇫🇷 Français](README.fr.md)
+
+<img src="docs/icon.png" width="128" height="128" alt="Pulse icon">
 
 # Pulse
 
-**Tes limites Claude, ChatGPT, Gemini et Copilot, d'un coup d'œil dans la barre des menus.**
+**Your Claude, ChatGPT, Gemini and Copilot limits, at a glance in the menu bar.**
 
-[![Dernière version](https://img.shields.io/github/v/release/latifcodess/Pulse?label=version&color=2480E8)](https://github.com/latifcodess/Pulse/releases/latest)
+[![Latest version](https://img.shields.io/github/v/release/latifcodess/Pulse?label=version&color=2480E8)](https://github.com/latifcodess/Pulse/releases/latest)
 ![macOS 15+](https://img.shields.io/badge/macOS-15%2B-1E1E24?logo=apple&logoColor=white)
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-cœur-000000?logo=rust&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-core-000000?logo=rust&logoColor=white)
 
-[**⬇︎ Télécharger**](https://github.com/latifcodess/Pulse/releases/latest) · [Installation](#-installation) · [Fonctionnalités](#-fonctionnalités) · [Réglages](#%EF%B8%8F-réglages) · [Compiler soi-même](#%EF%B8%8F-compiler-depuis-les-sources)
+[**⬇︎ Download**](https://github.com/latifcodess/Pulse/releases/latest) · [Installation](#-installation) · [Features](#-features) · [Settings](#%EF%B8%8F-settings) · [Build it yourself](#%EF%B8%8F-building-from-source)
 
 </div>
 
 ---
 
-## ✨ Fonctionnalités
+## ✨ Features
 
-- **Tes IA dans la barre des menus**, en trois styles au choix : *Logo + %*, *Anneaux* (le plus compact, idéal avec une encoche) ou *Compact* (seulement l'IA la plus proche de sa limite et l'heure prévue). Regroupées dans un seul élément ou séparées, et masquables tant qu'elles sont sous un seuil. Bleu, puis orange et rouge à l'approche de la limite.
-- **Une fenêtre détaillée au clic** : le % de la limite la plus proche, un graphique de la fenêtre en cours avec la projection en pointillés jusqu'à 100 %, une alerte *« Au rythme actuel, tu seras bloqué de 15:32 à 17:00 »*, puis chaque limite avec sa barre, son reset (*« Reset à 17:00 · dans 2 h 05 »*) et sa projection (*« Limite vers 15:32 »* ou *« Tiendra jusqu'au reset »*).
-- **Projection** : Pulse mesure ta vitesse de consommation sur les 30 dernières minutes et te dit si la limite sera atteinte avant le reset.
-- **Ta couleur** : 12 couleurs au choix (ou n'importe laquelle) pour les pourcentages et les barres sous le seuil orange.
-- **Sur l'écran verrouillé** *(expérimental)* : le logo, le % et l'heure prévue de chaque IA, sous l'horloge.
-- **Notifications** : limite au-dessus d'un seuil, bientôt atteinte, de nouveau disponible, session expirée. Chaque alerte ne se déclenche qu'une fois.
-- **Widgets** pour le bureau et le centre de notifications : petit (une IA, avec son anneau), moyen (les 4 IA) et grand (une IA avec son graphique). Un clic ouvre la fenêtre de l'IA.
-- **Deux façons de se connecter** à chaque IA : son outil en ligne de commande déjà installé, ou ton compte directement dans Pulse.
-- **Hors ligne**, les dernières valeurs connues restent affichées.
-- **Mises à jour automatiques** : Pulse te prévient quand une nouvelle version sort et s'installe en un clic.
-- **Discret** : pas d'icône dans le Dock, interface en français.
+- **Your AIs in the menu bar**, in three styles: *Logo + %*, *Rings* (the most compact, ideal with a notch) or *Compact* (only the AI closest to its limit, and when it will hit it). Grouped into a single item or separate, and hidden while they're below a threshold. Blue, then orange and red as the limit gets close.
+- **A detailed window on click**: the % of the closest limit, a chart of the current window with a dotted projection up to 100%, a warning such as *"At the current pace, you'll be blocked from 15:32 to 17:00."*, then each limit with its bar, its reset (*"Resets at 17:00 · in 2h 05"*) and its projection (*"Limit around 15:32"* or *"Will last until the reset"*).
+- **Projection**: Pulse measures how fast you've been using each limit over the last 30 minutes and tells you whether you'll hit it before the reset.
+- **Your color**: 12 colors to choose from (or any color) for percentages and bars below the orange threshold.
+- **On the lock screen** *(experimental)*: each AI's logo, % and projected time, under the clock.
+- **Notifications**: limit above a threshold, almost reached, available again, session expired. Each alert fires only once.
+- **Widgets** for the desktop and Notification Center: small (one AI, with its ring), medium (all 4 AIs) and large (one AI with its chart). A click opens that AI's window.
+- **Two ways to connect** each AI: its command-line tool, if it's already installed, or your account, directly in Pulse.
+- **Offline**, the last known values stay on screen.
+- **Automatic updates**: Pulse tells you when a new version is out and installs it in one click.
+- **Unobtrusive**: no Dock icon. English or French interface, following the language of macOS.
 
 ---
 
 ## 📦 Installation
 
-### 1. Télécharger
+### 1. Download
 
-Télécharge le fichier `Pulse-x.y.z.dmg` depuis la [**dernière release**](https://github.com/latifcodess/Pulse/releases/latest), ouvre-le, puis glisse **Pulse** sur le raccourci **Applications**.
+Download `Pulse-x.y.z.dmg` from the [**latest release**](https://github.com/latifcodess/Pulse/releases/latest), open it, then drag **Pulse** onto the **Applications** shortcut.
 
-### 2. Autoriser l'app au premier lancement
+### 2. Allow the app on first launch
 
-L'app est signée avec un certificat de développeur, mais **elle n'est pas notarisée par Apple** (ce qui demande un compte développeur payant). Au premier lancement, macOS va donc la bloquer avec un message du type :
+The app is signed with a developer certificate, but **it isn't notarized by Apple** (that requires a paid developer account). On first launch, macOS will block it with a message like:
 
-> **« Pulse » n'a pas été ouvert**
-> Apple n'a pas pu confirmer que « Pulse » ne contient pas de logiciel malveillant…
+> **"Pulse" Not Opened**
+> Apple could not verify "Pulse" is free of malware that may harm your Mac or compromise your privacy.
 
-C'est normal, et ça ne se fait qu'une seule fois. Pour l'autoriser :
+That's expected, and it only happens once. To allow it:
 
-1. Clique sur **OK** (ou **Terminé**) pour fermer le message.
-2. Ouvre les **Réglages Système** ( › Réglages Système…).
-3. Va dans **Confidentialité et sécurité**.
-4. **Descends tout en bas** de la page, jusqu'à la section **Sécurité**. Tu y verras la ligne *« Pulse » a été bloqué afin de protéger votre Mac*.
-5. Clique sur **Ouvrir quand même**.
-6. Confirme avec ton mot de passe ou Touch ID, puis clique encore sur **Ouvrir quand même** dans la fenêtre qui s'affiche.
+1. Click **Done** (or **OK**) to close the message.
+2. Open **System Settings** ( › System Settings…).
+3. Go to **Privacy & Security**.
+4. **Scroll all the way down** to the **Security** section. You'll see *"Pulse" was blocked to protect your Mac.*
+5. Click **Open Anyway**.
+6. Confirm with your password or Touch ID, then click **Open Anyway** again in the window that appears.
 
-L'app s'ouvre, et macOS ne posera plus la question.
+The app opens, and macOS won't ask again.
 
 <details>
-<summary>Alternative pour les habitués du Terminal</summary>
+<summary>Alternative for Terminal users</summary>
 
-Cette commande retire le marqueur « téléchargé depuis Internet » de l'app, ce qui évite le blocage :
+This command removes the "downloaded from the Internet" flag from the app, which avoids the block:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Pulse.app
@@ -68,112 +70,112 @@ xattr -dr com.apple.quarantine /Applications/Pulse.app
 
 </details>
 
-### 3. Connecter tes IA
+### 3. Connect your AIs
 
-Tes IA apparaissent dans la barre des menus. Pour chaque IA qui affiche **non connecté**, clique dessus › ⚙️ pour ouvrir ses réglages, puis choisis une **méthode** (voir le tableau ci-dessous).
+Your AIs show up in the menu bar. For each AI that says **not connected**, click it › ⚙️ to open its settings, then choose a **method** (see the table below).
 
-Accepte aussi les **notifications** quand macOS les propose, si tu veux les alertes.
+Also accept **notifications** when macOS offers them, if you want alerts.
 
-C'est prêt 🎉
+You're all set 🎉
 
 ---
 
-## 🤖 IA prises en charge
+## 🤖 Supported AIs
 
-Pour chaque IA, deux méthodes au choix :
+For each AI, two methods:
 
-- **l'outil officiel en ligne de commande**, s'il est déjà connecté sur ton Mac : Pulse lit ses identifiants, **sans jamais les copier ni les modifier** ;
-- **ton compte, connecté directement dans Pulse**, si tu n'as pas l'outil.
+- **the official command-line tool**, if it's already signed in on your Mac: Pulse reads its credentials, **never copying or changing them**;
+- **your account, connected directly in Pulse**, if you don't have the tool.
 
-| IA | Avec l'outil en ligne de commande | Avec ton compte dans Pulse |
+| AI | With the command-line tool | With your account in Pulse |
 |---|---|---|
-| **Claude** | Claude Code : `claude`, puis `/login` | Compte claude.ai, dans une fenêtre de Pulse |
-| **ChatGPT** | Codex CLI : `codex login` | Compte ChatGPT, dans une fenêtre de Pulse (avec ton e-mail) |
-| **Gemini** | Gemini CLI : `gemini`, puis « Login with Google » | Compte Google, dans ton navigateur |
-| **Copilot** | GitHub CLI : `gh auth login` | Compte GitHub, avec un code à saisir sur github.com |
+| **Claude** | Claude Code: `claude`, then `/login` | claude.ai account, in a Pulse window |
+| **ChatGPT** | Codex CLI: `codex login` | ChatGPT account, in a Pulse window (with your email) |
+| **Gemini** | Gemini CLI: `gemini`, then "Login with Google" | Google account, in your browser |
+| **Copilot** | GitHub CLI: `gh auth login` | GitHub account, with a code to enter on github.com |
 
-> 🔒 Les secrets que Pulse enregistre lui-même (cookies de session, tokens des comptes connectés dans Pulse) sont rangés dans le **Trousseau** de macOS, jamais dans un fichier.
-
----
-
-## 🖱️ Utilisation
-
-| Où tu cliques | Ce qui s'affiche |
-|---|---|
-| **Une IA** dans la barre des menus | Sa fenêtre : le graphique, ses limites, les heures de reset et la projection |
-| **L'élément regroupé** (ou le style Compact) | La fenêtre de l'IA la plus proche de sa limite, avec en haut les logos des autres IA pour passer de l'une à l'autre |
-| **N'importe où ailleurs** | Ferme la fenêtre |
-| **⟳** dans la fenêtre | Actualise tout de suite |
-| **⚙️** dans la fenêtre | Les réglages de cette IA |
-| **⏻** dans la fenêtre | Quitte Pulse |
-| **Pulse x.y** en bas de la fenêtre | La mise à jour disponible |
-| **Un widget** | La fenêtre de son IA |
-
-> 💡 **Ajouter un widget** : clic droit sur le bureau › **Modifier les widgets…**, cherche **Pulse**, puis choisis *« Pulse — une IA »* (petit ou grand) ou *« Pulse — toutes les IA »* (moyen). Pour changer l'IA : clic droit sur le widget › **Modifier**. Les données de plus de 15 min s'y affichent en gris, avec *« Il y a 32 min »*.
-
-> 💡 Sans regroupement, chaque IA a sa propre icône : maintiens **⌘** pour la déplacer dans la barre des menus.
+> 🔒 The secrets Pulse stores itself (session cookies, tokens of accounts connected in Pulse) are kept in the macOS **Keychain**, never in a file.
 
 ---
 
-## ⚙️ Réglages
+## 🖱️ Usage
 
-Ouvre les réglages avec le bouton ⚙️ de la fenêtre d'une IA. Les changements s'appliquent immédiatement. La barre latérale donne accès à **Général**, **Alertes** et à chaque IA (un point vert indique qu'elle est connectée).
-
-**Général**
-
-| Réglage | Effet |
+| Where you click | What you get |
 |---|---|
-| **Style dans la barre des menus** | *Logo + %*, *Anneaux* ou *Compact*. |
-| **Couleur** | La couleur des pourcentages, barres et anneaux sous le seuil orange : 12 couleurs proposées, ou une couleur personnalisée. |
-| **Regrouper les IA dans un seul élément** | Toutes les IA dans un seul élément, ou une icône par IA. |
-| **Masquer une IA tant qu'elle est sous** | Jamais, 25 %, 50 % ou 75 % : la barre reste discrète jusqu'à ce que ça compte. |
-| **Ouvrir Pulse au démarrage** | Lance Pulse à l'ouverture de la session. |
-| **Afficher sur l'écran verrouillé** *(expérimental)* | Le logo, le % et l'heure prévue de chaque IA, sous l'horloge de l'écran verrouillé. Désactivé par défaut ; visible par toute personne devant le Mac. |
-| **Intégration SketchyBar** | Écrit `~/Library/Application Support/Pulse/usage.json` après chaque actualisation, puis lance `sketchybar --trigger pulse_update` ; écrit aussi les logos des IA dans `icons/`. Activée par défaut si SketchyBar est installé. Voir [SketchyBar](#-sketchybar). |
-| **Mises à jour** | Version installée, recherche automatique, *Rechercher maintenant*. |
+| **An AI** in the menu bar | Its window: the chart, its limits, reset times and projection |
+| **The grouped item** (or the Compact style) | The window of the AI closest to its limit, with the other AIs' logos at the top to switch between them |
+| **Anywhere else** | Closes the window |
+| **⟳** in the window | Refreshes right away |
+| **⚙️** in the window | That AI's settings |
+| **⏻** in the window | Quits Pulse |
+| **Pulse x.y** at the bottom of the window | The available update |
+| **A widget** | Its AI's window |
 
-**Page de chaque IA**
+> 💡 **Add a widget**: right-click the desktop › **Edit Widgets…**, search for **Pulse**, then pick *"Pulse — one AI"* (small or large) or *"Pulse — all AIs"* (medium). To change the AI: right-click the widget › **Edit**. Data older than 15 min is shown in gray, with *"32 min ago"*.
 
-| Réglage | Effet |
+> 💡 Without grouping, each AI has its own icon: hold **⌘** to move it in the menu bar.
+
+---
+
+## ⚙️ Settings
+
+Open the settings with the ⚙️ button in an AI's window. Changes apply immediately. The sidebar gives access to **General**, **Alerts** and each AI (a green dot means it's connected).
+
+**General**
+
+| Setting | Effect |
 |---|---|
-| **Suivre** | Affiche ou retire l'IA. Sans suivi, Pulse ne fait plus aucune requête pour elle. |
-| **Connexion** | L'outil en ligne de commande, ou ton compte connecté dans Pulse. Avec l'outil, Pulse indique la commande à lancer pour se connecter ou se déconnecter. |
-| **Valeur dans la barre** | La 1re limite (ex. *Session*), la 2e (ex. *Semaine*) ou les deux. |
-| **Format** | Le pourcentage utilisé ou restant. |
-| **Seuil orange / rouge** | Les seuils de couleur de la barre des menus, de la fenêtre et du widget. |
-| **Actualiser toutes les** | De 30 s à 10 min. |
+| **Menu bar style** | *Logo + %*, *Rings* or *Compact*. |
+| **Color** | The color of percentages, bars and rings below the orange threshold: 12 suggested colors, or a custom one. |
+| **Group the AIs into a single item** | All AIs in a single item, or one icon per AI. |
+| **Hide an AI while it's below** | Never, 25%, 50% or 75%: the bar stays quiet until it matters. |
+| **Open Pulse at login** | Starts Pulse when you log in. |
+| **Show on the lock screen** *(experimental)* | Each AI's logo, % and projected time, under the lock screen clock. Off by default; visible to anyone in front of the Mac. |
+| **SketchyBar integration** | Writes `~/Library/Application Support/Pulse/usage.json` after every refresh, then runs `sketchybar --trigger pulse_update`; also writes the AI logos to `icons/`. On by default if SketchyBar is installed. See [SketchyBar](#-sketchybar). |
+| **Updates** | Installed version, automatic checks, *Check for Updates*. |
 
-**Alertes** : active, modifie ou ajoute des alertes.
+**Each AI's page**
 
-| Alerte | Quand |
+| Setting | Effect |
 |---|---|
-| **Limite au-dessus d'un seuil** | La limite choisie dépasse le seuil (80 % et 90 % par défaut). |
-| **Limite bientôt atteinte** | Au rythme actuel, la limite sera atteinte dans moins de 30 min. |
-| **De nouveau disponible** | Une nouvelle fenêtre commence après une limite presque atteinte. |
-| **Session expirée** | La connexion à une IA a expiré. Un clic ouvre ses réglages. |
+| **Track** | Shows or removes the AI. When it's not tracked, Pulse stops making any request for it. |
+| **Connection** | The command-line tool, or your account connected in Pulse. With the tool, Pulse shows the command to run to sign in or out. |
+| **Value in the bar** | The 1st limit (e.g. *Session*), the 2nd (e.g. *Week*) or both. |
+| **Format** | The percentage used or remaining. |
+| **Orange / red threshold** | The color thresholds of the menu bar, the window and the widget. |
+| **Refresh every** | From 30 s to 10 min. |
+
+**Alerts**: turn on, edit or add alerts.
+
+| Alert | When |
+|---|---|
+| **Limit above a threshold** | The chosen limit goes over the threshold (80% and 90% by default). |
+| **Limit almost reached** | At the current pace, the limit will be reached in less than 30 min. |
+| **Available again** | A new window starts after a limit was almost reached. |
+| **Session expired** | The connection to an AI expired. A click opens its settings. |
 
 ---
 
 ## 🧱 SketchyBar
 
-Le module prêt à l'emploi est dans [`integrations/sketchybar/`](integrations/sketchybar/) : `pulse.sh` (affichage), `pulse_click.sh` (clic) et `sketchybarrc.example`, un extrait commenté à coller dans votre `sketchybarrc`. Il demande [`jq`](https://jqlang.org) (`brew install jq`) et l'option **Intégration SketchyBar** activée dans Pulse. Il affiche le logo et le % de l'IA la plus proche de sa limite ; un clic ouvre la fenêtre de Pulse sous l'icône.
+The ready-to-use module is in [`integrations/sketchybar/`](integrations/sketchybar/) (how to use it: [`README.md`](integrations/sketchybar/README.md)): `pulse.sh` (display), `pulse_click.sh` (click) and `sketchybarrc.example`, a commented snippet to paste into your `sketchybarrc`. It needs [`jq`](https://jqlang.org) (`brew install jq`) and the **SketchyBar integration** option turned on in Pulse. It shows the logo and % of the AI closest to its limit; a click opens the Pulse window under the icon.
 
-Réglages du module, à écrire devant `pulse.sh` dans `script=` (par exemple `script="PULSE_ICON_STYLE=white $PULSE_DIR/pulse.sh"`) :
+Module settings, written before `pulse.sh` in `script=` (for example `script="PULSE_ICON_STYLE=white $PULSE_DIR/pulse.sh"`):
 
-| Variable | Défaut | Rôle |
+| Variable | Default | Role |
 |---|---|---|
-| `PULSE_COLOR_LOW` / `PULSE_COLOR_MID` / `PULSE_COLOR_HIGH` | vert / jaune / rouge | Couleur du % sous 50 %, de 50 à 79 %, à partir de 80 % (`0xAARRGGBB`). |
-| `PULSE_COLOR_EMPTY` | gris | Couleur de « — », sans données. |
-| `PULSE_ICON_STYLE` | `color` | `color` : logo dans sa couleur ; `white` : logo blanc. |
-| `PULSE_ICON_SCALE` | `0.4` | Taille du logo de 32 px (0.4 ≈ 13 px). |
+| `PULSE_COLOR_LOW` / `PULSE_COLOR_MID` / `PULSE_COLOR_HIGH` | green / yellow / red | Color of the % below 50%, from 50 to 79%, from 80% (`0xAARRGGBB`). |
+| `PULSE_COLOR_EMPTY` | gray | Color of "—", when there's no data. |
+| `PULSE_ICON_STYLE` | `color` | `color`: logo in its color; `white`: white logo. |
+| `PULSE_ICON_SCALE` | `0.4` | Size of the 32 px logo (0.4 ≈ 13 px). |
 
-Le nom de l'item se change en une seule ligne (`PULSE_ITEM=pulse`) : les scripts le reçoivent de SketchyBar.
+The item name is changed on a single line (`PULSE_ITEM=pulse`): the scripts get it from SketchyBar.
 
-### Le contrat entre Pulse et SketchyBar
+### The contract between Pulse and SketchyBar
 
-Pour écrire votre propre module, voici tout ce que Pulse fournit. Rien de tout cela n'est écrit si l'option **Intégration SketchyBar** est désactivée.
+To write your own module, here's everything Pulse provides. None of it is written when the **SketchyBar integration** option is off.
 
-**`~/Library/Application Support/Pulse/usage.json`**, réécrit après chaque actualisation, de façon atomique (SketchyBar ne lit jamais un fichier à moitié écrit). Seules les IA suivies dont le % est connu y figurent :
+**`~/Library/Application Support/Pulse/usage.json`**, rewritten after every refresh, atomically (SketchyBar never reads a half-written file). Only tracked AIs whose % is known are included:
 
 ```json
 {
@@ -186,60 +188,60 @@ Pour écrire votre propre module, voici tout ce que Pulse fournit. Rien de tout 
 }
 ```
 
-| Champ | Type | Sens |
+| Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | entier | Version du format, aujourd'hui `1`. Elle n'augmente que si un champ change de sens ou disparaît ; un champ ajouté ne la change pas. |
-| `updated` | date | Heure de l'écriture. |
-| `providers` | tableau | Les IA, éventuellement vide. |
-| `id` | texte | `claude`, `chatgpt`, `gemini` ou `copilot` ; c'est aussi le nom des logos. |
-| `name` | texte | Le nom affiché (« Claude », « ChatGPT »…). |
-| `percent` | entier | % utilisé de la limite la plus proche, de 0 à 100. |
-| `resets_at` | date ou `null` | Reset de cette limite. |
-| `projected_at` | date ou `null` | Heure à laquelle une limite sera atteinte au rythme actuel. |
+| `schema_version` | integer | Format version, currently `1`. It only goes up if a field changes meaning or disappears; adding a field doesn't change it. |
+| `updated` | date | When the file was written. |
+| `providers` | array | The AIs, possibly empty. |
+| `id` | string | `claude`, `chatgpt`, `gemini` or `copilot`; also the name of the logos. |
+| `name` | string | The display name ("Claude", "ChatGPT"…). |
+| `percent` | integer | % used of the closest limit, from 0 to 100. |
+| `resets_at` | date or `null` | When that limit resets. |
+| `projected_at` | date or `null` | When a limit will be reached at the current pace. |
 
-Les dates sont en ISO 8601, en UTC. Une valeur inconnue est écrite `null`, jamais omise.
+Dates are ISO 8601, in UTC. An unknown value is written as `null`, never omitted.
 
-**Événement `pulse_update`** : après chaque écriture, Pulse lance `sketchybar --trigger pulse_update`. Côté SketchyBar : `sketchybar --add event pulse_update`, puis `--subscribe <item> pulse_update`.
+**`pulse_update` event**: after each write, Pulse runs `sketchybar --trigger pulse_update`. On the SketchyBar side: `sketchybar --add event pulse_update`, then `--subscribe <item> pulse_update`.
 
-**Logos, dans `~/Library/Application Support/Pulse/icons/`** : écrits au lancement de Pulse (et à l'activation de l'option), seulement s'il en manque un ou si Pulse a changé de version. PNG de 32 × 32 px, fond transparent, 3 px de marge :
+**Logos, in `~/Library/Application Support/Pulse/icons/`**: written when Pulse launches (and when the option is turned on), only if one is missing or Pulse changed version. 32 × 32 px PNGs, transparent background, 3 px margin:
 
-| Fichier | Contenu |
+| File | Content |
 |---|---|
-| `<id>.png` | Le logo de l'IA dans la couleur que Pulse lui donne (`claude.png`, `chatgpt.png`, `gemini.png`, `copilot.png`). |
-| `<id>-white.png` | Le même logo en blanc. |
-| `pulse.png` | Le logo de Pulse. |
+| `<id>.png` | The AI's logo in the color Pulse gives it (`claude.png`, `chatgpt.png`, `gemini.png`, `copilot.png`). |
+| `<id>-white.png` | The same logo in white. |
+| `pulse.png` | The Pulse logo. |
 
-**Lien `pulse://show`** : `open "pulse://show?x=<X>&y=<Y>"` ouvre la fenêtre de Pulse centrée sous le point (X, Y), sans sortir de l'écran ; X est le centre horizontal de votre icône et Y le bas de la barre, en coordonnées écran, origine en haut à gauche. Un deuxième appel la ferme, comme un clic ailleurs ou Échap. Sans `x` et `y`, elle s'ouvre sous l'icône de la barre des menus.
-
----
-
-## 🔄 Mises à jour
-
-Pulse vérifie les [releases GitHub](https://github.com/latifcodess/Pulse/releases) :
-
-- **à chaque ouverture de l'app**, y compris au démarrage de la session ;
-- **une fois par jour** ensuite ;
-- **à la demande**, avec le bouton **Rechercher maintenant** (Réglages › Général).
-
-Quand une nouvelle version existe, une fenêtre affiche les nouveautés et propose trois choix :
-
-- **Installer et relancer** : Pulse télécharge la nouvelle version, vérifie son empreinte, sa signature et sa compatibilité avec ton Mac, se remplace et se rouvre tout seul.
-- **Plus tard** : la fenêtre reviendra au prochain lancement.
-- **Ignorer cette version** : plus de fenêtre automatique pour cette version.
-
-Les mises à jour installées depuis Pulse ne déclenchent pas le blocage de macOS décrit plus haut.
+**`pulse://show` link**: `open "pulse://show?x=<X>&y=<Y>"` opens the Pulse window centered under the point (X, Y), without going off screen; X is the horizontal center of your icon and Y the bottom of the bar, in screen coordinates with the origin at the top left. A second call closes it, like a click elsewhere or Esc. Without `x` and `y`, it opens under the menu bar icon.
 
 ---
 
-## 🛠️ Compiler depuis les sources
+## 🔄 Updates
 
-**Prérequis** : macOS 15 ou plus récent, Xcode, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) et [Rust](https://rustup.rs) avec les deux cibles macOS :
+Pulse checks its [GitHub releases](https://github.com/latifcodess/Pulse/releases):
+
+- **every time the app opens**, including at login;
+- **once a day** after that;
+- **on demand**, with the **Check for Updates** button (Settings › General).
+
+When a new version exists, a window shows what's new and offers three choices:
+
+- **Install and Relaunch**: Pulse downloads the new version, checks its checksum, signature and compatibility with your Mac, replaces itself and reopens on its own.
+- **Later**: the window will come back at the next launch.
+- **Skip This Version**: no more automatic window for this version.
+
+Updates installed from Pulse don't trigger the macOS block described above.
+
+---
+
+## 🛠️ Building from source
+
+**Requirements**: macOS 15 or later, Xcode, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) and [Rust](https://rustup.rs) with both macOS targets:
 
 ```sh
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
 ```
 
-Puis :
+Then:
 
 ```sh
 git clone https://github.com/latifcodess/Pulse.git
@@ -248,107 +250,109 @@ cd Pulse
 open build/Pulse.app
 ```
 
-`build.sh` génère le projet Xcode, compile le cœur Rust et l'app en Release, puis copie l'app dans `build/`.
+`build.sh` generates the Xcode project, builds the Rust core and the app in Release, then copies the app to `build/`.
 
 ```sh
-cd core && cargo test     # tests du cœur Rust
-xcodebuild test -project Pulse.xcodeproj -scheme PulseTests -destination 'platform=macOS'   # tests de l'app
+cd core && cargo test     # Rust core tests
+xcodebuild test -project Pulse.xcodeproj -scheme PulseTests -destination 'platform=macOS'   # app tests
 ```
 
-> Le projet Xcode est généré à partir de [`project.yml`](project.yml). Modifie ce fichier plutôt que les réglages dans Xcode, puis lance `xcodegen generate`. Pour signer avec ton propre compte Apple (il en faut un pour l'App Group du widget), connecte-le dans Xcode › Réglages › Comptes, puis remplace `DEVELOPMENT_TEAM` dans `project.yml` par ton Team ID.
+> The Xcode project is generated from [`project.yml`](project.yml). Edit that file rather than the settings in Xcode, then run `xcodegen generate`. To sign with your own Apple account (you need one for the widget's App Group), add it in Xcode › Settings › Accounts, then replace `DEVELOPMENT_TEAM` in `project.yml` with your Team ID.
 
-### Publier une nouvelle version
+> 🌍 **Translations**: the code is written in English; the French translation lives in [`app/Sources/Shared/Localizable.xcstrings`](app/Sources/Shared/Localizable.xcstrings), shared by the app and the widget. Open it in Xcode to add or edit a language.
 
-1. Augmente `MARKETING_VERSION` dans [`project.yml`](project.yml).
-2. Lance `./scripts/package.sh`. Il augmente tout seul le numéro de build (`CURRENT_PROJECT_VERSION`, le même pour l'app et le widget), vérifie que le widget est bien embarqué avec la même version, la même équipe et le même App Group, puis produit dans `build/release/` le DMG et son empreinte, `Pulse-x.y.z.dmg` et `Pulse-x.y.z.dmg.sha256`.
-3. Fais le commit (avec `project.yml`) et le push, puis crée une release GitHub avec le tag **`vx.y.z`**, des notes de version (elles s'affichent dans Pulse) et **les deux fichiers**.
+### Publishing a new version
 
-Une release sans fichier `.sha256` est refusée par Pulse. Les brouillons et les préversions sont ignorés.
+1. Bump `MARKETING_VERSION` in [`project.yml`](project.yml).
+2. Run `./scripts/package.sh`. It bumps the build number on its own (`CURRENT_PROJECT_VERSION`, the same for the app and the widget), checks that the widget is embedded with the same version, team and App Group, then produces the DMG and its checksum in `build/release/`: `Pulse-x.y.z.dmg` and `Pulse-x.y.z.dmg.sha256`.
+3. Commit (with `project.yml`) and push, then create a GitHub release with the tag **`vx.y.z`**, release notes and **both files**. The notes are shown in Pulse: write them in English, then in French below a `---` line (template: [`docs/releases/`](docs/releases)). Pulse only shows the part in its language.
+
+A release without a `.sha256` file is refused by Pulse. Drafts and pre-releases are ignored.
 
 ---
 
-## 🧩 Comment ça marche
+## 🧩 How it works
 
 ```
-Pulse.app                      ← app de barre des menus (Swift)
-├── Contents/MacOS/Pulse       ← inclut le cœur Rust (réseau, alertes, projection)
+Pulse.app                      ← menu bar app (Swift)
+├── Contents/MacOS/Pulse       ← includes the Rust core (network, alerts, projection)
 └── Contents/PlugIns/
-    └── PulseWidget.appex      ← widget (lit seulement les données partagées par l'app)
+    └── PulseWidget.appex      ← widget (only reads the data shared by the app)
 ```
 
-| Dossier | Contenu |
+| Folder | Content |
 |---|---|
-| [`core/`](core) | Cœur en **Rust** : requêtes aux services, lecture tolérante des réponses, projection, moteur d'alertes, mises à jour. Exposé à Swift par [UniFFI](https://mozilla.github.io/uniffi-rs/). |
-| [`app/Sources/Pulse/`](app/Sources/Pulse) | App en SwiftUI + AppKit : barre des menus (`NSStatusItem`), fenêtres des IA (`NSPopover`), réglages, notifications, connexions aux comptes |
-| [`app/Sources/PulseWidget/`](app/Sources/PulseWidget) | Widget **WidgetKit** : petit, moyen et grand |
-| [`app/Sources/Shared/`](app/Sources/Shared) | Composants d'interface communs à l'app et au widget (logo, anneau, barre, graphique de projection, couleurs) et format des données partagées |
-| [`design/`](design) | Maquettes de l'interface (HTML), référence pour les couleurs, tailles et espacements |
-| [`scripts/`](scripts) | Build, DMG, icône |
+| [`core/`](core) | **Rust** core: requests to the services, tolerant parsing of their responses, projection, alert engine, updates. Exposed to Swift with [UniFFI](https://mozilla.github.io/uniffi-rs/). |
+| [`app/Sources/Pulse/`](app/Sources/Pulse) | SwiftUI + AppKit app: menu bar (`NSStatusItem`), AI windows (`NSPopover`), settings, notifications, account sign-in |
+| [`app/Sources/PulseWidget/`](app/Sources/PulseWidget) | **WidgetKit** widget: small, medium and large |
+| [`app/Sources/Shared/`](app/Sources/Shared) | Interface components shared by the app and the widget (logo, ring, bar, projection chart, colors), the shared data format and the translated strings ([`Localizable.xcstrings`](app/Sources/Shared/Localizable.xcstrings): English, the development language, and French) |
+| [`design/`](design) | Interface mockups (HTML), the reference for colors, sizes and spacing |
+| [`scripts/`](scripts) | Build, DMG, icon |
 
-- Le **cœur Rust** fait tout ce qui se teste sans interface : il interroge les services, et un champ manquant dans une réponse donne « indisponible », jamais un crash.
-- Après chaque actualisation, l'app écrit un petit fichier JSON dans un **App Group** (limites, projection, historique de la fenêtre en cours) ; le widget, **sandboxé**, ne lit que ce fichier, sans réseau ni Trousseau.
-- Les points du graphique sont gardés en mémoire pendant que Pulse tourne : après un lancement, la courbe se remplit au fil des actualisations.
-- L'ouverture au démarrage repose sur `SMAppService`.
-- L'affichage sur l'écran verrouillé utilise des fonctions privées de **SkyLight** (le framework qui parle au WindowServer), comme les apps de type « notch ». Tout ce code est isolé dans [`LockScreenWindow.swift`](app/Sources/Pulse/LockScreenWindow.swift) ; si une de ces fonctions disparaît dans une version de macOS, l'option est simplement grisée.
+- The **Rust core** does everything that can be tested without an interface: it queries the services, and a missing field in a response gives "unavailable", never a crash.
+- After each refresh, the app writes a small JSON file to an **App Group** (limits, projection, history of the current window); the **sandboxed** widget only reads that file, with no network or Keychain access.
+- The chart points are kept in memory while Pulse runs: after a launch, the curve fills in as refreshes come in.
+- Opening at login relies on `SMAppService`.
+- The lock screen display uses private **SkyLight** functions (the framework that talks to the WindowServer), like "notch" apps do. All that code is isolated in [`LockScreenWindow.swift`](app/Sources/Pulse/LockScreenWindow.swift); if one of these functions disappears in a macOS version, the option is simply grayed out.
 
-> ⚠️ Pulse utilise des API internes, non documentées, de ces services. Elles peuvent changer sans préavis : une limite affichée « indisponible » vient souvent de là.
+> ⚠️ Pulse uses internal, undocumented APIs of these services. They can change without notice: a limit shown as "unavailable" often comes from that.
 
 ---
 
-## ❓ Dépannage
+## ❓ Troubleshooting
 
 <details>
-<summary><b>Une IA affiche « non connecté »</b></summary>
+<summary><b>An AI says "not connected"</b></summary>
 
-Ouvre ses réglages (⚙️ dans son panneau) et regarde la **méthode** :
+Open its settings (⚙️ in its window) and look at the **method**:
 
-- **Outil en ligne de commande** : l'outil n'est pas installé ou pas connecté. Le panneau indique la commande à lancer dans le Terminal (par ex. `codex login`).
-- **Compte** : clique sur **Se connecter…**.
+- **Command-line tool**: the tool isn't installed or isn't signed in. The page shows the command to run in Terminal (e.g. `codex login`).
+- **Account**: click **Sign In…**.
 
 </details>
 
 <details>
-<summary><b>Une IA affiche « expiré » ou « indisponible »</b></summary>
+<summary><b>An AI says "expired" or "unavailable"</b></summary>
 
-- **Expiré** : la connexion n'est plus acceptée. Reconnecte-toi avec l'outil (Claude Code, Codex, `gemini`, `gh auth login`) ou dans les réglages de Pulse.
-- **Indisponible** : le service a répondu quelque chose d'inattendu. Réessaie plus tard avec ⟳ ; si ça dure, le service a peut-être changé son API.
-
-</details>
-
-<details>
-<summary><b>macOS demande l'accès au Trousseau</b></summary>
-
-Pulse lit le token de Claude Code et ses propres secrets dans le Trousseau. Clique sur **Toujours autoriser** pour ne plus avoir la question.
+- **Expired**: the sign-in is no longer accepted. Sign in again with the tool (Claude Code, Codex, `gemini`, `gh auth login`) or in Pulse's settings.
+- **Unavailable**: the service answered something unexpected. Try again later with ⟳; if it lasts, the service may have changed its API.
 
 </details>
 
 <details>
-<summary><b>Le widget n'apparaît pas dans la liste</b></summary>
+<summary><b>macOS asks for Keychain access</b></summary>
 
-1. Vérifie que Pulse est dans le dossier **Applications** et qu'il a été ouvert au moins une fois.
-2. S'il y a plusieurs copies de Pulse sur ton Mac, garde uniquement celle d'Applications.
-3. Ferme puis rouvre la galerie des widgets (clic droit sur le bureau › **Modifier les widgets…**).
+Pulse reads Claude Code's token and its own secrets from the Keychain. Click **Always Allow** so you're not asked again.
 
 </details>
 
 <details>
-<summary><b>macOS indique que l'app ne peut pas être ouverte</b></summary>
+<summary><b>The widget doesn't show up in the list</b></summary>
 
-Suis l'étape [Autoriser l'app au premier lancement](#2-autoriser-lapp-au-premier-lancement).
+1. Make sure Pulse is in the **Applications** folder and has been opened at least once.
+2. If there are several copies of Pulse on your Mac, keep only the one in Applications.
+3. Close and reopen the widget gallery (right-click the desktop › **Edit Widgets…**).
 
 </details>
 
 <details>
-<summary><b>Désinstaller l'app</b></summary>
+<summary><b>macOS says the app can't be opened</b></summary>
 
-1. Dans Pulse, Réglages › Général : désactive **Ouvrir Pulse au démarrage de la session**, puis clique sur **Quitter Pulse**.
-2. Mets **Pulse.app** à la corbeille depuis le dossier Applications.
-3. Facultatif : dans l'app **Trousseaux d'accès**, supprime les éléments nommés `ch.latifcodess.pulse` (les comptes connectés dans Pulse).
+Follow the [Allow the app on first launch](#2-allow-the-app-on-first-launch) step.
+
+</details>
+
+<details>
+<summary><b>Uninstalling the app</b></summary>
+
+1. In Pulse, Settings › General: turn off **Open Pulse at login**, then click **Quit Pulse**.
+2. Move **Pulse.app** from the Applications folder to the Trash.
+3. Optional: in the **Keychain Access** app, delete the items named `ch.latifcodess.pulse` (the accounts connected in Pulse).
 
 </details>
 
 ---
 
 <div align="center">
-<sub>Fait avec ❤️ en Swift et en Rust · Logos via <a href="https://simpleicons.org">Simple Icons</a> · Pulse n'est affilié ni à Anthropic, ni à OpenAI, ni à Google, ni à GitHub.</sub>
+<sub>Made with ❤️ in Swift and Rust · Logos via <a href="https://simpleicons.org">Simple Icons</a> · Pulse isn't affiliated with Anthropic, OpenAI, Google or GitHub.</sub>
 </div>
