@@ -165,9 +165,18 @@ final class StatusBarController: NSObject {
             WindowRouter.shared.showSettings(tab: SettingsTab.general)
             return
         }
-        // Déjà ouverte : un deuxième lien la ferme, sans déplacer l'ancre.
-        if topLeft != nil, popover.isOpen {
-            popover.closeIfOpen()
+        // Déjà ouverte sur ce bureau : un deuxième lien la ferme, sans déplacer
+        // l'ancre. Ouverte sur un autre bureau : on la ferme et on la rouvre
+        // ici, en un seul clic.
+        if let topLeft, popover.isOpen {
+            guard !popover.isOnActiveSpace else {
+                popover.closeIfOpen()
+                return
+            }
+            popover.closeIfOpen(rememberingClose: false)
+            if let anchor = placeLinkAnchor(at: topLeft) {
+                popover.openFromLink(target.service, from: anchor, showsSwitcher: true)
+            }
             return
         }
         if let topLeft, let anchor = placeLinkAnchor(at: topLeft) {

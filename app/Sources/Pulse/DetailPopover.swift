@@ -26,8 +26,11 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
     /// Un clic sur le bouton ferme d'abord la fenêtre (clic à l'extérieur) :
     /// on s'en souvient pour ne pas la rouvrir aussitôt.
     private var closedAt: (view: NSView, date: Date)?
-    /// La dernière fermeture, quelle qu'en soit la cause (voir toggleFromLink).
+    /// La dernière fermeture par un clic ou un lien (voir toggleFromLink).
     private var lastClosedAt: Date?
+    /// La fermeture en cours ne doit pas empêcher une réouverture immédiate
+    /// (changement de bureau, réouverture sur le bureau actif).
+    private var forgetsNextClose = false
     /// Appelé à la fermeture (pour retirer l'ancre d'un lien).
     var onClose: (() -> Void)?
     /// Surveillent les clics pendant que la fenêtre est ouverte (voir
@@ -38,6 +41,12 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
         self.app = app
         super.init()
         popover = makePopover()
+        // Comme un menu de la barre des menus : changer de bureau ferme la fenêtre.
+        NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.closeIfOpen(rememberingClose: false) }
+        }
     }
 
     private func makePopover() -> NSPopover {
@@ -80,9 +89,17 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
     /// La fenêtre est ouverte (sous une icône ou un lien).
     var isOpen: Bool { popover.isShown }
 
-    /// Ferme la fenêtre si elle est ouverte.
-    func closeIfOpen() {
-        if popover.isShown { popover.performClose(nil) }
+    /// La fenêtre ouverte est sur le bureau actif.
+    var isOnActiveSpace: Bool {
+        popover.contentViewController?.view.window?.isOnActiveSpace ?? false
+    }
+
+    /// Ferme la fenêtre si elle est ouverte. `rememberingClose: false` : un lien
+    /// juste après pourra la rouvrir (voir toggleFromLink).
+    func closeIfOpen(rememberingClose: Bool = true) {
+        guard popover.isShown else { return }
+        forgetsNextClose = !rememberingClose
+        popover.performClose(nil)
     }
 
     /// pulse://show : ferme la fenêtre si elle est ouverte, sinon l'ouvre sous
@@ -102,7 +119,14 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
         open(service, from: anchor, showsSwitcher: showsSwitcher)
     }
 
+    /// Ouvre la fenêtre sous `anchor` sans bascule, même si l'ancienne est
+    /// encore en train de se fermer (réouverture sur le bureau actif).
+    func openFromLink(_ service: AiService, from anchor: NSView, showsSwitcher: Bool) {
+        open(service, from: anchor, showsSwitcher: showsSwitcher)
+    }
+
     private func open(_ service: AiService, from button: NSView, showsSwitcher: Bool) {
+        forgetsNextClose = false
         popover = makePopover()
         selection.service = service
         let controller = NSHostingController(rootView: DetailContainer(
@@ -191,7 +215,8 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
         guard !popover.isShown else { return }
         stopWatchingClicks()
         if let anchor { closedAt = (anchor, .now) }
-        lastClosedAt = .now
+        lastClosedAt = forgetsNextClose ? nil : .now
+        forgetsNextClose = false
         anchor = nil
         popover.contentViewController = nil
         onClose?()
