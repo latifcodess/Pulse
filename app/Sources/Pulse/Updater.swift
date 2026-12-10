@@ -38,6 +38,13 @@ final class Updater {
     }
 
     let currentVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
+    /// Pour l'affichage seulement : la version et le numéro de build,
+    /// « 0.4.1 (8) ». Les comparaisons de versions utilisent currentVersion.
+    let displayVersion: String = {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
+        guard let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String, !build.isEmpty else { return version }
+        return "\(version) (\(build))"
+    }()
 
     /// Envoie une notification (titre, texte). Branché par AppModel.
     @ObservationIgnored var notify: ((_ title: String, _ body: String) -> Void)?

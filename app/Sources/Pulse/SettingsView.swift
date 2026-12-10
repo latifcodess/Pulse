@@ -420,7 +420,7 @@ private struct UpdatesSection: View {
     var body: some View {
         SettingsSection(title: String(localized: "Updates"), padding: EdgeInsets(top: 14, leading: 16, bottom: 12, trailing: 16), spacing: 0) {
             SettingsRow(title: String(localized: "Installed version")) {
-                Text(updater.currentVersion)
+                Text(verbatim: updater.displayVersion)
                     .font(.system(size: 13))
                     .monospacedDigit()
                     .foregroundStyle(PulseTheme.secondary)
