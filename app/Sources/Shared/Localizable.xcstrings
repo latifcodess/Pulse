@@ -1997,6 +1997,26 @@
         }
       }
     },
+    "Restart": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer"
+          }
+        }
+      }
+    },
+    "Restart Pulse to apply": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer Pulse pour appliquer"
+          }
+        }
+      }
+    },
     "Restore Default Alerts": {
       "localizations": {
         "fr": {
@@ -2258,6 +2278,17 @@
         }
       }
     },
+    "System": {
+      "comment": "Language setting: follow the macOS language",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Système"
+          }
+        }
+      }
+    },
     "Test notification": {
       "localizations": {
         "fr": {
@@ -2404,6 +2435,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La mise à jour est installée. Quittez puis rouvrez Pulse pour l'utiliser."
+          }
+        }
+      }
+    },
+    "The widget follows the macOS language": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le widget suit la langue de macOS"
           }
         }
       }

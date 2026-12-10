@@ -12,6 +12,8 @@ final class AppModel {
     let geminiAccount: ServiceAccount
     let copilotAccount: ServiceAccount
     let googleSignIn = GoogleSignIn()
+    /// Créé au lancement : il retient la langue de ce lancement.
+    let language = LanguageSetting()
     let claude: UsageModel
     let chatgpt: UsageModel
     let gemini: UsageModel

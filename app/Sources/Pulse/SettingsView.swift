@@ -231,9 +231,38 @@ private struct GeneralSettingsPage: View {
                 }
             }
 
+            LanguageSection(language: app.language)
+
             UpdatesSection(updater: app.updater)
         }
         .onAppear { launchAtLogin.reload() }
+    }
+}
+
+/// « Langue / Language » : le titre est dans les deux langues, pour qu'on
+/// trouve le réglage même dans une interface qu'on ne lit pas.
+private struct LanguageSection: View {
+    @Bindable var language: LanguageSetting
+
+    var body: some View {
+        SettingsSection(padding: EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16), spacing: 0) {
+            SettingsRow(
+                title: "Langue / Language",
+                subtitle: String(localized: "The widget follows the macOS language"),
+                showsDivider: language.needsRestart
+            ) {
+                PopupMenu(
+                    options: AppLanguage.allCases.map { ($0, $0.title) },
+                    selection: $language.choice,
+                    label: "Langue / Language")
+            }
+            if language.needsRestart {
+                SettingsRow(title: String(localized: "Restart Pulse to apply"), showsDivider: false) {
+                    Button("Restart") { language.restart() }
+                        .buttonStyle(.pulse)
+                }
+            }
+        }
     }
 }
 
