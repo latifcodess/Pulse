@@ -7,6 +7,8 @@ use std::sync::Arc;
 use std::thread::{self, JoinHandle};
 use std::time::Duration;
 
+use time::OffsetDateTime;
+
 use pulse_core::claude::ParseError;
 use pulse_core::copilot::{TokenError, gh_token, parse_copilot_usage};
 use pulse_core::model::{AiState, AiUsage};
@@ -14,6 +16,19 @@ use pulse_core::monitor::{AiMonitor, MonitorConfig};
 
 const FIXTURE: &str = include_str!("fixtures/copilot.json");
 const RESET_2026_12_01: i64 = 1_796_083_200;
+
+/// La fixture avec un reset dans 30 jours, à minuit UTC. Les tests qui
+/// passent par le moniteur en ont besoin : une limite dont le reset est
+/// passé repart à 0 %, et une date fixe finit toujours par l'être.
+fn live_fixture() -> &'static str {
+    let reset = OffsetDateTime::now_utc() + time::Duration::days(30);
+    let date = format!("{:04}-{:02}-{:02}", reset.year(), u8::from(reset.month()), reset.day());
+    let body = FIXTURE
+        .replace("\"2026-12-01T00:00:00.000Z\"", &format!("\"{date}T00:00:00.000Z\""))
+        .replace("\"2026-12-01\"", &format!("\"{date}\""));
+    assert!(!body.contains("2026-12-01"), "la fixture a changé de date de reset");
+    Box::leak(body.into_boxed_str())
+}
 
 /// Dossier temporaire propre à un test.
 fn temp_dir(name: &str) -> PathBuf {
@@ -160,7 +175,7 @@ fn monitor(url: &str, gh: PathBuf) -> Arc<AiMonitor> {
 #[test]
 fn reponse_200_en_tetes_et_token_garde_en_memoire() {
     let dir = temp_dir("flux-ok");
-    let (url, handle) = serve(vec![("200 OK", FIXTURE), ("200 OK", FIXTURE)]);
+    let (url, handle) = serve(vec![("200 OK", live_fixture()), ("200 OK", live_fixture())]);
     let monitor = monitor(&url, fake_gh(&dir, "echo tok-123"));
 
     assert!(matches!(monitor.refresh_copilot(), AiState::Ok(_)));
@@ -168,6 +183,8 @@ fn reponse_200_en_tetes_et_token_garde_en_memoire() {
         panic!("attendu : Ok");
     };
     assert_eq!(percents(&usage), vec![37.5, 82.0]);
+    let now = OffsetDateTime::now_utc().unix_timestamp();
+    assert!(usage.windows.iter().all(|window| window.resets_at.is_some_and(|reset| reset > now)));
 
     let requests = handle.join().unwrap();
     let request = requests[0].to_lowercase();
@@ -180,7 +197,7 @@ fn reponse_200_en_tetes_et_token_garde_en_memoire() {
 #[test]
 fn token_refuse_redemande_a_gh_puis_reussit() {
     let dir = temp_dir("flux-retry");
-    let (url, handle) = serve(vec![("401 Unauthorized", "{}"), ("200 OK", FIXTURE)]);
+    let (url, handle) = serve(vec![("401 Unauthorized", "{}"), ("200 OK", live_fixture())]);
 
     assert!(matches!(monitor(&url, fake_gh(&dir, "echo tok")).refresh_copilot(), AiState::Ok(_)));
     handle.join().unwrap();
