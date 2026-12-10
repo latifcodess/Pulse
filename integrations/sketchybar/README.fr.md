@@ -2,7 +2,7 @@
 
 # Pulse pour SketchyBar
 
-Affiche dans [SketchyBar](https://github.com/FelixKratz/SketchyBar) le logo et le % de l'IA la plus proche de sa limite, en vert, jaune ou rouge. Un clic ouvre la fenêtre de Pulse juste sous l'icône.
+Affiche dans [SketchyBar](https://github.com/FelixKratz/SketchyBar) le logo et le % de l'IA la plus proche de sa limite (la même limite que dans la barre des menus de Pulse), en vert, jaune ou rouge. Un clic ouvre la fenêtre de Pulse juste sous l'icône.
 
 ## Prérequis
 
@@ -33,6 +33,7 @@ L'item ne dépend de rien dans votre configuration : ni fichier de couleurs, ni 
 | `PULSE_COLOR_EMPTY` | gris | Couleur de « — », sans données. |
 | `PULSE_ICON_STYLE` | `color` | `color` : logo dans sa couleur ; `white` : logo blanc. |
 | `PULSE_ICON_SCALE` | `0.4` | Taille du logo de 32 px (0.4 ≈ 13 px). Élargissez `icon.width` en même temps. |
+| `PULSE_LIMIT` | vide | La limite à afficher. Vide : celle que Pulse affiche dans sa barre des menus. Sinon un identifiant de limite : `five_hour`, `weekly`, `chat`… (liste dans le [README principal](../../README.fr.md#le-contrat-entre-pulse-et-sketchybar)) ; une IA sans cette limite utilise sa limite principale. |
 
 Le nom de l'item se règle une seule fois, dans `PULSE_ITEM=pulse` : les deux scripts le reçoivent de SketchyBar (`$NAME`).
 

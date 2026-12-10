@@ -155,7 +155,7 @@ Open the settings with the ⚙️ button in an AI's window. Changes apply immedi
 
 ## 🧱 SketchyBar
 
-The ready-to-use module is in [`integrations/sketchybar/`](integrations/sketchybar/) (how to use it: [`README.md`](integrations/sketchybar/README.md)): `pulse.sh` (display), `pulse_click.sh` (click) and `sketchybarrc.example`, a commented snippet to paste into your `sketchybarrc`. It needs [`jq`](https://jqlang.org) (`brew install jq`) and the **SketchyBar integration** option turned on in Pulse. It shows the logo and % of the AI closest to its limit; a click opens the Pulse window under the icon.
+The ready-to-use module is in [`integrations/sketchybar/`](integrations/sketchybar/) (how to use it: [`README.md`](integrations/sketchybar/README.md)): `pulse.sh` (display), `pulse_click.sh` (click) and `sketchybarrc.example`, a commented snippet to paste into your `sketchybarrc`. It needs [`jq`](https://jqlang.org) (`brew install jq`) and the **SketchyBar integration** option turned on in Pulse. It shows the logo and % of the AI closest to its limit, using the same limit as Pulse's menu bar; a click opens the Pulse window under the icon.
 
 Module settings, written before `pulse.sh` in `script=` (for example `script="PULSE_ICON_STYLE=white $PULSE_DIR/pulse.sh"`):
 
@@ -165,6 +165,7 @@ Module settings, written before `pulse.sh` in `script=` (for example `script="PU
 | `PULSE_COLOR_EMPTY` | gray | Color of "—", when there's no data. |
 | `PULSE_ICON_STYLE` | `color` | `color`: logo in its color; `white`: white logo. |
 | `PULSE_ICON_SCALE` | `0.4` | Size of the 32 px logo (0.4 ≈ 13 px). |
+| `PULSE_LIMIT` | empty | The limit to show. Empty: the one Pulse shows in its menu bar (`percent`). Otherwise a limit id, such as `five_hour` or `weekly`; an AI without that limit uses its main limit. |
 
 The item name is changed on a single line (`PULSE_ITEM=pulse`): the scripts get it from SketchyBar.
 
@@ -176,27 +177,41 @@ To write your own module, here's everything Pulse provides. None of it is writte
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "updated": "2026-12-08T14:00:00Z",
   "providers": [
-    { "id": "claude", "name": "Claude", "percent": 72, "resets_at": "2026-12-08T18:00:00Z", "projected_at": "2026-12-08T16:30:00Z" },
-    { "id": "chatgpt", "name": "ChatGPT", "percent": 15, "resets_at": null, "projected_at": null }
+    {
+      "id": "claude", "name": "Claude", "percent": 0,
+      "resets_at": "2026-12-08T18:00:00Z", "projected_at": null,
+      "limits": [
+        { "id": "five_hour", "name": "5h", "percent": 0, "resets_at": "2026-12-08T18:00:00Z" },
+        { "id": "weekly", "name": "Weekly", "percent": 64, "resets_at": "2026-12-11T09:00:00Z" }
+      ]
+    },
+    {
+      "id": "chatgpt", "name": "ChatGPT", "percent": 15,
+      "resets_at": null, "projected_at": null,
+      "limits": [{ "id": "five_hour", "name": "5h", "percent": 15, "resets_at": null }]
+    }
   ]
 }
 ```
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | integer | Format version, currently `1`. It only goes up if a field changes meaning or disappears; adding a field doesn't change it. |
+| `schema_version` | integer | Format version, currently `2`. It only goes up if a field changes meaning or disappears; adding a field doesn't change it. Version 2: `percent` is now the limit shown in Pulse's menu bar (it used to be the limit closest to its cap), and `limits` was added. |
 | `updated` | date | When the file was written. |
 | `providers` | array | The AIs, possibly empty. |
 | `id` | string | `claude`, `chatgpt`, `gemini` or `copilot`; also the name of the logos. |
 | `name` | string | The display name ("Claude", "ChatGPT"…). |
-| `percent` | integer | % used of the closest limit, from 0 to 100. |
-| `resets_at` | date or `null` | When that limit resets. |
+| `percent` | integer | % used of the AI's **main limit**, from 0 to 100: the one Pulse shows in its own menu bar (*Value in the bar* setting of that AI; the 1st limit by default, e.g. Claude's 5-hour session; with *Both*, the higher of the two). |
+| `resets_at` | date or `null` | When that main limit resets. |
 | `projected_at` | date or `null` | When a limit will be reached at the current pace. |
+| `limits` | array | All the AI's limits, in the service's order. Each one has `id`, `name`, `percent` (integer, 0 to 100) and `resets_at` (date or `null`). |
+| `limits[].id` | string | Stable id, independent of the language: `five_hour` (other session lengths: `<N>_hour`, or `session`), `weekly`, `daily`, `monthly`, `<N>_day`, `chat`, `completions`, `premium_requests`; for Gemini, the model in lowercase (`2_5_pro`, `2_5_flash`…). |
+| `limits[].name` | string | Short English name: `5h`, `Weekly`, `Chat`, `Premium requests`… |
 
-Dates are ISO 8601, in UTC. An unknown value is written as `null`, never omitted.
+Dates are ISO 8601, in UTC. An unknown value is written as `null`, never omitted. A module written for version 1 keeps working: `percent` is still there, it just follows Pulse's menu bar.
 
 **`pulse_update` event**: after each write, Pulse runs `sketchybar --trigger pulse_update`. On the SketchyBar side: `sketchybar --add event pulse_update`, then `--subscribe <item> pulse_update`.
 

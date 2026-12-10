@@ -13,6 +13,8 @@ PULSE_DIR="$HOME/.config/sketchybar/plugins"   # where pulse.sh and pulse_click.
 #   PULSE_COLOR_HIGH=0xfff38ba8 PULSE_COLOR_EMPTY=0xff7f849c
 #   PULSE_ICON_STYLE=color|white   logo in its color (default) or white
 #   PULSE_ICON_SCALE=0.4           logo size (0.4: ~13 px)
+#   PULSE_LIMIT=weekly             limit to show (default: the one in Pulse's menu bar;
+#                                  ids: five_hour, weekly, chat… see the README)
 
 sketchybar --add event pulse_update \
   --add item "$PULSE_ITEM" right \

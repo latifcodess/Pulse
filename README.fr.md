@@ -155,7 +155,7 @@ Ouvre les réglages avec le bouton ⚙️ de la fenêtre d'une IA. Les changemen
 
 ## 🧱 SketchyBar
 
-Le module prêt à l'emploi est dans [`integrations/sketchybar/`](integrations/sketchybar/) (mode d'emploi : [`README.fr.md`](integrations/sketchybar/README.fr.md)) : `pulse.sh` (affichage), `pulse_click.sh` (clic) et `sketchybarrc.example`, un extrait commenté à coller dans votre `sketchybarrc`. Il demande [`jq`](https://jqlang.org) (`brew install jq`) et l'option **Intégration SketchyBar** activée dans Pulse. Il affiche le logo et le % de l'IA la plus proche de sa limite ; un clic ouvre la fenêtre de Pulse sous l'icône.
+Le module prêt à l'emploi est dans [`integrations/sketchybar/`](integrations/sketchybar/) (mode d'emploi : [`README.fr.md`](integrations/sketchybar/README.fr.md)) : `pulse.sh` (affichage), `pulse_click.sh` (clic) et `sketchybarrc.example`, un extrait commenté à coller dans votre `sketchybarrc`. Il demande [`jq`](https://jqlang.org) (`brew install jq`) et l'option **Intégration SketchyBar** activée dans Pulse. Il affiche le logo et le % de l'IA la plus proche de sa limite, avec la même limite que la barre des menus de Pulse ; un clic ouvre la fenêtre de Pulse sous l'icône.
 
 Réglages du module, à écrire devant `pulse.sh` dans `script=` (par exemple `script="PULSE_ICON_STYLE=white $PULSE_DIR/pulse.sh"`) :
 
@@ -165,6 +165,7 @@ Réglages du module, à écrire devant `pulse.sh` dans `script=` (par exemple `s
 | `PULSE_COLOR_EMPTY` | gris | Couleur de « — », sans données. |
 | `PULSE_ICON_STYLE` | `color` | `color` : logo dans sa couleur ; `white` : logo blanc. |
 | `PULSE_ICON_SCALE` | `0.4` | Taille du logo de 32 px (0.4 ≈ 13 px). |
+| `PULSE_LIMIT` | vide | La limite à afficher. Vide : celle que Pulse affiche dans sa barre des menus (`percent`). Sinon un identifiant de limite, comme `five_hour` ou `weekly` ; une IA sans cette limite utilise sa limite principale. |
 
 Le nom de l'item se change en une seule ligne (`PULSE_ITEM=pulse`) : les scripts le reçoivent de SketchyBar.
 
@@ -176,27 +177,41 @@ Pour écrire votre propre module, voici tout ce que Pulse fournit. Rien de tout 
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "updated": "2026-12-08T14:00:00Z",
   "providers": [
-    { "id": "claude", "name": "Claude", "percent": 72, "resets_at": "2026-12-08T18:00:00Z", "projected_at": "2026-12-08T16:30:00Z" },
-    { "id": "chatgpt", "name": "ChatGPT", "percent": 15, "resets_at": null, "projected_at": null }
+    {
+      "id": "claude", "name": "Claude", "percent": 0,
+      "resets_at": "2026-12-08T18:00:00Z", "projected_at": null,
+      "limits": [
+        { "id": "five_hour", "name": "5h", "percent": 0, "resets_at": "2026-12-08T18:00:00Z" },
+        { "id": "weekly", "name": "Weekly", "percent": 64, "resets_at": "2026-12-11T09:00:00Z" }
+      ]
+    },
+    {
+      "id": "chatgpt", "name": "ChatGPT", "percent": 15,
+      "resets_at": null, "projected_at": null,
+      "limits": [{ "id": "five_hour", "name": "5h", "percent": 15, "resets_at": null }]
+    }
   ]
 }
 ```
 
 | Champ | Type | Sens |
 |---|---|---|
-| `schema_version` | entier | Version du format, aujourd'hui `1`. Elle n'augmente que si un champ change de sens ou disparaît ; un champ ajouté ne la change pas. |
+| `schema_version` | entier | Version du format, aujourd'hui `2`. Elle n'augmente que si un champ change de sens ou disparaît ; un champ ajouté ne la change pas. Version 2 : `percent` est désormais la limite affichée dans la barre des menus de Pulse (avant : la plus proche de son plafond), et `limits` a été ajouté. |
 | `updated` | date | Heure de l'écriture. |
 | `providers` | tableau | Les IA, éventuellement vide. |
 | `id` | texte | `claude`, `chatgpt`, `gemini` ou `copilot` ; c'est aussi le nom des logos. |
 | `name` | texte | Le nom affiché (« Claude », « ChatGPT »…). |
-| `percent` | entier | % utilisé de la limite la plus proche, de 0 à 100. |
-| `resets_at` | date ou `null` | Reset de cette limite. |
+| `percent` | entier | % utilisé de la **limite principale** de l'IA, de 0 à 100 : celle que Pulse affiche dans sa propre barre des menus (réglage *Valeur dans la barre* de cette IA ; la 1re limite par défaut, par ex. la session de 5 h de Claude ; avec *Les deux*, la plus haute des deux). |
+| `resets_at` | date ou `null` | Reset de cette limite principale. |
 | `projected_at` | date ou `null` | Heure à laquelle une limite sera atteinte au rythme actuel. |
+| `limits` | tableau | Toutes les limites de l'IA, dans l'ordre du service. Chacune a `id`, `name`, `percent` (entier, de 0 à 100) et `resets_at` (date ou `null`). |
+| `limits[].id` | texte | Identifiant stable, indépendant de la langue : `five_hour` (autres durées de session : `<N>_hour`, ou `session`), `weekly`, `daily`, `monthly`, `<N>_day`, `chat`, `completions`, `premium_requests` ; pour Gemini, le modèle en minuscules (`2_5_pro`, `2_5_flash`…). |
+| `limits[].name` | texte | Nom court en anglais : `5h`, `Weekly`, `Chat`, `Premium requests`… |
 
-Les dates sont en ISO 8601, en UTC. Une valeur inconnue est écrite `null`, jamais omise.
+Les dates sont en ISO 8601, en UTC. Une valeur inconnue est écrite `null`, jamais omise. Un module écrit pour la version 1 continue de marcher : `percent` est toujours là, il suit simplement la barre des menus de Pulse.
 
 **Événement `pulse_update`** : après chaque écriture, Pulse lance `sketchybar --trigger pulse_update`. Côté SketchyBar : `sketchybar --add event pulse_update`, puis `--subscribe <item> pulse_update`.
 

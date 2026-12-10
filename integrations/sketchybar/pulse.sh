@@ -13,6 +13,8 @@
 #   PULSE_COLOR_EMPTY color without data        (default: gray)
 #   PULSE_ICON_STYLE  color (logo in its color, default) or white (white logo)
 #   PULSE_ICON_SCALE  size of the 32 px logo    (default: 0.4, about 13 px)
+#   PULSE_LIMIT       limit to show             (default: empty, the limit Pulse
+#                     shows in its menu bar; or a limit id: five_hour, weekly…)
 
 ITEM="${NAME:-pulse}"   # SketchyBar passes the item name in $NAME
 SUPPORT="$HOME/Library/Application Support/Pulse"
@@ -25,6 +27,7 @@ HIGH="${PULSE_COLOR_HIGH:-0xfff38ba8}"
 EMPTY="${PULSE_COLOR_EMPTY:-0xff7f849c}"
 STYLE="${PULSE_ICON_STYLE:-color}"
 SCALE="${PULSE_ICON_SCALE:-0.4}"
+LIMIT="${PULSE_LIMIT:-}"
 
 # The logo of AI <id> (white variant if requested), else Pulse's logo,
 # else nothing. Pulse writes these files when it launches.
@@ -53,8 +56,13 @@ if ! command -v jq >/dev/null || ! jq -e '.providers | length > 0' "$FILE" >/dev
   exit 0
 fi
 
-# The AI closest to its limit: its id and its % (integer).
-read -r ID PCT <<< "$(jq -r '.providers | max_by(.percent) | "\(.id) \(.percent | floor)"' "$FILE")"
+# Each AI's %: the limit named by PULSE_LIMIT if it has one, else its main
+# limit (percent, the one Pulse shows in its menu bar). Then the AI with the
+# highest %: its id and its % (integer).
+read -r ID PCT <<< "$(jq -r --arg limit "$LIMIT" '
+  .providers
+  | map(. + { value: ((if $limit == "" then empty else (.limits // [])[] | select(.id == $limit) | .percent end) // .percent) })
+  | max_by(.value) | "\(.id) \(.value | floor)"' "$FILE")"
 
 if   [ "$PCT" -ge 80 ]; then COLOR="$HIGH"
 elif [ "$PCT" -ge 50 ]; then COLOR="$MID"

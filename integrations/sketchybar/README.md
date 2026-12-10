@@ -2,7 +2,7 @@
 
 # Pulse for SketchyBar
 
-Shows in [SketchyBar](https://github.com/FelixKratz/SketchyBar) the logo and % of the AI closest to its limit, colored green, yellow or red. A click opens the Pulse window right under the icon.
+Shows in [SketchyBar](https://github.com/FelixKratz/SketchyBar) the logo and % of the AI closest to its limit (the same limit as in Pulse's menu bar), colored green, yellow or red. A click opens the Pulse window right under the icon.
 
 ## Requirements
 
@@ -33,6 +33,7 @@ Write them before `pulse.sh` in `script=`, for example `script="PULSE_ICON_STYLE
 | `PULSE_COLOR_EMPTY` | gray | Color of "—", when there's no data. |
 | `PULSE_ICON_STYLE` | `color` | `color`: logo in its color; `white`: white logo. |
 | `PULSE_ICON_SCALE` | `0.4` | Size of the 32 px logo (0.4 ≈ 13 px). Widen `icon.width` along with it. |
+| `PULSE_LIMIT` | empty | The limit to show. Empty: the one Pulse shows in its menu bar. Otherwise a limit id: `five_hour`, `weekly`, `chat`… (list in the [main README](../../README.md#the-contract-between-pulse-and-sketchybar)); an AI without that limit uses its main limit. |
 
 The item name is set once, in `PULSE_ITEM=pulse`: both scripts get it from SketchyBar (`$NAME`).
 

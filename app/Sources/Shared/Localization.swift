@@ -59,6 +59,49 @@ enum LimitLabel {
         return .other(label)
     }
 
+    /// Un identifiant stable, pour les fichiers lus par d'autres outils
+    /// (usage.json de SketchyBar) : il ne dépend ni de la langue ni du nom
+    /// affiché. « five_hour », « weekly », « chat », « premium_requests »…
+    /// Un nom inconnu (un modèle Gemini) donne sa version en minuscules,
+    /// sans ponctuation : « 2.5 Pro » → « 2_5_pro ».
+    static func stableID(_ raw: String) -> String {
+        switch kind(raw) {
+        case .session(hours: 5): "five_hour"
+        case .session(hours: let count?): "\(count)_hour"
+        case .session(hours: nil): "session"
+        case .week: "weekly"
+        case .days(let count): "\(count)_day"
+        case .day: "daily"
+        case .month: "monthly"
+        case .chat: "chat"
+        case .completions: "completions"
+        case .premiumRequests: "premium_requests"
+        case .other(let label): slug(label)
+        }
+    }
+
+    /// Un nom court en anglais, fixe (il ne suit pas la langue de l'app) :
+    /// « 5h », « Weekly », « Premium requests »… Un nom inconnu reste tel quel.
+    static func englishName(_ raw: String) -> String {
+        switch kind(raw) {
+        case .session(hours: let count?): "\(count)h"
+        case .session(hours: nil): "Session"
+        case .week: "Weekly"
+        case .days(let count): "\(count) days"
+        case .day: "Daily"
+        case .month: "Monthly"
+        case .chat: "Chat"
+        case .completions: "Completions"
+        case .premiumRequests: "Premium requests"
+        case .other(let label): label
+        }
+    }
+
+    private static func slug(_ label: String) -> String {
+        let words = label.lowercased().split { !($0.isASCII && ($0.isLetter || $0.isNumber)) }
+        return words.isEmpty ? "limit" : words.joined(separator: "_")
+    }
+
     /// Le nom affiché : « Session (5h) » en anglais, « Session (5 h) » en français.
     static func display(_ raw: String) -> String {
         let (first, second) = lines(raw)

@@ -67,15 +67,21 @@ final class SketchyBarExporter {
     }
 
     /// Les IA suivies dont le % est connu (les champs `percent` et `name` sont
-    /// obligatoires pour SketchyBar).
+    /// obligatoires pour SketchyBar). `percent` suit la puce de Pulse : le
+    /// réglage « Valeur dans la barre » de chaque IA.
     static func usage(from models: [UsageModel], now: Date = .now) -> SketchyBarUsage {
         let providers = models.compactMap { model -> SketchyBarUsage.Provider? in
-            guard model.isEnabled, let nearest = model.windows.max(by: { $0.percent < $1.percent }) else { return nil }
+            guard model.isEnabled else { return nil }
+            let limits = model.windows.map {
+                SketchyBarUsage.RawLimit(
+                    label: $0.label, percent: $0.percent,
+                    resetsAt: $0.resetsAt.map { Date(timeIntervalSince1970: TimeInterval($0)) })
+            }
             return SketchyBarUsage.Provider(
                 id: model.service.storageKey,
                 name: model.service.title,
-                percent: nearest.percent,
-                resetsAt: nearest.resetsAt.map { Date(timeIntervalSince1970: TimeInterval($0)) },
+                limits: limits,
+                display: model.settings.display,
                 projectedAt: model.earliestProjection)
         }
         return SketchyBarUsage(updated: now, providers: providers)
