@@ -81,6 +81,15 @@ struct BarPalette {
         case .critical: PulseTheme.critical
         }
     }
+
+    /// Comme color(_:normal:), pour un texte : plus foncé sur une barre claire.
+    func textColor(_ level: UsageLevel, normal: Color) -> Color {
+        switch level {
+        case .normal: normal
+        case .warning: PulseTheme.warningLabel
+        case .critical: PulseTheme.criticalLabel
+        }
+    }
 }
 
 // MARK: - Éléments
@@ -96,7 +105,7 @@ struct LogoPercentEntryView: View {
             Text(entry.text)
                 .font(.system(size: 13, weight: .medium))
                 .monospacedDigit()
-                .foregroundStyle(palette.color(entry.level, normal: palette.foreground))
+                .foregroundStyle(palette.textColor(entry.level, normal: palette.foreground))
         }
     }
 }
@@ -129,7 +138,7 @@ struct CompactEntryView: View {
             Text(entry.text)
                 .font(.system(size: 13, weight: .medium))
                 .monospacedDigit()
-                .foregroundStyle(color)
+                .foregroundStyle(palette.textColor(entry.level, normal: palette.foreground))
             if let time = entry.time {
                 Text("· \(time)")
                     .font(.system(size: 12))

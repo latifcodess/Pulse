@@ -282,7 +282,7 @@ private struct ServiceSwitcher: View {
                 if let percent = model.highestPercent {
                     Text(UsageFormat.percent(percent))
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(PulseTheme.levelColor(percent, warning: thresholds.warning, critical: thresholds.critical))
+                        .foregroundStyle(PulseTheme.levelTextColor(percent, warning: thresholds.warning, critical: thresholds.critical))
                         .animatedNumber(percent)
                 }
             }

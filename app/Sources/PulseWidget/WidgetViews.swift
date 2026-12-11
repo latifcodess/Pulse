@@ -119,7 +119,7 @@ struct LargeServiceView: View {
                         .font(.system(size: 32, weight: .bold))
                         .kerning(-1)
                         .monospacedDigit()
-                        .foregroundStyle(color)
+                        .foregroundStyle(WidgetFormat.textColor(nearest.percent, service, stale: stale))
                     Text(WidgetFormat.limitPhrase(nearest.label))
                         .font(.system(size: 12))
                         .foregroundStyle(PulseTheme.secondary)
@@ -235,7 +235,7 @@ struct MediumRow: View {
             Text(window.map { UsageFormatShort.percent($0.percent) } ?? "—")
                 .font(.system(size: 13, weight: .bold))
                 .monospacedDigit()
-                .foregroundStyle(window == nil ? PulseTheme.tertiary : color)
+                .foregroundStyle(window.map { WidgetFormat.textColor($0.percent, service, stale: stale) } ?? PulseTheme.tertiary)
                 .frame(width: 36, alignment: .trailing)
         }
     }
@@ -325,6 +325,12 @@ enum WidgetFormat {
     static func color(_ percent: Double, _ service: WidgetSnapshot.Service, stale: Bool) -> Color {
         stale ? Color(hex: 0x636366)
             : PulseTheme.levelColor(percent, warning: service.warning, critical: service.critical)
+    }
+
+    /// Comme color, pour un texte : orange et rouge plus foncés en thème clair.
+    static func textColor(_ percent: Double, _ service: WidgetSnapshot.Service, stale: Bool) -> Color {
+        stale ? Color(hex: 0x636366)
+            : PulseTheme.levelTextColor(percent, warning: service.warning, critical: service.critical)
     }
 
     /// « Reset à 17:00 », ou « Reset lun. 09:00 » un autre jour.

@@ -234,6 +234,9 @@ struct ThresholdSlider: View {
     let range: ClosedRange<Int>
     var step = 5
     let color: Color
+    /// La couleur de la valeur, si elle diffère de celle de la piste (texte
+    /// orange ou rouge plus foncé en thème clair).
+    var textColor: Color?
     /// L'échelle de la piste : 0 à 100 % par défaut.
     var scale: ClosedRange<Int> = 0...100
     var unit = "%"
@@ -248,7 +251,7 @@ struct ThresholdSlider: View {
                 Text(title)
                 Spacer()
                 Text("\(value) \(unit)")
-                    .foregroundStyle(color)
+                    .foregroundStyle(textColor ?? color)
                     .animatedNumber(Double(value))
             }
             .font(.system(size: 13))

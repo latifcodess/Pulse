@@ -143,7 +143,7 @@ private struct AlertRuleCard: View {
 
                 switch rule.kind {
                 case .threshold:
-                    ThresholdSlider(title: String(localized: "Above"), value: percent, range: 5...100, color: PulseTheme.warning)
+                    ThresholdSlider(title: String(localized: "Above"), value: percent, range: 5...100, color: PulseTheme.warning, textColor: PulseTheme.warningLabel)
                 case .available:
                     ThresholdSlider(
                         title: String(localized: "If the previous window went over"), value: percent, range: 5...100,

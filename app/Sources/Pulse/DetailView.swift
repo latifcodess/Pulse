@@ -114,7 +114,7 @@ struct DetailView: View {
                 Text(UsageFormat.percent(window.percent))
                     .font(.system(size: 34, weight: .bold))
                     .kerning(-1)
-                    .foregroundStyle(color)
+                    .foregroundStyle(PulseTheme.levelTextColor(window.percent, warning: thresholds.warning, critical: thresholds.critical))
                     .animatedNumber(window.percent)
                 Text(Self.limitPhrase(window.label))
                     .font(.system(size: 13))
@@ -221,7 +221,7 @@ private struct LimitRow: View {
                 Spacer()
                 Text(UsageFormat.percent(window.percent))
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(color)
+                    .foregroundStyle(PulseTheme.levelTextColor(window.percent, warning: thresholds.warning, critical: thresholds.critical))
                     .animatedNumber(window.percent)
             }
             LimitBar(percent: window.percent, color: color)

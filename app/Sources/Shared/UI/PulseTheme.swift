@@ -33,8 +33,10 @@ enum PulseTheme {
     }
     static let warning = Color.adaptive(dark: 0xFF9F0A, light: 0xFF9500)
     static let critical = Color.adaptive(dark: 0xFF453A, light: 0xFF3B30)
-    /// Textes sur fond orange ou rouge.
-    static let warningText = Color.adaptive(dark: 0xFFB340, light: 0xC25E00)
+    /// Textes orange ou rouges (projection, avertissements). En thème clair,
+    /// des teintes plus foncées que celles des barres et anneaux : contraste
+    /// d'au moins 4,5:1 sur tous les fonds clairs de Pulse.
+    static let warningText = Color.adaptive(dark: 0xFFB340, light: 0xA84B00)
     static let warningSoftText = Color.adaptive(dark: 0xFFD08A, light: 0x9A5200)
     static let criticalText = Color.adaptive(dark: 0xFF6961, light: 0xD70015)
 
@@ -70,10 +72,23 @@ enum PulseTheme {
         if percent >= Double(warning) { return Self.warning }
         return normal
     }
+
+    /// Le texte orange ou rouge d'un % : comme `warning` et `critical` en
+    /// thème sombre, plus foncé en clair (4,5:1).
+    static let warningLabel = Color.adaptive(dark: 0xFF9F0A, light: 0xA84B00)
+    static let criticalLabel = Color.adaptive(dark: 0xFF453A, light: 0xD70015)
+
+    /// Comme levelColor, pour un texte (voir warningLabel).
+    static func levelTextColor(_ percent: Double, warning: Int, critical: Int) -> Color {
+        if percent >= Double(critical) { return criticalLabel }
+        if percent >= Double(warning) { return warningLabel }
+        return normal
+    }
 }
 
-/// Le thème des fenêtres de Pulse (panneau, réglages, widget) : sombre
-/// (celui des maquettes, par défaut), clair, ou celui de macOS.
+/// Le thème des fenêtres de Pulse (panneau, réglages, widget) : celui de
+/// macOS, clair, ou sombre (celui des maquettes). Le thème de départ est
+/// écrit au premier lancement (voir ThemeDefault).
 enum ThemeMode: String, CaseIterable, Identifiable, Sendable {
     case system, light, dark
 

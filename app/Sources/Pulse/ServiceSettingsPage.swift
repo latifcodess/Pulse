@@ -367,11 +367,13 @@ private struct DisplaySection: View {
             HStack(alignment: .top, spacing: 24) {
                 ThresholdSlider(
                     title: String(localized: "Orange threshold"), value: $settings.thresholds.warning,
-                    range: 5...(settings.thresholds.critical - 5), color: PulseTheme.warning)
+                    range: 5...(settings.thresholds.critical - 5), color: PulseTheme.warning,
+                    textColor: PulseTheme.warningLabel)
                 .frame(maxWidth: .infinity)
                 ThresholdSlider(
                     title: String(localized: "Red threshold"), value: $settings.thresholds.critical,
-                    range: (settings.thresholds.warning + 5)...100, color: PulseTheme.critical)
+                    range: (settings.thresholds.warning + 5)...100, color: PulseTheme.critical,
+                    textColor: PulseTheme.criticalLabel)
                 .frame(maxWidth: .infinity)
             }
             .padding(.top, 2)
