@@ -25,6 +25,7 @@
 - **A detailed window on click**: the % of the closest limit, a chart of the current window with a dotted projection up to 100%, a warning such as *"At the current pace, you'll be blocked from 15:32 to 17:00."*, then each limit with its bar, its reset (*"Resets at 17:00 · in 2h 05"*) and its projection (*"Limit around 15:32"* or *"Will last until the reset"*).
 - **Projection**: Pulse measures how fast you've been using each limit over the last 30 minutes and tells you whether you'll hit it before the reset.
 - **Your color**: 12 colors to choose from (or any color) for percentages and bars below the orange threshold.
+- **Light or dark** *(new in 0.5)*: a light theme for the Pulse window, settings and widgets, dark (the default) or following macOS.
 - **On the lock screen** *(experimental)*: each AI's logo, % and projected time, under the clock.
 - **Notifications**: limit above a threshold, almost reached, available again, session expired. Each alert fires only once.
 - **Widgets** for the desktop and Notification Center: small (one AI, with its ring), medium (all 4 AIs) and large (one AI with its chart). A click opens that AI's window.
@@ -123,6 +124,7 @@ Open the settings with the ⚙️ button in an AI's window. Changes apply immedi
 | Setting | Effect |
 |---|---|
 | **Menu bar style** | *Logo + %*, *Rings* or *Compact*. |
+| **Theme** | *System*, *Light* or *Dark* (default), for the Pulse window, settings and widgets. The menu bar follows macOS. |
 | **Color** | The color of percentages, bars and rings below the orange threshold: 12 suggested colors, or a custom one. |
 | **Group the AIs into a single item** | All AIs in a single item, or one icon per AI. |
 | **Hide an AI while it's below** | Never, 25%, 50% or 75%: the bar stays quiet until it matters. |
