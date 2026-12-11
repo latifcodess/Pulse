@@ -25,7 +25,7 @@
 - **Une fenêtre détaillée au clic** : le % de la limite la plus proche, un graphique de la fenêtre en cours avec la projection en pointillés jusqu'à 100 %, une alerte *« Au rythme actuel, tu seras bloqué de 15:32 à 17:00 »*, puis chaque limite avec sa barre, son reset (*« Reset à 17:00 · dans 2 h 05 »*) et sa projection (*« Limite vers 15:32 »* ou *« Tiendra jusqu'au reset »*).
 - **Projection** : Pulse mesure ta vitesse de consommation sur les 30 dernières minutes et te dit si la limite sera atteinte avant le reset.
 - **Ta couleur** : 12 couleurs au choix (ou n'importe laquelle) pour les pourcentages et les barres sous le seuil orange.
-- **Clair ou sombre** *(nouveau dans la 0.5)* : un thème clair pour la fenêtre de Pulse, les réglages et les widgets, sombre (par défaut) ou celui de macOS.
+- **Clair ou sombre** *(nouveau dans la 0.5)* : un thème clair pour la fenêtre de Pulse, les réglages et les widgets, sombre, ou celui de macOS.
 - **Sur l'écran verrouillé** *(expérimental)* : le logo, le % et l'heure prévue de chaque IA, sous l'horloge.
 - **Notifications** : limite au-dessus d'un seuil, bientôt atteinte, de nouveau disponible, session expirée. Chaque alerte ne se déclenche qu'une fois.
 - **Widgets** pour le bureau et le centre de notifications : petit (une IA, avec son anneau), moyen (les 4 IA) et grand (une IA avec son graphique). Un clic ouvre la fenêtre de l'IA.
@@ -124,7 +124,7 @@ Ouvre les réglages avec le bouton ⚙️ de la fenêtre d'une IA. Les changemen
 | Réglage | Effet |
 |---|---|
 | **Style dans la barre des menus** | *Logo + %*, *Anneaux* ou *Compact*. |
-| **Thème** | *Système*, *Clair* ou *Sombre* (par défaut), pour la fenêtre de Pulse, les réglages et les widgets. La barre des menus suit macOS. |
+| **Thème** | *Système*, *Clair* ou *Sombre*, pour la fenêtre de Pulse, les réglages et les widgets. La barre des menus suit macOS. Par défaut : *Système* sur une nouvelle installation, *Sombre* après une mise à jour depuis une version antérieure. |
 | **Couleur** | La couleur des pourcentages, barres et anneaux sous le seuil orange : 12 couleurs proposées, ou une couleur personnalisée. |
 | **Regrouper les IA dans un seul élément** | Toutes les IA dans un seul élément, ou une icône par IA. |
 | **Masquer une IA tant qu'elle est sous** | Jamais, 25 %, 50 % ou 75 % : la barre reste discrète jusqu'à ce que ça compte. |

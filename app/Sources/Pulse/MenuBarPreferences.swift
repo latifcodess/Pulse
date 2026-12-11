@@ -79,7 +79,8 @@ final class MenuBarPreferences {
     /// Pour réécrire le fichier du widget.
     @ObservationIgnored var onColorChange: (() -> Void)?
 
-    /// Le thème des fenêtres et du widget : sombre, clair ou celui de macOS.
+    /// Le thème des fenêtres et du widget : celui de macOS, clair ou sombre.
+    /// Toujours enregistré dès le premier lancement (voir ThemeDefault).
     var theme: ThemeMode {
         didSet {
             defaults.set(theme.rawValue, forKey: Keys.theme)
@@ -92,7 +93,7 @@ final class MenuBarPreferences {
 
     private enum Keys {
         static let normalColor = "appearance.normalColor"
-        static let theme = "appearance.theme"
+        static let theme = ThemeDefault.key
         static let lockScreen = "lockScreen.enabled"
         static let sketchyBar = "sketchyBar.enabled"
         static let style = "menuBar.style"

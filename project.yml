@@ -120,6 +120,7 @@ targets:
       - path: app/Sources/Shared/ServiceLogo.swift
       - path: app/Sources/Pulse/PulseURLCommand.swift
       - path: app/Sources/Pulse/ReleaseNotes.swift
+      - path: app/Sources/Pulse/ThemeDefault.swift
       - path: app/Sources/Shared/Localization.swift
     settings:
       base:

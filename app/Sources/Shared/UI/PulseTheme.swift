@@ -77,7 +77,8 @@ enum PulseTheme {
 enum ThemeMode: String, CaseIterable, Identifiable, Sendable {
     case system, light, dark
 
-    static let defaultMode = ThemeMode.dark
+    /// Sans thème enregistré ou valide : celui de macOS.
+    static let defaultMode = ThemeMode.system
 
     var id: Self { self }
 

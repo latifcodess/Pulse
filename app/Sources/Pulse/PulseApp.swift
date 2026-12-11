@@ -19,6 +19,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var lockScreen: LockScreenWindow?
     private var launchedAt = Date.now
 
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        // Avant toute écriture dans les préférences : nouvelle installation
+        // ou mise à jour ? (voir ThemeDefault)
+        ThemeDefault.storeIfNeeded()
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         launchedAt = .now
         let app = AppModel()

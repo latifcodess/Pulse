@@ -34,7 +34,8 @@ extension PulseEntry {
     private static func read() -> WidgetSnapshot? {
         let snapshot = WidgetSnapshot.read()
         NormalColor.shared.hex = snapshot?.normalColor ?? NormalColor.defaultHex
-        ThemeSetting.shared.mode = snapshot?.theme.flatMap(ThemeMode.init(rawValue:)) ?? .defaultMode
+        // Un fichier sans thème vient d'une version de Pulse qui n'avait que le sombre.
+        ThemeSetting.shared.mode = snapshot.map { $0.theme.flatMap(ThemeMode.init(rawValue:)) ?? .dark } ?? .defaultMode
         return snapshot
     }
 

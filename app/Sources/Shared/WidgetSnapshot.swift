@@ -11,7 +11,8 @@ struct WidgetSnapshot: Codable, Sendable {
     /// fichiers écrits par une version plus ancienne : couleur par défaut.
     var normalColor: UInt32?
     /// Le thème choisi (« system », « light », « dark », voir ThemeMode).
-    /// Absent des fichiers écrits par une version plus ancienne : sombre.
+    /// Absent des fichiers écrits par une version plus ancienne : sombre
+    /// (le seul thème de ces versions).
     var theme: String?
 
     struct Service: Codable, Sendable, Identifiable {
