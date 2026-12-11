@@ -108,6 +108,10 @@ final class AppModel {
         menuBar.onColorChange = { [weak self] in
             self?.exportForWidget()
         }
+        menuBar.onThemeChange = { [weak self] in
+            WindowRouter.shared.applyTheme()
+            self?.exportForWidget()
+        }
         updater.notify = { [alertCenter] title, body in
             alertCenter.notifyAboutUpdate(title: title, body: body)
         }

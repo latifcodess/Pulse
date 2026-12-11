@@ -209,7 +209,8 @@ struct BarContentView: View {
     /// L'image à mettre dans le bouton de la barre.
     @MainActor
     func image() -> NSImage? {
-        let renderer = ImageRenderer(content: self)
+        // Les couleurs du thème suivent la barre des menus, pas le thème des fenêtres.
+        let renderer = ImageRenderer(content: environment(\.colorScheme, palette.isDark ? .dark : .light))
         renderer.scale = NSScreen.main?.backingScaleFactor ?? 2
         let image = renderer.nsImage
         // Une image « template » serait affichée en monochrome.

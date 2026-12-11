@@ -41,6 +41,11 @@ final class WindowRouter: NSObject, NSWindowDelegate {
         windows[id]?.close()
     }
 
+    /// Le thème a changé : la fenêtre Réglages le suit (barre de titre, fond).
+    func applyTheme() {
+        windows[WindowID.settings]?.appearance = ThemeSetting.shared.mode.appearance
+    }
+
     // MARK: - Fenêtres
 
     private func makeWindow(_ id: String, app: AppModel) -> NSWindow {
@@ -81,14 +86,16 @@ final class WindowRouter: NSObject, NSWindowDelegate {
             window.contentMinSize = NSSize(width: 420, height: 560)
         }
         if id == WindowID.settings {
-            // Comme la maquette : thème sombre, barre de titre transparente,
+            // Comme la maquette : thème de Pulse, barre de titre transparente,
             // les boutons de la fenêtre posés sur la barre latérale.
             controller.sceneBridgingOptions = []
             window.styleMask.insert(.fullSizeContentView)
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
-            window.appearance = NSAppearance(named: .darkAqua)
-            window.backgroundColor = NSColor(red: 0x1E / 255, green: 0x1E / 255, blue: 0x20 / 255, alpha: 1)
+            window.appearance = ThemeSetting.shared.mode.appearance
+            window.backgroundColor = NSColor(name: nil) {
+                $0.isDark ? NSColor(hex: 0x1E1E20) : NSColor(hex: 0xF7F7F9) // PulseTheme.settingsBackground
+            }
             window.contentMinSize = NSSize(width: 780, height: 540)
             // La barre de titre fait maintenant partie du contenu : 540 en tout.
             window.setContentSize(NSSize(width: 780, height: 540))

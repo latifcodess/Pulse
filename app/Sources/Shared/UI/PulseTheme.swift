@@ -1,45 +1,68 @@
+import AppKit
 import SwiftUI
 
 /// Les couleurs et dimensions de Pulse, reprises des maquettes
-/// (design/pulse-maquettes). Thème sombre uniquement.
+/// (design/pulse-maquettes). Chaque couleur a une version sombre (celle des
+/// maquettes) et une version claire : SwiftUI choisit selon le colorScheme
+/// de la vue (voir ThemeMode et pulseColorScheme()).
 enum PulseTheme {
     // Fonds
-    static let background = Color(hex: 0x1C1C1E)
-    static let sidebar = Color(hex: 0x252527)
-    static let settingsBackground = Color(hex: 0x1E1E20)
+    static let background = Color.adaptive(dark: 0x1C1C1E, light: 0xFFFFFF)
+    static let sidebar = Color.adaptive(dark: 0x252527, light: 0xEDEDEF)
+    static let settingsBackground = Color.adaptive(dark: 0x1E1E20, light: 0xF7F7F9)
     /// Cartes et sections : blanc à 4 %, bordure blanche à 6 %.
-    static let card = Color.white.opacity(0.04)
-    static let cardBorder = Color.white.opacity(0.06)
+    static let card = overlay(0.04)
+    static let cardBorder = overlay(0.06)
     /// Bordure des fenêtres : blanc à 8 %.
-    static let border = Color.white.opacity(0.08)
+    static let border = overlay(0.08)
     static let cornerRadius: CGFloat = 14
 
     // Textes
-    static let text = Color(hex: 0xF5F5F7)
-    static let secondary = Color(hex: 0xA1A1A6)
-    static let tertiary = Color(hex: 0x8E8E93)
+    static let text = Color.adaptive(dark: 0xF5F5F7, light: 0x1D1D1F)
+    static let secondary = Color.adaptive(dark: 0xA1A1A6, light: 0x6E6E73)
+    static let tertiary = Color.adaptive(dark: 0x8E8E93, light: 0x8A8A8E)
 
     // Niveaux
-    static let accent = Color(hex: 0x64D2FF)
+    static let accent = Color.adaptive(dark: 0x64D2FF, light: 0x007AFF)
     /// Textes, barres et anneaux sous le seuil orange : la couleur choisie
-    /// dans les réglages (voir NormalColor).
-    static var normal: Color { Color(hex: NormalColor.shared.hex) }
-    static let warning = Color(hex: 0xFF9F0A)
-    static let critical = Color(hex: 0xFF453A)
+    /// dans les réglages (voir NormalColor), assombrie en thème clair si elle
+    /// serait trop pâle sur fond blanc.
+    static var normal: Color {
+        let hex = NormalColor.shared.hex
+        return Color.adaptive(dark: hex, light: NormalColor.readableOnLight(hex))
+    }
+    static let warning = Color.adaptive(dark: 0xFF9F0A, light: 0xFF9500)
+    static let critical = Color.adaptive(dark: 0xFF453A, light: 0xFF3B30)
     /// Textes sur fond orange ou rouge.
-    static let warningText = Color(hex: 0xFFB340)
-    static let warningSoftText = Color(hex: 0xFFD08A)
-    static let criticalText = Color(hex: 0xFF6961)
+    static let warningText = Color.adaptive(dark: 0xFFB340, light: 0xC25E00)
+    static let warningSoftText = Color.adaptive(dark: 0xFFD08A, light: 0x9A5200)
+    static let criticalText = Color.adaptive(dark: 0xFF6961, light: 0xD70015)
 
     // États
-    static let connected = Color(hex: 0x30D158)
+    static let connected = Color.adaptive(dark: 0x30D158, light: 0x28B34A)
     static let disconnected = Color(hex: 0x8E8E93)
 
     // Contrôles
-    static let controlFill = Color.white.opacity(0.08)
-    static let segmentTrack = Color.white.opacity(0.06)
-    static let segmentSelected = Color(hex: 0x48484A)
-    static let popupFill = Color(hex: 0x3A3A3C)
+    static let controlFill = overlay(0.08)
+    static let segmentTrack = overlay(0.06)
+    static let segmentSelected = Color.adaptive(dark: 0x48484A, light: 0xFFFFFF)
+    static let popupFill = Color.adaptive(dark: 0x3A3A3C, light: 0xFFFFFF)
+    /// Fond d'une ligne de commande à copier : noir à 35 % (5 % en clair).
+    static let codeBackground = Color(nsColor: NSColor(name: nil) {
+        NSColor(white: 0, alpha: $0.isDark ? 0.35 : 0.05)
+    })
+    /// Texte d'un bouton sur fond d'accent.
+    static let onAccent = Color.adaptive(dark: 0x000000, light: 0xFFFFFF, darkOpacity: 0.85)
+
+    /// Un voile : blanc à `opacity` en sombre, noir (un peu moins) en clair.
+    /// Pour les fonds de cartes, pistes de barres, survols et bordures.
+    static func overlay(_ opacity: Double) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.isDark
+                ? NSColor(white: 1, alpha: opacity)
+                : NSColor(white: 0, alpha: opacity * 0.85)
+        })
+    }
 
     /// Accent, orange (≥ seuil orange) ou rouge (≥ seuil rouge).
     static func levelColor(_ percent: Double, warning: Int, critical: Int) -> Color {
@@ -47,6 +70,71 @@ enum PulseTheme {
         if percent >= Double(warning) { return Self.warning }
         return normal
     }
+}
+
+/// Le thème des fenêtres de Pulse (panneau, réglages, widget) : sombre
+/// (celui des maquettes, par défaut), clair, ou celui de macOS.
+enum ThemeMode: String, CaseIterable, Identifiable, Sendable {
+    case system, light, dark
+
+    static let defaultMode = ThemeMode.dark
+
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .system: String(localized: "System")
+        case .light: String(localized: "Light")
+        case .dark: String(localized: "Dark")
+        }
+    }
+
+    /// nil : celui de macOS.
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+
+    /// Pour les fenêtres AppKit ; nil : celle de macOS.
+    var appearance: NSAppearance? {
+        switch self {
+        case .system: nil
+        case .light: NSAppearance(named: .aqua)
+        case .dark: NSAppearance(named: .darkAqua)
+        }
+    }
+}
+
+/// Le thème choisi, partagé par toutes les vues (comme NormalColor).
+@Observable
+final class ThemeSetting: @unchecked Sendable {
+    static let shared = ThemeSetting()
+    var mode = ThemeMode.defaultMode
+}
+
+/// Applique le thème choisi ; en « Système », garde celui de macOS.
+private struct PulseColorScheme: ViewModifier {
+    @Environment(\.colorScheme) private var system
+    var mode: ThemeMode?
+
+    func body(content: Content) -> some View {
+        content.environment(\.colorScheme, (mode ?? ThemeSetting.shared.mode).colorScheme ?? system)
+    }
+}
+
+extension View {
+    /// Le thème de Pulse : celui des réglages, ou `mode` s'il est donné
+    /// (le widget lit le sien dans son fichier).
+    func pulseColorScheme(_ mode: ThemeMode? = nil) -> some View {
+        modifier(PulseColorScheme(mode: mode))
+    }
+}
+
+extension NSAppearance {
+    var isDark: Bool { bestMatch(from: [.darkAqua, .aqua]) == .darkAqua }
 }
 
 /// La couleur des pourcentages, barres et anneaux sous le seuil orange.
@@ -66,9 +154,32 @@ final class NormalColor: @unchecked Sendable {
     ]
 
     var hex: UInt32 = defaultHex
+
+    /// La couleur, assombrie si besoin pour rester lisible sur fond blanc
+    /// (contraste d'au moins 3:1, celui des grands textes et des graphiques).
+    static func readableOnLight(_ hex: UInt32) -> UInt32 {
+        var rgb = [Double((hex >> 16) & 0xFF), Double((hex >> 8) & 0xFF), Double(hex & 0xFF)].map { $0 / 255 }
+        func luminance(_ c: [Double]) -> Double {
+            let lin = c.map { $0 <= 0.04045 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) }
+            return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+        }
+        // Contraste avec le blanc : 1,05 / (L + 0,05) ≥ 3, soit L ≤ 0,3.
+        while luminance(rgb) > 0.3 {
+            rgb = rgb.map { $0 * 0.95 }
+        }
+        let channel = { (v: Double) in UInt32((min(max(v, 0), 1) * 255).rounded()) }
+        return channel(rgb[0]) << 16 | channel(rgb[1]) << 8 | channel(rgb[2])
+    }
 }
 
 extension Color {
+    /// Une couleur à deux versions, choisie selon le thème de la vue.
+    static func adaptive(dark: UInt32, light: UInt32, darkOpacity: Double = 1) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.isDark ? NSColor(hex: dark, alpha: darkOpacity) : NSColor(hex: light)
+        })
+    }
+
     /// Une couleur à partir de son code hexadécimal, par ex. 0x1C1C1E.
     init(hex: UInt32, opacity: Double = 1) {
         self.init(
@@ -77,6 +188,16 @@ extension Color {
             green: Double((hex >> 8) & 0xFF) / 255,
             blue: Double(hex & 0xFF) / 255,
             opacity: opacity)
+    }
+}
+
+extension NSColor {
+    convenience init(hex: UInt32, alpha: Double = 1) {
+        self.init(
+            srgbRed: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255,
+            alpha: alpha)
     }
 }
 
@@ -104,6 +225,12 @@ extension ServiceLogo.Kind {
         case .gemini: Color(hex: 0xB4B3FF)
         case .copilot: Color(hex: 0xDDA6F7)
         }
+    }
+
+    /// `ink` en thème sombre, `inkOnLight` en thème clair.
+    var themedInk: Color {
+        let dark = NSColor(ink), light = NSColor(inkOnLight)
+        return Color(nsColor: NSColor(name: nil) { $0.isDark ? dark : light })
     }
 }
 

@@ -33,7 +33,7 @@ struct SettingsView: View {
         .ignoresSafeArea()
         .frame(minWidth: 780)
         .foregroundStyle(PulseTheme.text)
-        .environment(\.colorScheme, .dark)
+        .pulseColorScheme()
     }
 
     @ViewBuilder
@@ -119,7 +119,7 @@ private struct SettingsSidebar: View {
             }
             .padding(.horizontal, 10)
             .frame(height: 34)
-            .background(isSelected ? Color.white.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 7))
+            .background(isSelected ? PulseTheme.overlay(0.08) : .clear, in: RoundedRectangle(cornerRadius: 7))
             .contentShape(RoundedRectangle(cornerRadius: 7))
         }
         .buttonStyle(.plain)
@@ -164,6 +164,19 @@ private struct GeneralSettingsPage: View {
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true)
+            }
+
+            SettingsSection(padding: EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16), spacing: 0) {
+                SettingsRow(
+                    title: String(localized: "Theme"),
+                    subtitle: String(localized: "For the Pulse window, settings and widgets. The menu bar follows macOS."),
+                    showsDivider: false
+                ) {
+                    SegmentedControl(
+                        options: ThemeMode.allCases.map { ($0, $0.title) },
+                        selection: $menuBar.theme,
+                        label: String(localized: "Theme"))
+                }
             }
 
             ColorSection(menuBar: menuBar)
@@ -342,6 +355,7 @@ private struct StyleCard: View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 10) {
                 StylePreview(style: style)
+                    .environment(\.colorScheme, .dark) // une barre sombre, quel que soit le thème
                     .frame(maxWidth: .infinity)
                     .frame(height: 44)
                     .background(Color(hex: 0x0E0E10), in: RoundedRectangle(cornerRadius: 7))
@@ -358,11 +372,11 @@ private struct StyleCard: View {
             .padding(10)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(
-                isSelected ? PulseTheme.accent.opacity(0.08) : Color.white.opacity(0.03),
+                isSelected ? PulseTheme.accent.opacity(0.08) : PulseTheme.overlay(0.03),
                 in: RoundedRectangle(cornerRadius: 10))
             .overlay(
                 RoundedRectangle(cornerRadius: 10)
-                    .strokeBorder(isSelected ? PulseTheme.accent : Color.white.opacity(0.08), lineWidth: 2))
+                    .strokeBorder(isSelected ? PulseTheme.accent : PulseTheme.overlay(0.08), lineWidth: 2))
             .contentShape(RoundedRectangle(cornerRadius: 10))
         }
         .buttonStyle(.plain)

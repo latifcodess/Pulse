@@ -19,7 +19,7 @@ struct LogoBadge: View {
             .renderingMode(.template)
             .resizable()
             .frame(width: size, height: size)
-            .foregroundStyle(onLightBackground ? kind.inkOnLight : kind.ink)
+            .foregroundStyle(onLightBackground ? kind.inkOnLight : kind.themedInk)
     }
 }
 
@@ -41,7 +41,7 @@ struct UsageRing: View {
     /// L'anneau du petit widget.
     static func widget(percent: Double, color: Color, size: CGFloat = 64) -> UsageRing {
         UsageRing(
-            percent: percent, color: color, size: size, trackColor: .white.opacity(0.10),
+            percent: percent, color: color, size: size, trackColor: PulseTheme.overlay(0.10),
             radiusRatio: 0.40, lineWidthRatio: 0.12, lineCap: .round)
     }
 
@@ -78,7 +78,8 @@ struct PulseGlyph: Shape {
 
 // MARK: - Barre de limite
 
-/// La barre d'une limite : 6 pt de haut, coins arrondis, fond blanc à 10 %.
+/// La barre d'une limite : 6 pt de haut, coins arrondis, fond blanc à 10 %
+/// (noir en thème clair).
 struct LimitBar: View {
     let percent: Double
     let color: Color
@@ -88,7 +89,7 @@ struct LimitBar: View {
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
                 RoundedRectangle(cornerRadius: height / 2)
-                    .fill(Color.white.opacity(0.10))
+                    .fill(PulseTheme.overlay(0.10))
                 RoundedRectangle(cornerRadius: height / 2)
                     .fill(color)
                     .frame(width: geometry.size.width * min(max(percent, 0), 100) / 100)
@@ -131,7 +132,7 @@ struct ProjectionChart: View {
                 .foregroundStyle(PulseTheme.critical.opacity(0.45))
                 .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 4]))
             RuleMark(y: .value("Zero", 0))
-                .foregroundStyle(Color.white.opacity(0.10))
+                .foregroundStyle(PulseTheme.overlay(0.10))
                 .lineStyle(StrokeStyle(lineWidth: 1))
 
             // Utilisation mesurée, jusqu'à maintenant (dès qu'il y a deux mesures).

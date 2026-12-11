@@ -39,10 +39,11 @@ struct AllServicesWidget: Widget {
 }
 
 extension View {
-    /// Thème sombre de Pulse : fond #1C1C1E, textes clairs.
+    /// Le thème choisi dans Pulse (sombre par défaut : fond #1C1C1E, textes
+    /// clairs). Appliqué en dernier pour que le fond du widget le suive aussi.
     func pulseWidgetStyle() -> some View {
         foregroundStyle(PulseTheme.text)
-            .environment(\.colorScheme, .dark)
             .containerBackground(PulseTheme.background, for: .widget)
+            .pulseColorScheme()
     }
 }

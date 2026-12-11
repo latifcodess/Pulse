@@ -30,10 +30,11 @@ extension PulseEntry {
         PulseEntry(date: .now, snapshot: read(), serviceID: serviceID)
     }
 
-    /// Le fichier de l'app, et la couleur qu'elle y a notée.
+    /// Le fichier de l'app, et la couleur et le thème qu'elle y a notés.
     private static func read() -> WidgetSnapshot? {
         let snapshot = WidgetSnapshot.read()
         NormalColor.shared.hex = snapshot?.normalColor ?? NormalColor.defaultHex
+        ThemeSetting.shared.mode = snapshot?.theme.flatMap(ThemeMode.init(rawValue:)) ?? .defaultMode
         return snapshot
     }
 

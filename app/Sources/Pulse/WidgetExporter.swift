@@ -23,7 +23,8 @@ final class WidgetExporter {
 
     private func export(_ models: [UsageModel], history: UsageHistoryRecorder) {
         let services = models.map { Self.service(from: $0, history: history) }
-        let snapshot = WidgetSnapshot(writtenAt: .now, services: services, normalColor: NormalColor.shared.hex)
+        let snapshot = WidgetSnapshot(writtenAt: .now, services: services, normalColor: NormalColor.shared.hex,
+            theme: ThemeSetting.shared.mode.rawValue)
         do {
             try snapshot.write()
             WidgetCenter.shared.reloadAllTimelines()

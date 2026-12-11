@@ -254,7 +254,7 @@ private struct CliInstructions: View {
                         .textSelection(.enabled)
                         .padding(.horizontal, 10)
                         .frame(height: 28)
-                        .background(Color.black.opacity(0.35), in: RoundedRectangle(cornerRadius: 7))
+                        .background(PulseTheme.codeBackground, in: RoundedRectangle(cornerRadius: 7))
                     Button("Copy") {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(command, forType: .string)
@@ -442,6 +442,7 @@ private struct PreviewSection: View {
         .padding(.horizontal, 8)
         .frame(height: 22)
         .background(Color.black, in: RoundedRectangle(cornerRadius: 6))
+        .environment(\.colorScheme, .dark) // une barre sombre, quel que soit le thème
     }
 
     private var previewEntry: BarEntry {

@@ -860,6 +860,17 @@
         }
       }
     },
+    "Dark": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sombre"
+          }
+        }
+      },
+      "comment": "Theme setting"
+    },
     "Data unavailable": {
       "localizations": {
         "fr": {
@@ -987,6 +998,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pour les pourcentages, les barres et les anneaux sous le seuil orange, dans la barre des menus, les fenêtres et les widgets. L'orange et le rouge restent ceux des seuils."
+          }
+        }
+      }
+    },
+    "For the Pulse window, settings and widgets. The menu bar follows macOS.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour la fenêtre de Pulse, les réglages et les widgets. La barre des menus suit macOS."
           }
         }
       }
@@ -1300,6 +1321,17 @@
           }
         }
       }
+    },
+    "Light": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clair"
+          }
+        }
+      },
+      "comment": "Theme setting"
     },
     "Light gray": {
       "localizations": {
@@ -2279,7 +2311,7 @@
       }
     },
     "System": {
-      "comment": "Language setting: follow the macOS language",
+      "comment": "Language and theme settings: follow macOS",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -2445,6 +2477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le widget suit la langue de macOS"
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thème"
           }
         }
       }

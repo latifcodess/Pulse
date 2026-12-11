@@ -10,6 +10,9 @@ struct WidgetSnapshot: Codable, Sendable {
     /// La couleur choisie sous le seuil orange (0xRRGGBB). Absente des
     /// fichiers écrits par une version plus ancienne : couleur par défaut.
     var normalColor: UInt32?
+    /// Le thème choisi (« system », « light », « dark », voir ThemeMode).
+    /// Absent des fichiers écrits par une version plus ancienne : sombre.
+    var theme: String?
 
     struct Service: Codable, Sendable, Identifiable {
         /// « claude », « chatgpt », « gemini », « copilot ».

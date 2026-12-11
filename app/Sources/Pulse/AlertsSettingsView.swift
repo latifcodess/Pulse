@@ -161,7 +161,7 @@ private struct AlertRuleCard: View {
             .opacity(rule.enabled ? 1 : 0.5)
         }
         .padding(12)
-        .background(Color.white.opacity(0.03), in: RoundedRectangle(cornerRadius: 8))
+        .background(PulseTheme.overlay(0.03), in: RoundedRectangle(cornerRadius: 8))
         .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(PulseTheme.cardBorder))
     }
 

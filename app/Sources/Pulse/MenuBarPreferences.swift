@@ -79,8 +79,20 @@ final class MenuBarPreferences {
     /// Pour réécrire le fichier du widget.
     @ObservationIgnored var onColorChange: (() -> Void)?
 
+    /// Le thème des fenêtres et du widget : sombre, clair ou celui de macOS.
+    var theme: ThemeMode {
+        didSet {
+            defaults.set(theme.rawValue, forKey: Keys.theme)
+            ThemeSetting.shared.mode = theme
+            onThemeChange?()
+        }
+    }
+    /// Pour la fenêtre Réglages déjà ouverte et le fichier du widget.
+    @ObservationIgnored var onThemeChange: (() -> Void)?
+
     private enum Keys {
         static let normalColor = "appearance.normalColor"
+        static let theme = "appearance.theme"
         static let lockScreen = "lockScreen.enabled"
         static let sketchyBar = "sketchyBar.enabled"
         static let style = "menuBar.style"
@@ -99,7 +111,9 @@ final class MenuBarPreferences {
         sketchyBarEnabled = defaults.object(forKey: Keys.sketchyBar) as? Bool ?? SketchyBarExporter.isInstalled
         let color = defaults.object(forKey: Keys.normalColor) as? Int ?? Int(NormalColor.defaultHex)
         normalColorHex = (0...0xFFFFFF).contains(color) ? UInt32(color) : NormalColor.defaultHex
+        theme = defaults.string(forKey: Keys.theme).flatMap(ThemeMode.init(rawValue:)) ?? .defaultMode
         NormalColor.shared.hex = normalColorHex
+        ThemeSetting.shared.mode = theme
     }
 
     /// L'IA a sa place dans la barre : suivie, et pas sous le seuil de masquage.

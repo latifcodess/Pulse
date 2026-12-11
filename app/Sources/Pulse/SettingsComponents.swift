@@ -119,7 +119,7 @@ struct PulseSwitch: View {
             isOn.toggle()
         } label: {
             Capsule()
-                .fill(isOn ? PulseTheme.connected : Color.white.opacity(0.16))
+                .fill(isOn ? PulseTheme.connected : PulseTheme.overlay(0.16))
                 .frame(width: 38, height: 22)
                 .overlay(alignment: isOn ? .trailing : .leading) {
                     Circle()
@@ -256,7 +256,7 @@ struct ThresholdSlider: View {
             GeometryReader { geometry in
                 let width = geometry.size.width
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.12)).frame(height: 4)
+                    Capsule().fill(PulseTheme.overlay(0.12)).frame(height: 4)
                     Capsule().fill(color).frame(width: width * fraction, height: 4)
                     Circle()
                         .fill(PulseTheme.text)
@@ -305,17 +305,17 @@ struct PulseButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 12, weight: isPrimary ? .semibold : .regular))
-            .foregroundStyle(isPrimary ? Color.black.opacity(0.85) : PulseTheme.text)
+            .foregroundStyle(isPrimary ? PulseTheme.onAccent : PulseTheme.text)
             .lineLimit(1)
             .padding(.horizontal, 12)
             .frame(height: 28)
             .background {
                 RoundedRectangle(cornerRadius: 7)
-                    .fill(isPrimary ? PulseTheme.accent : Color.white.opacity(configuration.isPressed ? 0.10 : 0))
+                    .fill(isPrimary ? PulseTheme.accent : PulseTheme.overlay(configuration.isPressed ? 0.10 : 0))
             }
             .overlay {
                 if !isPrimary {
-                    RoundedRectangle(cornerRadius: 7).strokeBorder(Color.white.opacity(0.14))
+                    RoundedRectangle(cornerRadius: 7).strokeBorder(PulseTheme.overlay(0.14))
                 }
             }
             .opacity(isEnabled ? (configuration.isPressed && isPrimary ? 0.8 : 1) : 0.45)

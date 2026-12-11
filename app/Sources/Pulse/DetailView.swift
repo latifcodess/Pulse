@@ -59,7 +59,7 @@ struct DetailView: View {
         .frame(width: 360)
         .foregroundStyle(PulseTheme.text)
         .background(PulseTheme.background)
-        .environment(\.colorScheme, .dark)
+        .pulseColorScheme()
     }
 
     // MARK: - En-tête

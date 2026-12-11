@@ -53,7 +53,7 @@ final class DetailPopover: NSObject, NSPopoverDelegate {
         let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
-        popover.appearance = NSAppearance(named: .darkAqua)
+        popover.appearance = ThemeSetting.shared.mode.appearance
         popover.delegate = self
         return popover
     }
